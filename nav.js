@@ -18,8 +18,7 @@
     { id: 'trade', zh: '交易与策略', en: 'Trading & Strategy' },
     { id: 'track', zh: '数据追踪', en: 'Trackers' },
     { id: 'fun', zh: '游戏与娱乐', en: 'Games & Fun' },
-    { id: 'life', zh: '健康生活', en: 'Health & Life' },
-    { id: 'build', zh: '开发项目', en: 'Builds' }
+    { id: 'life', zh: '健康生活', en: 'Health & Life' }
   ];
   var PROJECTS = [
     { id: 'aoying-strategy', g: 'trade', icon: '🦅', url: HUB + 'aoying-strategy/',
@@ -54,10 +53,7 @@
       en: ['Orange Daily', 'Small daily habits for better health'] },
     { id: 'konglv', g: 'life', icon: '🧘', url: HUB + 'konglv/',
       zh: ['控律', '盆底肌节律自我训练（PWA）'],
-      en: ['Konglv', 'Pelvic-floor rhythm training (PWA)'] },
-    { id: 'clawchain', g: 'build', icon: '⛓️', url: HUB + 'clawchain/',
-      zh: ['ClawChain', '面向 AI Agent 的可用性证明区块链'],
-      en: ['ClawChain', 'Proof-of-Availability chain for AI agents'] }
+      en: ['Konglv', 'Pelvic-floor rhythm training (PWA)'] }
   ];
 
   var me = document.currentScript || document.querySelector('script[src*="0xverybigorange.github.io/nav.js"],script[src$="/nav.js"]');

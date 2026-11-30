@@ -5,7 +5,8 @@
  *   data-pos="br|bl|tr|tl"   corner for the floating button (default br)
  *   data-x="16" data-y="16"  offsets in px from that corner (desktop)
  *   data-mx / data-my         offsets on phones (<=640px); default same as data-x / data-y
- *   data-compact="1"          icon-only button
+ *   data-mpos="br|bl|tr|tl"  corner on phones (default = data-pos)
+ *   data-compact="1"          icon-only button; data-mcompact="1|0" overrides on phones
  *   data-nobutton="1"         no floating button (hub page / site has its own trigger: call OBONav.open())
  */
 (function () {
@@ -90,6 +91,8 @@
     ':host{all:initial}',
     '*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,sans-serif}',
     '.btn{position:fixed;z-index:2147483000;display:flex;align-items:center;gap:6px;height:36px;padding:0 13px 0 10px;border-radius:18px;border:1px solid rgba(255,255,255,.16);background:rgba(17,19,24,.82);color:#f4f4f5;font-size:13px;font-weight:600;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .15s,background .15s;-webkit-tap-highlight-color:transparent}',
+    '.btn.hid{opacity:0;transform:translateY(14px);pointer-events:none}',
+    '.btn{transition:transform .2s,opacity .2s,background .15s}',
     '.btn:hover{background:rgba(30,33,40,.92);transform:translateY(-1px)}',
     '.btn:focus-visible,.x:focus-visible,a:focus-visible,.lg button:focus-visible{outline:2px solid #fb923c;outline-offset:2px}',
     '.btn .o{font-size:16px}.btn.c{width:38px;height:38px;padding:0;justify-content:center;border-radius:19px}.btn.c .t{display:none}',
@@ -125,7 +128,13 @@
     ' .pn.on{transform:none}',
     ' .hd:before{content:"";position:absolute;left:50%;top:6px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(255,255,255,.2)}',
     ' .hd{position:relative;padding-top:18px}',
-    ' .it{padding:9px 8px}',
+    ' .it{padding:9px 8px;min-height:58px}',
+    ' .btn{height:44px;border-radius:22px;padding:0 15px 0 12px;font-size:14px}.btn.c{width:44px;height:44px;border-radius:22px}',
+    ' .hd b{font-size:14px}',
+    ' .x{width:44px;height:44px;font-size:24px;margin-right:-6px}',
+    ' .lg button{min-width:44px;height:40px;display:grid;place-items:center;font-size:13px;padding:0 6px}',
+    ' .ft a{height:46px;font-size:14px}',
+    ' .ls{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}',
     '}',
     '@media (prefers-reduced-motion:reduce){.btn,.pn,.bd{transition:none}}'
   ].join('\n');
@@ -148,9 +157,9 @@
     try { if (root.adoptedStyleSheets !== undefined && window.CSSStyleSheet) { var sh = new CSSStyleSheet(); sh.replaceSync(CSS); root.adoptedStyleSheets = [sh]; styled = true; } } catch (e) {}
     if (!styled) { var st = document.createElement('style'); st.textContent = CSS; root.appendChild(st); }
 
-    var pos = cfg('pos', 'br'), compact = cfg('compact', '') === '1', nobtn = cfg('nobutton', '') === '1';
+    var nobtn = cfg('nobutton', '') === '1', pos = 'br';
     var btn = document.createElement('button');
-    btn.className = 'btn' + (compact ? ' c' : '');
+    btn.className = 'btn';
     btn.type = 'button';
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-expanded', 'false');
@@ -161,6 +170,8 @@
 
     function place() {
       var mob = window.matchMedia('(max-width:640px)').matches;
+      pos = mob ? cfg('mpos', cfg('pos', 'br')) : cfg('pos', 'br');
+      btn.classList.toggle('c', (mob ? cfg('mcompact', cfg('compact', '')) : cfg('compact', '')) === '1');
       var ox = +(mob ? cfg('mx', cfg('x', 16)) : cfg('x', 16)), oy = +(mob ? cfg('my', cfg('y', 16)) : cfg('y', 16));
       var v = pos.charAt(0) === 't' ? 'top' : 'bottom', h = pos.charAt(1) === 'l' ? 'left' : 'right';
       var sa = function (side, px) { return 'calc(' + px + 'px + env(safe-area-inset-' + side + ',0px))'; };
@@ -205,6 +216,13 @@
     ['keydown', 'keyup', 'keypress', 'pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach(function (ev) { host.addEventListener(ev, function (e) { if (ev === 'keydown' && e.key === 'Escape') close(); e.stopPropagation(); }, ev === 'touchstart' || ev === 'wheel' ? { passive: true } : false); });
     document.addEventListener('keydown', function (e) { if (isOpen && e.key === 'Escape') close(); });
     window.addEventListener('resize', place);
+    var lastY = window.scrollY || 0, hideT = 0;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY || 0;
+      if (!isOpen && y > lastY + 6 && y > 80) btn.classList.add('hid');
+      else if (y < lastY - 6) btn.classList.remove('hid');
+      lastY = y; clearTimeout(hideT); hideT = setTimeout(function () { btn.classList.remove('hid'); }, 900);
+    }, { passive: true });
     api.open = open; api.close = close;
 
     new MutationObserver(function () { if (override && override !== pageLang()) { override = null; try { localStorage.removeItem(LS); } catch (e) {} } render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });

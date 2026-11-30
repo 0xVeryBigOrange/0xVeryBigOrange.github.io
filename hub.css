@@ -42,6 +42,10 @@ footer a{color:var(--or)}
 @media (max-width:640px){
   .hero{padding:28px 0 10px}.hero p{font-size:15px}
   .grid{grid-template-columns:1fr;gap:12px}
-  .xb span{display:none}.xb{padding:0 10px}
-  .chips{top:53px}
+  .xb span{display:none}.xb{padding:0;width:44px;height:44px;justify-content:center}
+  .lg button{min-width:44px;height:42px;display:grid;place-items:center;padding:0 6px}
+  .chips a{padding:11px 15px}
+  .me img{width:36px;height:36px}
+  .chips{top:65px}
+  .grp{scroll-margin-top:130px}
 }

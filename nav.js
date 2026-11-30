@@ -4,7 +4,7 @@
  * Optional attributes on the script tag:
  *   data-pos="br|bl|tr|tl"   corner for the floating button (default br)
  *   data-x="16" data-y="16"  offsets in px from that corner (desktop)
- *   data-mx / data-my         offsets on phones (<=640px); default same as data-x / data-y
+ *   data-mx / data-my         offsets on phones (<=640px wide, or touch landscape <=500px tall); default = data-x / data-y
  *   data-mpos="br|bl|tr|tl"  corner on phones (default = data-pos)
  *   data-compact="1"          icon-only button; data-mcompact="1|0" overrides on phones
  *   data-nobutton="1"         no floating button (hub page / site has its own trigger: call OBONav.open())
@@ -87,6 +87,7 @@
   var current = null;
   PROJECTS.forEach(function (p) { var b = norm(p.url); if (here.indexOf(b) === 0 && (!current || b.length > norm(current.url).length)) current = p; });
 
+  var MQ = '(max-width:640px), (pointer:coarse) and (max-height:500px)';
   var CSS = [
     ':host{all:initial}',
     '*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,sans-serif}',
@@ -123,7 +124,7 @@
     '.ft a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:10px;font-size:13px;font-weight:600;background:rgba(255,255,255,.07);color:#fafafa;white-space:nowrap}',
     '.ft a:hover{background:rgba(255,255,255,.12)}.ft a.h{background:#fb923c;color:#111}',
     '.ft svg{width:14px;height:14px;fill:currentColor}',
-    '@media (max-width:640px){',
+    '@media ' + MQ + '{',
     ' .pn{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%;max-width:100%;max-height:82vh;max-height:82dvh;border-radius:18px 18px 0 0;border-left:0;border-right:0;border-bottom:0;transform:translateY(100%)}',
     ' .pn.on{transform:none}',
     ' .hd:before{content:"";position:absolute;left:50%;top:6px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(255,255,255,.2)}',
@@ -169,7 +170,7 @@
     root.appendChild(bd); root.appendChild(pn); if (!nobtn) root.appendChild(btn);
 
     function place() {
-      var mob = window.matchMedia('(max-width:640px)').matches;
+      var mob = window.matchMedia(MQ).matches;
       pos = mob ? cfg('mpos', cfg('pos', 'br')) : cfg('pos', 'br');
       btn.classList.toggle('c', (mob ? cfg('mcompact', cfg('compact', '')) : cfg('compact', '')) === '1');
       var ox = +(mob ? cfg('mx', cfg('x', 16)) : cfg('x', 16)), oy = +(mob ? cfg('my', cfg('y', 16)) : cfg('y', 16));

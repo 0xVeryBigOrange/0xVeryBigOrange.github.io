@@ -40,16 +40,17 @@
         fromAth: (price / ath - 1) * 100
       });
     }
-    add(ath, '2025-10-06 收盘高点', '6 Oct 2025 closing high', 'CoinMetrics PriceUSD', 'CoinMetrics PriceUSD', 'ath');
-    add(ref.ma_200w.price, '200 周均线', '200-week average', ref.ma_200w.source + '，截至 ' + ref.ma_200w.date, ref.ma_200w.source + ', as of ' + ref.ma_200w.date, 'ref');
-    add(ref.prev_cycle_intraday_high.price, '上一轮盘中高点 $69,000', 'Prior intraday high $69,000', ref.prev_cycle_intraday_high.source, ref.prev_cycle_intraday_high.source, 'ref');
-    add(ref.prev_cycle_close_ath.price, '上一轮收盘高点', 'Prior closing high', ref.prev_cycle_close_ath.date + ' ' + ref.prev_cycle_close_ath.source, ref.prev_cycle_close_ath.date + ' ' + ref.prev_cycle_close_ath.source, 'ref');
+    add(ath, '2025-10-06 收盘高点', '6 Oct 2025 closing high', 'CoinMetrics PriceUSD 收盘', 'CoinMetrics PriceUSD close', 'ath');
+    add(ref.ma_200w.price, '200 周均线', '200-week average', '最近 1400 个日收盘的简单平均（200 周），截至 ' + ref.ma_200w.date, 'Simple average of the last 1400 daily closes (200 weeks), as of ' + ref.ma_200w.date, 'ref');
+    add(ref.prev_cycle_intraday_high.price, '上一轮盘中高点 $69,000', 'Prior intraday high $69,000', 'Binance BTCUSDT 在 ' + ref.prev_cycle_intraday_high.date + ' 的日线最高价（K 线最高价 = 69000）', 'Binance BTCUSDT 1d high on ' + ref.prev_cycle_intraday_high.date + ' (kline high = 69000)', 'ref');
+    add(ref.prev_cycle_close_ath.price, '上一轮收盘高点', 'Prior closing high', ref.prev_cycle_close_ath.date + ' CoinMetrics PriceUSD 收盘', ref.prev_cycle_close_ath.date + ' CoinMetrics PriceUSD close', 'ref');
     if (ref.realized_price) {
-      add(ref.realized_price.price, '已实现价格', 'Realized price', '截至 ' + ref.realized_price.date + '。' + ref.realized_price.source, 'As of ' + ref.realized_price.date + '. ' + ref.realized_price.source, 'ref');
+      add(ref.realized_price.price, '已实现价格', 'Realized price', '截至 ' + ref.realized_price.date + '。用 CoinMetrics 市值 ÷ MVRV ÷ 流通量（CapMrktCurUSD / CapMVRVCur / SplyCur）。序列在这一天结束，没有往后补。', 'As of ' + ref.realized_price.date + '. CoinMetrics CapMrktCurUSD / CapMVRVCur / SplyCur. Series ends on this date; not extended.', 'ref');
     }
-    add(live, '现价', 'Live price', (livePrice && livePrice.source) || 'ticker', (livePrice && livePrice.source) || 'ticker', 'live');
+    const venue = (livePrice && livePrice.source) || 'Binance';
+    add(live, '现价', 'Live price', venue + ' 现货', venue + ' spot', 'live');
     if (livePrice && livePrice.low_24h) {
-      add(livePrice.low_24h, '24 小时最低', '24h low', 'Binance 24h ticker', 'Binance 24h ticker', 'low');
+      add(livePrice.low_24h, '24 小时最低', '24h low', 'Binance 24 小时行情', 'Binance 24h ticker', 'low');
     }
     const ex = ref.extrapolation;
     if (ex) {
@@ -278,7 +279,11 @@
       const up = r.return_pct >= 0;
       return '<span style="color:' + (up ? 'var(--green)' : 'var(--red)') + '">' + (up ? '+' : '') + r.return_pct.toFixed(0) + '%</span>';
     }
-    host.innerHTML = '<table><thead><tr><th>' + (zh() ? '高点 → 低点' : 'Peak → trough') + '</th><th>' + (zh() ? '跌幅' : 'Drop') + '</th><th>1m</th><th>3m</th><th>6m</th><th>12m</th></tr></thead><tbody>' +
+    const m1 = zh() ? '1个月' : '1m';
+    const m3 = zh() ? '3个月' : '3m';
+    const m6 = zh() ? '6个月' : '6m';
+    const m12 = zh() ? '12个月' : '12m';
+    host.innerHTML = '<table><thead><tr><th>' + (zh() ? '高点 → 低点' : 'Peak → trough') + '</th><th>' + (zh() ? '跌幅' : 'Drop') + '</th><th>' + m1 + '</th><th>' + m3 + '</th><th>' + m6 + '</th><th>' + m12 + '</th></tr></thead><tbody>' +
       rows.map(function (d) {
         const b = d.returns_after_trough;
         return '<tr><td>' + d.peak_date + ' → ' + d.trough_date + '</td><td>' + d.drawdown_pct.toFixed(1) + '%</td><td>' + cell(b, 'm1') + '</td><td>' + cell(b, 'm3') + '</td><td>' + cell(b, 'm6') + '</td><td>' + cell(b, 'm12') + '</td></tr>';

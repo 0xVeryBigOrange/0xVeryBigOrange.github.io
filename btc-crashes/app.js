@@ -338,7 +338,11 @@ function renderPriceChart() {
               if (!hits.length) return [];
               const hit = hits.sort((a, b) => a.drawdown_pct - b.drawdown_pct)[0];
               const narrative = narratives.crashes.find(n => n.peak_date === hit.peak_date && n.trough_date === hit.trough_date);
-              const name = narrative ? (currentLang === 'zh' ? narrative.name_zh : narrative.name_en) : (hit.kind === 'local' ? 'local' : 'ATH cycle');
+              const name = narrative
+                ? (currentLang === 'zh' ? narrative.name_zh : narrative.name_en)
+                : (hit.kind === 'local'
+                  ? (currentLang === 'zh' ? '局部回撤' : 'local')
+                  : (currentLang === 'zh' ? '周期回撤' : 'ATH cycle'));
               const rec = hit.recovery_days
                 ? (currentLang === 'zh' ? `收复前高 ${hit.recovery_days} 天` : `retook peak in ${hit.recovery_days}d`)
                 : (currentLang === 'zh' ? '尚未收复前高' : 'prior peak not yet retaken');
@@ -807,7 +811,7 @@ function showCardTooltip(e) {
     ` : ''}
     ${ma200w !== 'N/A' ? `
     <div class="tooltip-row">
-      <span>${currentLang === 'zh' ? '距200周MA' : 'vs 200w MA'}:</span>
+      <span>${currentLang === 'zh' ? '距200周均线' : 'vs 200w MA'}:</span>
       <strong>${parseFloat(ma200w).toFixed(1)}%</strong>
     </div>
     ` : ''}

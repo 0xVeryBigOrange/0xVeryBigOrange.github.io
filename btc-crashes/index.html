@@ -218,6 +218,15 @@
       font-size: 13px;
       color: var(--text-secondary);
     }
+
+    .method-note {
+      max-width: 980px;
+      margin: -28px auto 0;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      text-align: center;
+    }
     
     /* Section */
     section {
@@ -365,7 +374,7 @@
     
     /* Tooltip */
     .tooltip {
-      position: absolute;
+      position: fixed;
       background: rgba(20, 22, 28, 0.98);
       border: 1px solid var(--orange);
       border-radius: 12px;
@@ -501,6 +510,10 @@
     <div class="stats-grid" id="statsGrid">
       <!-- JS populated -->
     </div>
+    <p class="method-note">
+      <span class="zh">算法：周期级回撤 = 历史收盘新高到下一次收盘新高之前的最低收盘，跌幅至少 10%。天数一律用结束日期减开始日期，不用样本序号。恢复天数只统计已经重新站上前高的回撤；当前这轮不计入平均。跌幅 ≥50% 的深熊单独给出，因为大量 10–30% 的小回撤几天就收复，会把总平均数拉低。2020-03-12 和 2024-08-05 是局部高点，不是历史新高。</span>
+      <span class="en">Method: an ATH-cycle drawdown runs from an all-time-high close to the lowest close before the next ATH, at least −10%. Every duration is an end date minus a start date, never a row count. Recovery averages include only crashes that have retaken the prior peak; the current one is excluded. Crashes of −50% or worse are shown separately, because many −10% to −30% dips recover in days and pull the mean down. 2020-03-12 and 2024-08-05 are local peaks, not all-time highs.</span>
+    </p>
 
     <section>
       <h2 class="section-title zh">📈 历史价格走势（对数坐标）</h2>
@@ -551,8 +564,8 @@
         <!-- JS populated -->
       </div>
       <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted);">
-        <span class="zh">策略：当BTC距ATH回撤达到指定百分比时买入，持有指定年限。表格显示历史平均回报。</span>
-        <span class="en">Strategy: Buy when BTC drawdown from ATH reaches specified %, hold for specified years. Table shows historical average returns.</span>
+        <span class="zh">规则：收盘第一次跌到距当时历史高点 −30%/−50%/−70% 时买入，持有满 1/2/4 个日历年的那个收盘卖出。每一段连续处于阈值下方只记一次。请看中位数：平均数会被 2011–2013 年从个位数美元涨起来的样本拉得很高。</span>
+        <span class="en">Rule: buy the first close that reaches −30%/−50%/−70% from the ATH then in force, sell the close on or after 1/2/4 calendar years. One entry per episode. Read the median: the mean is dominated by 2011–2013 entries that started from single-digit dollars.</span>
       </p>
     </section>
   </main>

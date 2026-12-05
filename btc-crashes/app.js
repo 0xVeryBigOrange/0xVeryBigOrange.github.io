@@ -6,33 +6,51 @@ let narratives = null;
 let currentLang = 'zh';
 let priceChart = null;
 let underwaterChart = null;
+let comparisonChart = null;
 let livePrice = null;
 
 // Fetch live BTC price client-side
 async function fetchLivePrice() {
   try {
-    const response = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT');
+    const response = await fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT');
+    if (!response.ok) throw new Error('binance vision ' + response.status);
     const data = await response.json();
     return {
       price: parseFloat(data.lastPrice),
       low_24h: parseFloat(data.lowPrice),
       high_24h: parseFloat(data.highPrice),
-      change_24h_pct: parseFloat(data.priceChangePercent)
+      change_24h_pct: parseFloat(data.priceChangePercent),
+      source: 'Binance'
     };
   } catch (e) {
-    // Fallback to Coinbase
     try {
-      const response = await fetch('https://api.coinbase.com/v2/prices/BTC-USD/spot');
+      const response = await fetch('https://api.kraken.com/0/public/Ticker?pair=XBTUSD');
       const data = await response.json();
+      const t = data.result.XXBTZUSD;
+      const last = parseFloat(t.c[0]);
+      const open = parseFloat(t.o);
       return {
-        price: parseFloat(data.data.amount),
-        low_24h: null,
-        high_24h: null,
-        change_24h_pct: null
+        price: last,
+        low_24h: parseFloat(t.l[1]),
+        high_24h: parseFloat(t.h[1]),
+        change_24h_pct: ((last - open) / open) * 100,
+        source: 'Kraken'
       };
     } catch (e2) {
-      console.error('Could not fetch live price:', e, e2);
-      return null;
+      try {
+        const response = await fetch('https://api.coinbase.com/v2/prices/BTC-USD/spot');
+        const data = await response.json();
+        return {
+          price: parseFloat(data.data.amount),
+          low_24h: null,
+          high_24h: null,
+          change_24h_pct: null,
+          source: 'Coinbase'
+        };
+      } catch (e3) {
+        console.error('Could not fetch live price:', e, e2, e3);
+        return null;
+      }
     }
   }
 }
@@ -65,13 +83,14 @@ async function loadData() {
     narratives = await narrativesResponse.json();
     livePrice = await fetchLivePrice();
     
-    // Update ongoing crash with live price if newer
-    if (livePrice && btcData.drawdowns) {
+    // If the live 24h low undercuts the stored trough, keep the trough honest.
+    if (livePrice && btcData.drawdowns && livePrice.low_24h) {
       const ongoing = btcData.drawdowns.find(d => d.ongoing);
-      if (ongoing && livePrice.price < ongoing.trough_price) {
-        ongoing.trough_price = livePrice.price;
+      if (ongoing && livePrice.low_24h < ongoing.trough_price) {
+        ongoing.trough_price = livePrice.low_24h;
         ongoing.trough_date = new Date().toISOString().split('T')[0];
-        ongoing.drawdown_pct = ((livePrice.price - ongoing.peak_price) / ongoing.peak_price) * 100;
+        ongoing.trough_intraday = true;
+        ongoing.drawdown_pct = ((livePrice.low_24h - ongoing.peak_price) / ongoing.peak_price) * 100;
       }
     }
     
@@ -117,22 +136,28 @@ function updateHero() {
     maximumFractionDigits: 2
   })}`;
   
+  const low = livePrice?.low_24h;
+  const lowDD = low ? ((low - ath) / ath) * 100 : null;
   const changeEl = document.getElementById('priceChange');
   changeEl.className = `price-change ${change24h < 0 ? 'down' : 'up'}`;
+  const lowZh = low ? ` · 24h低 $${Math.round(low).toLocaleString('en-US')}（距ATH ${lowDD.toFixed(1)}%）` : '';
+  const lowEn = low ? ` · 24h low $${Math.round(low).toLocaleString('en-US')} (${lowDD.toFixed(1)}% from ATH)` : '';
   changeEl.innerHTML = `
-    <span class="zh">24h: ${change24h.toFixed(1)}% · 距ATH ${currentDD.toFixed(1)}%</span>
-    <span class="en">24h: ${change24h.toFixed(1)}% · From ATH ${currentDD.toFixed(1)}%</span>
+    <span class="zh">24h ${change24h.toFixed(1)}% · 现价距ATH ${currentDD.toFixed(1)}%${lowZh}</span>
+    <span class="en">24h ${change24h.toFixed(1)}% · last is ${currentDD.toFixed(1)}% from ATH${lowEn}</span>
   `;
 }
 
 function updateStats() {
   const stats = btcData.statistics;
   
+  const deepAvg = stats.deep_50_average_recovery_days;
+  const deepMed = stats.deep_50_median_recovery_days;
   document.getElementById('statsGrid').innerHTML = `
     <div class="stat-card">
       <div class="stat-value">${stats.total_drawdowns}</div>
-      <div class="stat-label zh">重大崩盘</div>
-      <div class="stat-label en">Major Crashes</div>
+      <div class="stat-label zh">周期级回撤（≥10%，新高到再创新高）</div>
+      <div class="stat-label en">ATH-cycle drawdowns ≥10%</div>
     </div>
     <div class="stat-card">
       <div class="stat-value">${stats.worst_drawdown_pct.toFixed(1)}%</div>
@@ -141,13 +166,18 @@ function updateStats() {
     </div>
     <div class="stat-card">
       <div class="stat-value">${stats.average_drawdown_pct.toFixed(1)}%</div>
-      <div class="stat-label zh">平均跌幅</div>
-      <div class="stat-label en">Average Drawdown</div>
+      <div class="stat-label zh">平均跌幅 · 中位 ${stats.median_drawdown_pct.toFixed(1)}%</div>
+      <div class="stat-label en">Average · median ${stats.median_drawdown_pct.toFixed(1)}%</div>
     </div>
     <div class="stat-card">
       <div class="stat-value">${Math.round(stats.average_recovery_days || 0)}<span class="zh">天</span><span class="en">d</span></div>
-      <div class="stat-label zh">平均恢复（已恢复崩盘）</div>
-      <div class="stat-label en">Avg Recovery (Recovered)</div>
+      <div class="stat-label zh">已收复前高的平均恢复 · 中位 ${stats.median_recovery_days} 天</div>
+      <div class="stat-label en">Mean recovery of crashes that retook the peak · median ${stats.median_recovery_days}d</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">${deepAvg ? Math.round(deepAvg) : '—'}<span class="zh">天</span><span class="en">d</span></div>
+      <div class="stat-label zh">跌幅≥50%且已收复：平均恢复 · 中位 ${deepMed || '—'} 天（${stats.deep_50_count} 次）</div>
+      <div class="stat-label en">≥50% and recovered: mean recovery · median ${deepMed || '—'}d (n=${stats.deep_50_count})</div>
     </div>
   `;
 }
@@ -176,9 +206,12 @@ function renderPriceChart() {
     priceChart.destroy();
   }
   
-  // Prepare crash annotations
+  // Prepare crash annotations (labels must exist on the category axis)
+  const labelSet = new Set(sampledDates);
   const crashAnnotations = {};
-  btcData.drawdowns.slice(0, 10).forEach((dd, idx) => {
+  const shaded = btcData.drawdowns.filter(d => d.kind === 'local' || d.drawdown_pct <= -30);
+  shaded.forEach((dd, idx) => {
+    if (!labelSet.has(dd.peak_date) || !labelSet.has(dd.trough_date)) return;
     const narrative = narratives.crashes.find(n => 
       n.peak_date === dd.peak_date || n.trough_date === dd.trough_date
     );
@@ -244,6 +277,23 @@ function renderPriceChart() {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2
               });
+            },
+            afterBody: function(items) {
+              const date = items[0].label;
+              const hits = btcData.drawdowns.filter(d => d.peak_date <= date && date <= d.trough_date);
+              if (!hits.length) return [];
+              const hit = hits.sort((a, b) => a.drawdown_pct - b.drawdown_pct)[0];
+              const narrative = narratives.crashes.find(n => n.peak_date === hit.peak_date && n.trough_date === hit.trough_date);
+              const name = narrative ? (currentLang === 'zh' ? narrative.name_zh : narrative.name_en) : (hit.kind === 'local' ? 'local' : 'ATH cycle');
+              const rec = hit.recovery_days
+                ? (currentLang === 'zh' ? `收复前高 ${hit.recovery_days} 天` : `retook peak in ${hit.recovery_days}d`)
+                : (currentLang === 'zh' ? '尚未收复前高' : 'prior peak not yet retaken');
+              return [
+                name,
+                `${hit.drawdown_pct.toFixed(1)}% · ${hit.peak_date} → ${hit.trough_date}`,
+                (currentLang === 'zh' ? `高点到低点 ${hit.days_to_trough} 天` : `${hit.days_to_trough} days peak to trough`),
+                rec
+              ];
             }
           }
         },
@@ -394,18 +444,20 @@ function renderUnderwaterChart() {
 function renderCrashCards() {
   const timeline = document.getElementById('crashesTimeline');
   
-  // Top 10 worst crashes
-  const topCrashes = [...btcData.drawdowns]
+  // Deepest ATH-cycle crashes, plus the named local events (COVID, yen-carry).
+  const cycles = btcData.drawdowns.filter(d => d.kind !== 'local');
+  const locals = btcData.drawdowns.filter(d => d.kind === 'local');
+  const topCrashes = [...cycles]
     .sort((a, b) => a.drawdown_pct - b.drawdown_pct)
-    .slice(0, 10);
+    .slice(0, 8)
+    .concat(locals)
+    .sort((a, b) => a.drawdown_pct - b.drawdown_pct);
   
   timeline.innerHTML = topCrashes.map(dd => {
     const isOngoing = dd.ongoing || false;
     
-    const narrative = narratives.crashes.find(n => 
-      n.peak_date === dd.peak_date || n.trough_date === dd.trough_date ||
-      (Math.abs(new Date(n.peak_date) - new Date(dd.peak_date)) < 7*86400000)
-    );
+    const narrative = narratives.crashes.find(n => n.peak_date === dd.peak_date && n.trough_date === dd.trough_date)
+      || narratives.crashes.find(n => n.trough_date === dd.trough_date);
     
     const title = narrative 
       ? (currentLang === 'zh' ? narrative.name_zh : narrative.name_en)
@@ -565,7 +617,8 @@ function renderComparisonChart() {
   
   const canvas = document.getElementById('comparisonChartCanvas');
   if (canvas) {
-    new Chart(canvas, {
+    if (comparisonChart) comparisonChart.destroy();
+    comparisonChart = new Chart(canvas, {
       type: 'bar',
       data: {
         labels: labels,

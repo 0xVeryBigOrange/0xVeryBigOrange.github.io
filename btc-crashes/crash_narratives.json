@@ -4,82 +4,82 @@
       "id": "2011-06-crash",
       "peak_date": "2011-06-08",
       "trough_date": "2011-11-18",
-      "name_zh": "2011年Mt.Gox闪崩",
+      "name_zh": "2011年 Mt.Gox 闪崩",
       "name_en": "2011 Mt.Gox Flash Crash",
-      "cause_zh": "Mt.Gox交易所被黑客攻击，大量BTC被盗。早期市场流动性枯竭。",
-      "cause_en": "Mt.Gox exchange hack - massive BTC theft. Early market liquidity crisis."
+      "cause_zh": "2011年6月 Mt.Gox 安全事故后价格从约 $29 收盘跌到约 $2。来源：当代交易所报道与 CoinMetrics 日收盘。",
+      "cause_en": "After the June 2011 Mt.Gox security breach, the close fell from about $29 to about $2. Sources: contemporary exchange reports and CoinMetrics daily closes."
     },
     {
       "id": "2013-04-crash",
       "peak_date": "2013-04-09",
       "trough_date": "2013-07-06",
-      "name_zh": "2013年4月塞浦路斯危机后崩盘",
-      "name_en": "2013 April Post-Cyprus Crash",
-      "cause_zh": "塞浦路斯银行危机引发BTC暴涨至$230后快速回调。",
-      "cause_en": "Cyprus banking crisis drove BTC to $230, followed by rapid correction."
+      "name_zh": "2013年4–7月回调",
+      "name_en": "2013 April–July Pullback",
+      "cause_zh": "塞浦路斯银行危机后 BTC 冲到 $230 附近，随后三个月回吐。来源：CoinMetrics 日收盘。",
+      "cause_en": "After the Cyprus banking crisis BTC ran to about $230, then gave the move back over three months. Source: CoinMetrics daily closes."
     },
     {
       "id": "2013-2015-bear",
       "peak_date": "2013-12-04",
       "trough_date": "2015-01-14",
-      "name_zh": "2013-2015年超级熊市",
-      "name_en": "2013-2015 Super Bear Market",
-      "cause_zh": "中国央行禁止金融机构参与比特币交易，Mt.Gox 2014年2月倒闭（85万BTC损失），全球监管收紧。",
-      "cause_en": "China banned financial institutions from Bitcoin, Mt.Gox collapsed Feb 2014 (850k BTC lost), global regulatory crackdown."
+      "name_zh": "2013–2015 年熊市",
+      "name_en": "2013–2015 Bear Market",
+      "cause_zh": "2013年12月收盘高点 $1,135 之后：中国限制金融机构参与比特币，2014年2月 Mt.Gox 破产（约 85 万 BTC 损失）。来源：央行公告、Mt.Gox 破产文件、CoinMetrics。",
+      "cause_en": "After the 4 Dec 2013 close of $1,135: China barred financial institutions from Bitcoin, and Mt.Gox collapsed in Feb 2014 (about 850k BTC lost). Sources: PBOC notice, Mt.Gox filings, CoinMetrics."
     },
     {
       "id": "2017-2018-bear",
       "peak_date": "2017-12-16",
       "trough_date": "2018-12-15",
-      "name_zh": "2017-2018年加密寒冬",
-      "name_en": "2017-2018 Crypto Winter",
-      "cause_zh": "$19,641历史高点后的超级泡沫破裂，ICO项目崩盘，各国加强监管。",
-      "cause_en": "Bubble burst after $19,641 ATH, ICO projects collapsed, global regulatory tightening."
+      "name_zh": "2017–2018 年加密寒冬",
+      "name_en": "2017–2018 Crypto Winter",
+      "cause_zh": "收盘高点在 2017-12-16（$19,641），收盘低点在 2018-12-15（$3,185），相隔 364 天。2017-12-19 到 2018-12-14 正好 360 天。随后是 ICO 退潮和监管收紧。来源：CoinMetrics PriceUSD。",
+      "cause_en": "Close peak 16 Dec 2017 ($19,641) to close trough 15 Dec 2018 ($3,185) is 364 calendar days. 19 Dec 2017 to 14 Dec 2018 is exactly 360 days. ICO boom faded and regulation tightened. Source: CoinMetrics PriceUSD."
     },
     {
-      "id": "2020-03-312",
-      "peak_date": "2020-02-13",
-      "trough_date": "2020-03-13",
-      "name_zh": "2020年3·12黑色星期四",
-      "name_en": "2020 March 12 'Black Thursday'",
-      "cause_zh": "COVID-19疫情全球大流行，美股熔断，全球金融市场崩盘，BTC单日暴跌50%。来源：各大新闻、交易所数据。",
-      "cause_en": "COVID-19 pandemic, US stock circuit breakers, global market crash, BTC crashed 50% in one day. Source: Major news outlets, exchange data."
+      "id": "2020-03-covid",
+      "peak_date": "2020-02-14",
+      "trough_date": "2020-03-12",
+      "name_zh": "2020年3月12日 COVID 崩盘",
+      "name_en": "2020-03-12 COVID Crash",
+      "cause_zh": "局部高点（不是历史新高）：2020-02-14 收盘 $10,362 到 2020-03-12 收盘 $4,959，27 天跌 52%。当天全球股市熔断。来源：CoinMetrics；WHO 大流行声明与美股熔断为公开新闻。",
+      "cause_en": "Local peak, not an ATH: 14 Feb 2020 close $10,362 to 12 Mar 2020 close $4,959, −52% in 27 days. Global equities hit circuit breakers the same day. Sources: CoinMetrics; WHO pandemic declaration and US circuit breakers are public news."
     },
     {
       "id": "2021-05-519",
       "peak_date": "2021-04-13",
       "trough_date": "2021-07-20",
-      "name_zh": "2021年5·19中国矿业大迁徙",
-      "name_en": "2021 May 19 China Mining Ban",
-      "cause_zh": "中国宣布全面禁止比特币挖矿和交易，全网算力暴跌50%，马斯克叫停特斯拉接受BTC。",
-      "cause_en": "China banned Bitcoin mining and trading, hashrate dropped 50%, Musk stopped Tesla accepting BTC."
+      "name_zh": "2021年5–7月中国挖矿禁令",
+      "name_en": "2021 May–July China Mining Ban",
+      "cause_zh": "2021年5月国务院金融委点名打击比特币挖矿和交易，国内矿场关闭，全网算力大降。同期马斯克宣布特斯拉暂停接受 BTC。来源：国务院会议通稿、CoinMetrics。",
+      "cause_en": "In May 2021 China's State Council named Bitcoin mining and trading as a crackdown target; domestic mines shut and hashrate fell. Tesla also stopped accepting BTC. Sources: State Council readout, CoinMetrics."
     },
     {
       "id": "2021-2022-bear",
       "peak_date": "2021-11-08",
       "trough_date": "2022-11-09",
-      "name_zh": "2021-2022年熊市三杀",
-      "name_en": "2021-2022 Bear Market Triple Kill",
-      "cause_zh": "美联储加息、LUNA/UST 2022年5月崩盘（$600亿蒸发）、三箭资本破产、FTX 2022年11月暴雷。",
-      "cause_en": "Fed rate hikes, LUNA/UST May 2022 collapse ($60B evaporated), Three Arrows Capital bankruptcy, FTX Nov 2022 implosion."
+      "name_zh": "2021–2022 年 LUNA / FTX 熊市",
+      "name_en": "2021–2022 LUNA / FTX Bear",
+      "cause_zh": "CoinMetrics 收盘高点 2021-11-08 $67,542，低点 2022-11-09 $15,758（FTX 申请破产次日附近）。中间还有 2022年5月 Terra/LUNA 崩溃和三箭资本爆仓。来源：CoinMetrics、Terra 与 FTX 破产新闻。",
+      "cause_en": "CoinMetrics close peak 8 Nov 2021 $67,542, trough 9 Nov 2022 $15,758, around FTX's bankruptcy. In between: the May 2022 Terra/LUNA collapse and Three Arrows Capital. Sources: CoinMetrics, Terra and FTX bankruptcy news."
     },
     {
-      "id": "2024-08-yen-carry",
-      "peak_date": "2024-07-29",
+      "id": "2024-08-yen",
+      "peak_date": "2024-07-28",
       "trough_date": "2024-08-05",
-      "name_zh": "2024年8月日元套息交易平仓",
-      "name_en": "2024 August Yen Carry Trade Unwind",
-      "cause_zh": "日本央行意外加息，日元单日暴涨，全球套息交易（借日元买风险资产）被迫平仓。来源：Bloomberg、CNBC报道。",
-      "cause_en": "BOJ surprise rate hike, yen surged, global carry trades (borrow yen, buy risk assets) forced to unwind. Source: Bloomberg, CNBC."
+      "name_zh": "2024年8月5日日元套息平仓",
+      "name_en": "2024-08-05 Yen-Carry Unwind",
+      "cause_zh": "局部高点：2024-07-28 收盘 $68,171 到 2024-08-05 收盘 $54,344，8 天跌 20%。日本央行当周加息，日元急升，全球风险资产同跌。来源：CoinMetrics；日本央行决议与当日股市报道（Bloomberg / Reuters）。",
+      "cause_en": "Local peak: 28 Jul 2024 close $68,171 to 5 Aug 2024 close $54,344, −20% in 8 days. The BOJ hiked that week, the yen jumped, and risk assets sold off together. Sources: CoinMetrics; BOJ decision and same-day equity coverage (Bloomberg / Reuters)."
     },
     {
       "id": "2025-2026-ongoing",
       "peak_date": "2025-10-06",
       "trough_date": "2026-12-05",
-      "name_zh": "2025-2026年崩盘【当前】",
-      "name_en": "2025-2026 Drawdown [ONGOING]",
-      "cause_zh": "从2025年10月高点$124,824回落至今日$44,100（-64.7%）。今日(2026-12-05)BTC再次暴跌-16.7%，24小时低点$42,000。具体触发因素待确认（数据来源：CoinMetrics + 实时报价）。",
-      "cause_en": "From Oct 2025 peak of $124,824 to today $44,100 (-64.7%). Today (Dec 5, 2026) BTC crashed another -16.7%, 24h low $42,000. Specific triggers to be confirmed (data: CoinMetrics + live quotes)."
+      "name_zh": "2025–2026 年回撤（进行中）",
+      "name_en": "2025–2026 Drawdown (ongoing)",
+      "cause_zh": "CoinMetrics 收盘高点 2025-10-06 $124,824。截至 2026-12-05，Binance BTCUSDT 24 小时最低 $42,000，距该高点约 −66%。这一轮还没收复前高。除了价格路径，触发原因没有用单一叙事去概括。",
+      "cause_en": "CoinMetrics close high on 6 Oct 2025 was $124,824. As of 5 Dec 2026 the Binance BTCUSDT 24h low is $42,000, about −66% from that high. The prior peak is not yet retaken. No single cause is asserted beyond the price path."
     }
   ]
 }

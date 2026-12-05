@@ -535,6 +535,26 @@
         </table>
       </div>
     </section>
+
+    <section>
+      <h2 class="section-title zh">📊 跌幅 vs 恢复时间对比</h2>
+      <h2 class="section-title en">📊 Drawdown vs Recovery Time</h2>
+      <div class="chart-container" id="comparisonChart">
+        <canvas id="comparisonChartCanvas"></canvas>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title zh">💰 "抄底"策略历史回报表</h2>
+      <h2 class="section-title en">💰 "Buy the Dip" Historical Returns</h2>
+      <div class="table-container" id="buyHoldTable">
+        <!-- JS populated -->
+      </div>
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted);">
+        <span class="zh">策略：当BTC距ATH回撤达到指定百分比时买入，持有指定年限。表格显示历史平均回报。</span>
+        <span class="en">Strategy: Buy when BTC drawdown from ATH reaches specified %, hold for specified years. Table shows historical average returns.</span>
+      </p>
+    </section>
   </main>
 
   <footer>
@@ -564,6 +584,7 @@
 
   <script src="https://0xverybigorange.github.io/nav.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

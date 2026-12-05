@@ -2,75 +2,84 @@
   "crashes": [
     {
       "id": "2011-06-crash",
-      "peak_date": "2011-06-10",
-      "trough_date": "2011-11-21",
+      "peak_date": "2011-06-08",
+      "trough_date": "2011-11-18",
       "name_zh": "2011年Mt.Gox闪崩",
       "name_en": "2011 Mt.Gox Flash Crash",
-      "trigger_zh": "Mt.Gox交易所被黑客攻击，大量BTC被盗并抛售。早期市场流动性枯竭。",
-      "trigger_en": "Mt.Gox exchange hack - massive BTC theft and panic selling. Early market liquidity crisis."
+      "cause_zh": "Mt.Gox交易所被黑客攻击，大量BTC被盗。早期市场流动性枯竭。",
+      "cause_en": "Mt.Gox exchange hack - massive BTC theft. Early market liquidity crisis."
     },
     {
       "id": "2013-04-crash",
-      "peak_date": "2013-04-08",
-      "trough_date": "2013-04-16",
+      "peak_date": "2013-04-09",
+      "trough_date": "2013-07-06",
       "name_zh": "2013年4月塞浦路斯危机后崩盘",
       "name_en": "2013 April Post-Cyprus Crash",
-      "trigger_zh": "塞浦路斯银行危机引发BTC暴涨至$266后快速回调，获利盘涌出。",
-      "trigger_en": "Cyprus banking crisis drove BTC to $266, followed by rapid profit-taking."
+      "cause_zh": "塞浦路斯银行危机引发BTC暴涨至$230后快速回调。",
+      "cause_en": "Cyprus banking crisis drove BTC to $230, followed by rapid correction."
     },
     {
       "id": "2013-2015-bear",
-      "peak_date": "2013-11-30",
-      "trough_date": "2015-01-16",
+      "peak_date": "2013-12-04",
+      "trough_date": "2015-01-14",
       "name_zh": "2013-2015年超级熊市",
       "name_en": "2013-2015 Super Bear Market",
-      "trigger_zh": "中国央行禁止金融机构参与比特币交易，Mt.Gox倒闭，全球监管收紧。",
-      "trigger_en": "China banned financial institutions from Bitcoin, Mt.Gox collapsed, global regulatory crackdown."
-    },
-    {
-      "id": "2017-06-crash",
-      "peak_date": "2017-06-10",
-      "trough_date": "2017-07-16",
-      "name_zh": "2017年6月牛市中期回调",
-      "name_en": "2017 June Bull Market Correction",
-      "trigger_zh": "从$3000快速回调，ICO泡沫担忧，以太坊分叉不确定性。",
-      "trigger_en": "Pullback from $3000, ICO bubble concerns, Ethereum fork uncertainty."
+      "cause_zh": "中国央行禁止金融机构参与比特币交易，Mt.Gox 2014年2月倒闭（85万BTC损失），全球监管收紧。",
+      "cause_en": "China banned financial institutions from Bitcoin, Mt.Gox collapsed Feb 2014 (850k BTC lost), global regulatory crackdown."
     },
     {
       "id": "2017-2018-bear",
-      "peak_date": "2017-12-19",
-      "trough_date": "2018-12-14",
+      "peak_date": "2017-12-16",
+      "trough_date": "2018-12-15",
       "name_zh": "2017-2018年加密寒冬",
       "name_en": "2017-2018 Crypto Winter",
-      "trigger_zh": "历史最高点$20,000后的超级泡沫破裂，ICO项目崩盘，监管收紧。",
-      "trigger_en": "Bubble burst after $20k ATH, ICO projects collapsed, global regulatory tightening."
+      "cause_zh": "$19,641历史高点后的超级泡沫破裂，ICO项目崩盘，各国加强监管。",
+      "cause_en": "Bubble burst after $19,641 ATH, ICO projects collapsed, global regulatory tightening."
+    },
+    {
+      "id": "2020-03-312",
+      "peak_date": "2020-02-13",
+      "trough_date": "2020-03-13",
+      "name_zh": "2020年3·12黑色星期四",
+      "name_en": "2020 March 12 'Black Thursday'",
+      "cause_zh": "COVID-19疫情全球大流行，美股熔断，全球金融市场崩盘，BTC单日暴跌50%。来源：各大新闻、交易所数据。",
+      "cause_en": "COVID-19 pandemic, US stock circuit breakers, global market crash, BTC crashed 50% in one day. Source: Major news outlets, exchange data."
     },
     {
       "id": "2021-05-519",
-      "peak_date": "2021-04-14",
-      "trough_date": "2021-07-19",
+      "peak_date": "2021-04-13",
+      "trough_date": "2021-07-20",
       "name_zh": "2021年5·19中国矿业大迁徙",
       "name_en": "2021 May 19 China Mining Ban",
-      "trigger_zh": "中国宣布全面禁止比特币挖矿和交易，全网算力暴跌50%，马斯克叫停特斯拉接受BTC。",
-      "trigger_en": "China banned Bitcoin mining and trading, hashrate dropped 50%, Musk stopped Tesla accepting BTC."
+      "cause_zh": "中国宣布全面禁止比特币挖矿和交易，全网算力暴跌50%，马斯克叫停特斯拉接受BTC。",
+      "cause_en": "China banned Bitcoin mining and trading, hashrate dropped 50%, Musk stopped Tesla accepting BTC."
     },
     {
       "id": "2021-2022-bear",
-      "peak_date": "2021-11-12",
-      "trough_date": "2022-11-23",
+      "peak_date": "2021-11-08",
+      "trough_date": "2022-11-09",
       "name_zh": "2021-2022年熊市三杀",
       "name_en": "2021-2022 Bear Market Triple Kill",
-      "trigger_zh": "美联储加息、LUNA/UST崩盘、三箭资本破产、FTX暴雷，三重利空叠加。",
-      "trigger_en": "Fed rate hikes, LUNA/UST collapse, Three Arrows Capital bankruptcy, FTX implosion - triple kill."
+      "cause_zh": "美联储加息、LUNA/UST 2022年5月崩盘（$600亿蒸发）、三箭资本破产、FTX 2022年11月暴雷。",
+      "cause_en": "Fed rate hikes, LUNA/UST May 2022 collapse ($60B evaporated), Three Arrows Capital bankruptcy, FTX Nov 2022 implosion."
+    },
+    {
+      "id": "2024-08-yen-carry",
+      "peak_date": "2024-07-29",
+      "trough_date": "2024-08-05",
+      "name_zh": "2024年8月日元套息交易平仓",
+      "name_en": "2024 August Yen Carry Trade Unwind",
+      "cause_zh": "日本央行意外加息，日元单日暴涨，全球套息交易（借日元买风险资产）被迫平仓。来源：Bloomberg、CNBC报道。",
+      "cause_en": "BOJ surprise rate hike, yen surged, global carry trades (borrow yen, buy risk assets) forced to unwind. Source: Bloomberg, CNBC."
     },
     {
       "id": "2025-2026-ongoing",
       "peak_date": "2025-10-06",
-      "trough_date": "2026-12-04",
+      "trough_date": "2026-12-05",
       "name_zh": "2025-2026年崩盘【当前】",
       "name_en": "2025-2026 Drawdown [ONGOING]",
-      "trigger_zh": "从2025年10月高点$125,000回落，当前数据显示-57.2%跌幅。今日(2026-12-05)BTC再次大跌-16%。具体触发因素待确认。",
-      "trigger_en": "From Oct 2025 peak of $125,000, current data shows -57.2% drawdown. Today (Dec 5, 2026) BTC crashed another -16%. Specific triggers to be confirmed."
+      "cause_zh": "从2025年10月高点$124,824回落至今日$44,100（-64.7%）。今日(2026-12-05)BTC再次暴跌-16.7%，24小时低点$42,000。具体触发因素待确认（数据来源：CoinMetrics + 实时报价）。",
+      "cause_en": "From Oct 2025 peak of $124,824 to today $44,100 (-64.7%). Today (Dec 5, 2026) BTC crashed another -16.7%, 24h low $42,000. Specific triggers to be confirmed (data: CoinMetrics + live quotes)."
     }
   ]
 }

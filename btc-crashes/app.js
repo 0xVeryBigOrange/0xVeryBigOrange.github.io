@@ -25,6 +25,15 @@ function formatChange(value) {
   return (value > 0 ? '+' : '') + value.toFixed(1) + '%';
 }
 
+// Ticker changes use two decimals so a real 0 stays visible as 0.00%.
+function formatTickerChange(value) {
+  const n = finiteNumber(value);
+  if (n == null) return null;
+  const text = (Math.round(n * 100) / 100).toFixed(2);
+  if (text === '0.00' || text === '-0.00') return '0.00%';
+  return (text.charAt(0) === '-' ? '' : '+') + text + '%';
+}
+
 async function fetchJson(url, ms) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
@@ -47,6 +56,8 @@ function quoteFromBinance(data) {
     price: price,
     low_24h: low != null && low > 0 ? low : null,
     change_24h_pct: change,
+    // priceChangePercent is the rolling 24h figure on this ticker.
+    change_kind: change == null ? null : 'rolling_24h',
     exchange: 'Binance',
     pair: 'BTCUSDT',
     quote: 'USDT',
@@ -59,13 +70,17 @@ function quoteFromKraken(data) {
   const t = data && data.result && data.result.XXBTZUSD;
   if (!t) return null;
   const price = finiteNumber(t.c && t.c[0]);
+  // Kraken `o` is today's opening price (00:00 UTC), not a rolling 24h open.
+  // `l[1]` is the low over the last 24 hours; `l[0]` is today's low.
   const open = finiteNumber(t.o);
   const low = finiteNumber(t.l && t.l[1]);
   if (price == null || price <= 0) return null;
+  const change = open != null && open > 0 ? ((price - open) / open) * 100 : null;
   return {
     price: price,
     low_24h: low != null && low > 0 ? low : null,
-    change_24h_pct: open ? ((price - open) / open) * 100 : null,
+    change_24h_pct: change,
+    change_kind: change == null ? null : 'utc_today',
     exchange: 'Kraken',
     pair: 'XBTUSD',
     quote: 'USD',
@@ -81,6 +96,7 @@ function quoteFromCoinbase(data) {
     price: price,
     low_24h: null,
     change_24h_pct: null,
+    change_kind: null,
     exchange: 'Coinbase',
     pair: 'BTC-USD',
     quote: 'USD',
@@ -258,10 +274,15 @@ function renderLive() {
   const fromAth = ath ? ((q.price - ath) / ath) * 100 : null;
   const parts = [];
   parts.push('<div class="live-line">' + (zh ? '最新成交价距 ' : 'Last trade versus the ') + athDate + (zh ? ' 历史收盘高点 ' : ' closing high: ') + (fromAth == null ? '—' : formatChange(fromAth)) + '</div>');
-  if (q.change_24h_pct == null) {
-    parts.push('<div class="live-line">' + (zh ? '这个来源没有 24 小时涨跌。不借用别的交易所或旧数据包的涨跌。' : 'This source has no 24h change. None is borrowed from another exchange or from the saved file.') + '</div>');
-  } else {
-    parts.push('<div class="live-line">' + (zh ? '同一笔行情的滚动 24 小时涨跌 ' : 'Rolling 24h change from this same quote ') + formatChange(q.change_24h_pct) + '</div>');
+  const changeText = formatTickerChange(q.change_24h_pct);
+  const changeName = q.change_kind === 'utc_today'
+    ? (zh ? 'UTC 今日涨跌' : 'Change since 00:00 UTC')
+    : q.change_kind === 'rolling_24h'
+      ? (zh ? '滚动 24 小时涨跌' : '24h rolling change')
+      : null;
+  // A missing change is omitted. A real 0 stays, because formatTickerChange(0) is "0.00%".
+  if (changeText != null && changeName) {
+    parts.push('<div class="live-line" data-change-kind="' + q.change_kind + '">' + changeName + ' ' + changeText + '</div>');
   }
   if (q.low_24h == null) {
     parts.push('<div class="live-line">' + (zh ? '这个来源没有 24 小时最低价。' : 'This source has no 24h low.') + '</div>');

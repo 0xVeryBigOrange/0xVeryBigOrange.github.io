@@ -33,72 +33,60 @@ def load_coinmetrics():
     print(f"  ✓ Loaded {len(prices)} days from CoinMetrics")
     return prices
 
-def fetch_binance_recent():
-    """Fetch recent Binance data to extend CoinMetrics"""
-    print("📡 Fetching recent Binance data...")
-    
-    # Get data from May 2026 onward
-    start_time = int(datetime(2026, 5, 24).timestamp() * 1000)
-    end_time = int(datetime.now().timestamp() * 1000)
-    
+BINANCE_VISION = "https://data-api.binance.vision"
+
+def fetch_binance_klines(start_dt):
+    """Daily BTCUSDT closes from the public Binance vision mirror (api.binance.com returns 451 here)."""
+    print(f"📡 Fetching Binance vision daily klines from {start_dt.date()}...")
     all_data = {}
-    current_time = start_time
-    
+    current_time = int(start_dt.timestamp() * 1000)
+    end_time = int(datetime.now().timestamp() * 1000)
+
     while current_time < end_time:
+        url = f"{BINANCE_VISION}/api/v3/klines?symbol=BTCUSDT&interval=1d&startTime={current_time}&limit=1000"
+        req = urllib.request.Request(url)
+        req.add_header('User-Agent', 'Mozilla/5.0')
         try:
-            url = f"https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&startTime={current_time}&limit=1000"
-            req = urllib.request.Request(url)
-            req.add_header('User-Agent', 'Mozilla/5.0')
-            
-            with urllib.request.urlopen(req, timeout=10) as response:
+            with urllib.request.urlopen(req, timeout=30) as response:
                 klines = json.loads(response.read().decode())
-                
-                if not klines:
-                    break
-                
-                for kline in klines:
-                    ts_ms = kline[0]
-                    close = float(kline[4])
-                    date = datetime.fromtimestamp(ts_ms / 1000).strftime('%Y-%m-%d')
-                    all_data[date] = close
-                
-                current_time = klines[-1][0] + 86400000
-                
-                if len(klines) < 1000:
-                    break
-                    
-            time.sleep(0.3)
-            
-        except urllib.error.HTTPError as e:
-            if e.code == 451:
-                print(f"  ⚠ Binance blocked (451), using CoinMetrics only")
-                break
-            else:
-                print(f"  ⚠ Binance error: {e}")
-                break
         except Exception as e:
-            print(f"  ⚠ Error: {e}")
+            print(f"  ⚠ Binance vision error: {e}")
             break
-    
-    print(f"  ✓ Loaded {len(all_data)} days from Binance")
+        if not klines:
+            break
+        for kline in klines:
+            ts_ms = kline[0]
+            close = float(kline[4])
+            low = float(kline[3])
+            date = datetime.fromtimestamp(ts_ms / 1000).strftime('%Y-%m-%d')
+            all_data[date] = {'close': close, 'low': low}
+        current_time = klines[-1][0] + 86400000
+        if len(klines) < 1000:
+            break
+        time.sleep(0.2)
+
+    print(f"  ✓ Loaded {len(all_data)} Binance daily candles")
     return all_data
 
 def fetch_live_price():
-    """Fetch current BTC price"""
+    """Current BTCUSDT 24h ticker. Vision mirror has CORS * and is not geo-blocked."""
+    url = f"{BINANCE_VISION}/api/v3/ticker/24hr?symbol=BTCUSDT"
+    req = urllib.request.Request(url)
+    req.add_header('User-Agent', 'Mozilla/5.0')
     try:
-        url = "https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT"
-        req = urllib.request.Request(url)
-        req.add_header('User-Agent', 'Mozilla/5.0')
-        
-        with urllib.request.urlopen(req, timeout=10) as response:
+        with urllib.request.urlopen(req, timeout=15) as response:
             data = json.loads(response.read().decode())
             return {
                 'price': float(data['lastPrice']),
                 'low_24h': float(data['lowPrice']),
                 'high_24h': float(data['highPrice']),
-                'change_24h_pct': float(data['priceChangePercent'])
+                'open_24h': float(data['openPrice']),
+                'change_24h_pct': float(data['priceChangePercent']),
+                'source': 'Binance BTCUSDT 24h ticker (data-api.binance.vision)',
+                'timestamp': datetime.now().isoformat()
             }
-    except:
+    except Exception as e:
+        print(f"  ⚠ Live ticker error: {e}")
         return None
 
 def fetch_fear_greed_index():
@@ -194,6 +182,7 @@ def compute_drawdowns_proper(prices, fng_data):
                 
                 if dd_pct <= -10:  # Only >= 10% drawdowns
                     drawdowns.append({
+                        'kind': 'ath_cycle',
                         'peak_date': dd_start,
                         'peak_price': prices[dd_start],
                         'trough_date': dd_trough_date,
@@ -228,6 +217,7 @@ def compute_drawdowns_proper(prices, fng_data):
         
         if dd_pct <= -10:
             drawdowns.append({
+                'kind': 'ath_cycle',
                 'peak_date': dd_start,
                 'peak_price': prices[dd_start],
                 'trough_date': dd_trough_date,
@@ -244,42 +234,48 @@ def compute_drawdowns_proper(prices, fng_data):
     return drawdowns
 
 def add_metrics(dd, prices, dates, fng_data):
-    """Add all metrics to a drawdown"""
+    """Add all metrics to a drawdown - using REAL DATE DIFFERENCES"""
     peak_date = dd['peak_date']
     trough_date = dd['trough_date']
     peak_price = dd['peak_price']
     trough_price = dd['trough_price']
     
-    peak_idx = dates.index(peak_date)
-    trough_idx = dates.index(trough_date)
+    peak_dt = datetime.strptime(peak_date, '%Y-%m-%d')
+    trough_dt = datetime.strptime(trough_date, '%Y-%m-%d')
     
-    # Days to trough
-    dd['days_to_trough'] = trough_idx - peak_idx
+    # Days to trough - REAL DATE DIFFERENCE
+    dd['days_to_trough'] = (trough_dt - peak_dt).days
     
-    # Rebound +20%, +50%
+    # Rebound +20%, +50% - using REAL DATES
     dd['rebound_20_days'] = None
     dd['rebound_50_days'] = None
     target_20 = trough_price * 1.20
     target_50 = trough_price * 1.50
     
+    trough_idx = dates.index(trough_date)
+    
     for i in range(trough_idx + 1, len(dates)):
-        p = prices[dates[i]]
+        date = dates[i]
+        p = prices[date]
         
         if dd['rebound_20_days'] is None and p >= target_20:
-            dd['rebound_20_days'] = i - trough_idx
+            # Calculate REAL days from trough
+            dd['rebound_20_days'] = (datetime.strptime(date, '%Y-%m-%d') - trough_dt).days
         
         if dd['rebound_50_days'] is None and p >= target_50:
-            dd['rebound_50_days'] = i - trough_idx
+            dd['rebound_50_days'] = (datetime.strptime(date, '%Y-%m-%d') - trough_dt).days
         
         if dd['rebound_50_days']:
             break
     
-    # Recovery to peak
+    # Recovery to peak - using REAL DATES
     dd['recovery_days'] = None
     if not dd.get('ongoing'):
         for i in range(trough_idx + 1, len(dates)):
-            if prices[dates[i]] >= peak_price:
-                dd['recovery_days'] = i - trough_idx
+            date = dates[i]
+            if prices[date] >= peak_price:
+                # Calculate REAL days from trough to recovery
+                dd['recovery_days'] = (datetime.strptime(date, '%Y-%m-%d') - trough_dt).days
                 break
     
     # 200-week MA at trough
@@ -331,17 +327,23 @@ def compute_buy_hold_returns(prices, drawdowns):
     for dd_level in dd_levels:
         for hold_period in hold_days:
             buys = []
-            
+            in_zone = False
+
             for i, date in enumerate(dates):
-                if underwater[date]['drawdown_pct'] <= -dd_level:
-                    # Buy signal
+                below = underwater[date]['drawdown_pct'] <= -dd_level
+                # One entry per episode: the first close that crosses the threshold.
+                if below and not in_zone:
                     buy_price = prices[date]
-                    sell_idx = i + hold_period
-                    
-                    if sell_idx < len(dates):
-                        sell_price = prices[dates[sell_idx]]
-                        ret = ((sell_price - buy_price) / buy_price) * 100
-                        buys.append(ret)
+                    buy_dt = datetime.strptime(date, '%Y-%m-%d')
+                    target = buy_dt + timedelta(days=hold_period)
+                    sell_price = None
+                    for j in range(i + 1, len(dates)):
+                        if datetime.strptime(dates[j], '%Y-%m-%d') >= target:
+                            sell_price = prices[dates[j]]
+                            break
+                    if sell_price is not None:
+                        buys.append(((sell_price - buy_price) / buy_price) * 100)
+                in_zone = below
             
             if buys:
                 strategies.append({
@@ -359,22 +361,77 @@ def compute_buy_hold_returns(prices, drawdowns):
     print(f"  ✓ Computed {len(strategies)} strategies")
     return strategies
 
+def days_between(a, b):
+    return (datetime.strptime(b, '%Y-%m-%d') - datetime.strptime(a, '%Y-%m-%d')).days
+
+def find_named_local(prices, trough_date, lookback_days, event_id):
+    """
+    Local peak/trough (not a new-ATH cycle):
+    peak = highest close in the lookback window that is not exceeded before trough_date.
+    trough = trough_date close.
+    """
+    dates = sorted(prices.keys())
+    if trough_date not in prices:
+        print(f"  ⚠ {event_id}: trough {trough_date} missing")
+        return None
+    trough_dt = datetime.strptime(trough_date, '%Y-%m-%d')
+    window_start = (trough_dt - timedelta(days=lookback_days)).strftime('%Y-%m-%d')
+    candidates = [d for d in dates if window_start <= d < trough_date]
+    if not candidates:
+        return None
+    peak_date = max(candidates, key=lambda d: prices[d])
+    # If a later close inside the window is higher, max() already picked it.
+    # Confirm nothing between peak and trough exceeds the peak (it can't, by construction of max).
+    peak_price = prices[peak_date]
+    trough_price = prices[trough_date]
+    dd_pct = ((trough_price - peak_price) / peak_price) * 100
+    return {
+        'id': event_id,
+        'kind': 'local',
+        'peak_date': peak_date,
+        'peak_price': peak_price,
+        'trough_date': trough_date,
+        'trough_price': trough_price,
+        'drawdown_pct': dd_pct
+    }
+
+def apply_intraday_low(drawdowns, live):
+    """If today's 24h low is under the ongoing cycle trough, that low is the trough."""
+    if not live or live.get('low_24h') is None:
+        return
+    today = datetime.now().strftime('%Y-%m-%d')
+    for dd in drawdowns:
+        if not dd.get('ongoing'):
+            continue
+        if live['low_24h'] < dd['trough_price']:
+            dd['trough_date'] = today
+            dd['trough_price'] = live['low_24h']
+            dd['trough_intraday'] = True
+            dd['drawdown_pct'] = ((live['low_24h'] - dd['peak_price']) / dd['peak_price']) * 100
+            dd['days_to_trough'] = days_between(dd['peak_date'], today)
+            print(f"  ✓ Ongoing trough updated to 24h low ${live['low_24h']:,.2f} ({dd['drawdown_pct']:.1f}%)")
+
 def main():
     print("🚀 Building complete Bitcoin crash dataset\n")
     
     # Load data
     coinmetrics = load_coinmetrics()
-    binance = fetch_binance_recent()
+    last_cm = max(coinmetrics.keys())
+    # Binance daily closes extend the series after CoinMetrics ends.
+    # History stays on CoinMetrics PriceUSD so published anchors are not restated.
+    binance = fetch_binance_klines(datetime.strptime(last_cm, '%Y-%m-%d') + timedelta(days=1))
     
-    # Merge (Binance overrides for recent dates)
-    prices = {**coinmetrics, **binance}
+    prices = dict(coinmetrics)
+    for date, candle in binance.items():
+        if date > last_cm:
+            prices[date] = candle['close']
     
     # Add today if we got live price
     live = fetch_live_price()
     if live:
         today = datetime.now().strftime('%Y-%m-%d')
         prices[today] = live['price']
-        print(f"  ✓ Added today's price: ${live['price']:,.2f}")
+        print(f"  ✓ Live price: ${live['price']:,.2f}  24h low ${live['low_24h']:,.2f}  24h {live['change_24h_pct']:+.2f}%")
     
     dates = sorted(prices.keys())
     print(f"\n📊 Total: {len(prices)} days ({dates[0]} to {dates[-1]})")
@@ -382,17 +439,45 @@ def main():
     # Fetch F&G
     fng = fetch_fear_greed_index()
     
-    # Compute drawdowns
+    # Compute ATH-cycle drawdowns (new high → lowest close before the next new high)
     drawdowns = compute_drawdowns_proper(prices, fng)
-    
+    for dd in drawdowns:
+        dd.setdefault('kind', 'ath_cycle')
+
+    # Named local corrections that sit inside a larger cycle (documented on the page).
+    for trough_date, lookback, event_id in (
+        ('2020-03-12', 90, '2020-03-covid'),
+        ('2024-08-05', 45, '2024-08-yen'),
+    ):
+        local = find_named_local(prices, trough_date, lookback, event_id)
+        if local:
+            add_metrics(local, prices, dates, fng)
+            drawdowns.append(local)
+            print(f"  ✓ Local {event_id}: {local['peak_date']} → {local['trough_date']} {local['drawdown_pct']:.1f}% in {local['days_to_trough']}d")
+
+    apply_intraday_low(drawdowns, live)
+    for dd in drawdowns:
+        if dd.get('trough_intraday'):
+            add_metrics(dd, prices, dates, fng)
+
     # Sort by magnitude
     drawdowns.sort(key=lambda x: x['drawdown_pct'])
+
+    # Date-subtraction check the user asked for.
+    span_360 = days_between('2017-12-19', '2018-12-14')
+    print(f"\n🔎 CHECK 2017-12-19 → 2018-12-14 = {span_360} calendar days")
+    bear = next(d for d in drawdowns if d['peak_date'].startswith('2017-12') and d.get('kind') == 'ath_cycle')
+    bear_span = days_between(bear['peak_date'], bear['trough_date'])
+    print(f"   2017 cycle uses closes {bear['peak_date']} → {bear['trough_date']} = {bear['days_to_trough']}d (date diff {bear_span})")
+    if bear['days_to_trough'] != bear_span or span_360 != 360:
+        raise SystemExit('duration check failed')
     
     print("\n📋 Top 10 worst crashes:")
     for i, dd in enumerate(drawdowns[:10]):
         status = " [ONGOING]" if dd.get('ongoing') else ""
+        kind = dd.get('kind', '')
         rec = f", recovery {dd['recovery_days']}d" if dd.get('recovery_days') else ""
-        print(f"  {i+1}. {dd['peak_date']} (${dd['peak_price']:,.0f}) → {dd['trough_date']} (${dd['trough_price']:,.0f}): {dd['drawdown_pct']:.1f}%{rec}{status}")
+        print(f"  {i+1}. [{kind}] {dd['peak_date']} (${dd['peak_price']:,.0f}) → {dd['trough_date']} (${dd['trough_price']:,.0f}): {dd['drawdown_pct']:.1f}% peak→trough {dd['days_to_trough']}d{rec}{status}")
     
     # Underwater
     underwater = compute_underwater(prices)
@@ -400,17 +485,27 @@ def main():
     # Buy-hold strategies
     strategies = compute_buy_hold_returns(prices, drawdowns)
     
-    # Stats (only recovered crashes)
-    recovered = [d for d in drawdowns if d.get('recovery_days')]
-    
+    # Stats: ATH-cycle drawdowns only. Recovery stats use crashes that have already retaken the prior peak.
+    cycles = [d for d in drawdowns if d.get('kind') == 'ath_cycle']
+    recovered = [d for d in cycles if d.get('recovery_days')]
+    deep = [d for d in recovered if d['drawdown_pct'] <= -50]
+
+    def _median(xs):
+        xs = sorted(xs)
+        return xs[len(xs)//2] if xs else None
+
     stats = {
-        'total_drawdowns': len(drawdowns),
+        'definition': 'ATH-cycle: peak close is an all-time high; trough is the lowest close before the next ATH. Durations are calendar days (date subtraction), not row counts. Recovery stats exclude crashes that have not yet retaken the prior peak, including the current one.',
+        'total_drawdowns': len(cycles),
         'recovered_drawdowns': len(recovered),
-        'average_drawdown_pct': sum(d['drawdown_pct'] for d in drawdowns) / len(drawdowns),
-        'median_drawdown_pct': sorted([d['drawdown_pct'] for d in drawdowns])[len(drawdowns)//2],
-        'worst_drawdown_pct': min(d['drawdown_pct'] for d in drawdowns),
+        'average_drawdown_pct': sum(d['drawdown_pct'] for d in cycles) / len(cycles),
+        'median_drawdown_pct': _median([d['drawdown_pct'] for d in cycles]),
+        'worst_drawdown_pct': min(d['drawdown_pct'] for d in cycles),
         'average_recovery_days': sum(d['recovery_days'] for d in recovered) / len(recovered) if recovered else None,
-        'median_recovery_days': sorted([d['recovery_days'] for d in recovered])[len(recovered)//2] if recovered else None
+        'median_recovery_days': _median([d['recovery_days'] for d in recovered]),
+        'deep_50_count': len(deep),
+        'deep_50_average_recovery_days': sum(d['recovery_days'] for d in deep) / len(deep) if deep else None,
+        'deep_50_median_recovery_days': _median([d['recovery_days'] for d in deep]),
     }
     
     print(f"\n📈 Statistics (recovered crashes only):")
@@ -420,11 +515,17 @@ def main():
     # Output
     output = {
         'generated_at': datetime.now().isoformat(),
+        'methodology': {
+            'price': 'Daily close = CoinMetrics PriceUSD through the last CoinMetrics day, then Binance BTCUSDT 1d close. Today’s hero price and the current trough use the live Binance 24h ticker (last and low), because the daily candle is not finished.',
+            'ath_drawdown': 'From an all-time-high close to the lowest close before the next all-time-high close. Kept when the drop is at least 10%.',
+            'local_drawdown': '2020-03-12 and 2024-08-05 are local peaks: highest close in the lookback window before that trough, not a new ATH. They are tagged kind=local and are excluded from the average/median recovery stats.',
+            'durations': 'peak→trough, trough→+20%, trough→+50%, and trough→recovery are (end date − start date) in calendar days. Recovery is the first close at or above the prior peak. +20%/+50% are the first closes at or above trough×1.2 / trough×1.5.'
+        },
         'data_sources': [
-            'CoinMetrics community data - Daily PriceUSD 2010-07 to 2026-05',
-            'Binance BTCUSDT 1d klines - 2026-05 to present',
-            'Alternative.me Fear & Greed Index - 2018+',
-            'Live price from Binance ticker API'
+            'CoinMetrics community csv/btc.csv column PriceUSD — daily closes, 2010-07-18 through last published day',
+            'Binance BTCUSDT 1d klines via data-api.binance.vision — daily closes after CoinMetrics ends',
+            'Binance BTCUSDT 24h ticker via data-api.binance.vision — live last price and 24h low',
+            'Alternative.me Fear & Greed Index — daily, 2018+'
         ],
         'total_days': len(prices),
         'date_range': {

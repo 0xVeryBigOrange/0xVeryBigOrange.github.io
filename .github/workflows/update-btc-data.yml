@@ -1,0 +1,44 @@
+name: Update Bitcoin Crash Data
+
+on:
+  schedule:
+    # Run every day at 00:00 UTC
+    - cron: '0 0 * * *'
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          
+      - name: Fetch and update BTC data
+        run: |
+          cd btc-crashes
+          python3 fetch_data.py
+          
+      - name: Check for changes
+        id: check_changes
+        run: |
+          cd btc-crashes
+          if git diff --quiet btc_data.json; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+          fi
+          
+      - name: Commit and push if changed
+        if: steps.check_changes.outputs.changed == 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add btc-crashes/btc_data.json
+          git commit -m "🔄 自动更新BTC崩盘数据 | Auto-update BTC crash data"
+          git push

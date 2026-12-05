@@ -4,589 +4,455 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>比特币崩盘史 · Bitcoin Crash History | 大橙子</title>
-  <meta name="description" content="比特币历史上每一次重大崩盘的完整数据：2011年-93%、2017-18熊市-83%、2020年312、2021-22 LUNA/FTX、当前崩盘...真实数据，深度复盘。">
-  <meta property="og:title" content="比特币崩盘史 · Bitcoin Crash History">
-  <meta property="og:description" content="记录比特币每一次崩盘：从2011年-93%到2026年正在发生的-57%。真实历史数据，完整复盘分析。">
+  <meta name="description" content="比特币每一次重大回撤的收盘数据、恢复时间，以及用历史深度推出来的这轮参考价。">
+  <meta property="og:title" content="比特币崩盘史">
+  <meta property="og:description" content="从 2011 年至今的比特币回撤，加上这轮抄底参考价。">
   <meta property="og:image" content="https://0xverybigorange.github.io/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0c0d11">
+  <meta name="theme-color" content="#07080c">
   <link rel="icon" href="../avatar.jpg">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --bg-dark: #0a0b0d;
-      --bg-card: #14161c;
-      --bg-hover: #1a1d25;
-      --text-primary: #ffffff;
-      --text-secondary: #a1a1aa;
-      --text-muted: #71717a;
+      --bg: #07080c;
+      --glass: rgba(18, 20, 28, 0.72);
+      --glass-2: rgba(255,255,255,0.04);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --dim: #71717a;
       --orange: #fb923c;
-      --orange-dark: #ea580c;
-      --red: #ef4444;
-      --green: #22c55e;
-      --border: rgba(255,255,255,0.1);
-      --shadow: 0 8px 32px rgba(0,0,0,0.4);
+      --orange-2: #fdba74;
+      --red: #f87171;
+      --green: #4ade80;
+      --line: rgba(255,255,255,0.08);
+      --shadow: 0 20px 50px rgba(0,0,0,.35);
     }
-    
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
-      background: var(--bg-dark);
-      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
     }
-    
-    .container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0 20px;
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(900px 420px at 15% -10%, rgba(251,146,60,.18), transparent 60%),
+        radial-gradient(700px 380px at 90% 0%, rgba(239,68,68,.12), transparent 55%),
+        radial-gradient(800px 500px at 50% 110%, rgba(56,189,248,.06), transparent 50%);
     }
-    
-    /* Header */
-    header {
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      background: rgba(10,11,13,0.95);
-      backdrop-filter: blur(10px);
-      z-index: 100;
+    .sticky-stack {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7,8,12,.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
     }
-    
-    .header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
+    .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: linear-gradient(90deg, var(--orange), #f43f5e); }
+    header.top { padding: 14px 0 8px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+    .top-row, .cat-row { display: flex; align-items: center; gap: 12px; }
+    .top-row { justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 10px; color: var(--orange); text-decoration: none; font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
+    .logo span.mark { font-size: 22px; filter: drop-shadow(0 0 10px rgba(251,146,60,.7)); }
+    .tools { display: flex; align-items: center; gap: 10px; }
+    .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+    .lang button { background: transparent; border: 0; color: var(--muted); padding: 6px 12px; cursor: pointer; font-weight: 700; font-size: 12px; }
+    .lang button.on, .lang button.active { background: var(--orange); color: #1a1008; }
+    .stat-card { padding: 16px 12px; text-align: center; background: var(--glass); border: 1px solid var(--line); border-radius: 18px; }
+    .stat-value { display: block; font-size: 26px; color: var(--orange); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .stat-label { display: block; margin-top: 4px; color: var(--dim); font-size: 12px; line-height: 1.4; }
+    tr.table-ongoing td { color: var(--red); }
+    .x-link { display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 13px; font-weight: 650; background: var(--glass-2); }
+    .x-link:hover { border-color: rgba(251,146,60,.6); }
+    .hamb { display: none; width: 40px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--glass-2); color: var(--text); font-size: 18px; cursor: pointer; }
+    .cattabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 8px 0 10px; flex: 1; }
+    .cattabs::-webkit-scrollbar { display: none; }
+    .cattabs a, .drop > button.tab {
+      flex: none; color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 650;
+      padding: 7px 12px; border-radius: 999px; border: 1px solid transparent; background: transparent; cursor: pointer;
     }
-    
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--orange);
-      text-decoration: none;
+    .cattabs a.on, .drop > button.tab.on { color: #1a1008; background: var(--orange); }
+    .cattabs a:hover, .drop > button.tab:hover { color: var(--text); background: rgba(255,255,255,.06); }
+    .drop { position: relative; flex: none; }
+    .dropmenu {
+      display: none; position: absolute; top: calc(100% + 6px); left: 0; min-width: 180px;
+      background: rgba(16,18,24,.96); border: 1px solid var(--line); border-radius: 14px; padding: 6px;
+      box-shadow: var(--shadow);
     }
-    
-    .logo-icon {
-      font-size: 28px;
+    .drop:hover .dropmenu, .drop:focus-within .dropmenu { display: block; }
+    .dropmenu a { display: block; padding: 8px 10px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 13px; }
+    .dropmenu a:hover, .dropmenu a.on { background: rgba(251,146,60,.14); color: var(--orange-2); }
+    .scrim { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 45; }
+    .scrim.on { display: block; }
+    .catpanel {
+      display: none; position: fixed; z-index: 46; left: 12px; right: 12px; top: 108px;
+      max-height: min(70vh, 560px); overflow: auto;
+      background: rgba(14,16,22,.97); border: 1px solid var(--line); border-radius: 18px; padding: 12px;
+      box-shadow: var(--shadow);
     }
-    
-    .header-links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    
-    .lang-toggle {
-      display: flex;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    
-    .lang-btn {
-      padding: 6px 12px;
-      background: transparent;
-      border: none;
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-    
-    .lang-btn.active {
-      background: var(--orange);
-      color: var(--bg-dark);
-    }
-    
-    .x-link {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text-primary);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-    
-    .x-link:hover {
-      background: var(--bg-hover);
-      border-color: var(--orange);
-    }
-    
-    /* Hero */
-    .hero {
-      padding: 60px 0 40px;
-      text-align: center;
-    }
-    
+    .catpanel.on { display: block; }
+    .catpanel .g { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); padding: 10px 8px 4px; }
+    .catpanel a { display: block; padding: 9px 10px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 14px; }
+    .catpanel a:hover, .catpanel a.on { background: rgba(251,146,60,.12); color: var(--orange-2); }
+    main { position: relative; z-index: 1; }
+    section { scroll-margin-top: 124px; margin: 28px 0 64px; }
+    .hero { position: relative; padding: 54px 0 10px; text-align: center; overflow: hidden; scroll-margin-top: 124px; }
+    #particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .hero h1 {
-      font-size: 42px;
-      font-weight: 900;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: fadeInUp 0.8s ease;
+      position: relative; font-size: clamp(36px, 6vw, 64px); font-weight: 850; letter-spacing: -.04em; line-height: 1.05;
+      background: linear-gradient(120deg, #fff 10%, var(--orange-2) 45%, var(--orange) 70%, #fb7185 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    
-    .hero p {
-      font-size: 16px;
-      color: var(--text-secondary);
-      max-width: 800px;
-      margin: 0 auto 32px;
-      animation: fadeInUp 0.8s ease 0.2s both;
+    .hero .lede { position: relative; max-width: 680px; margin: 14px auto 28px; color: var(--muted); font-size: 16px; }
+    .ticker {
+      position: relative; display: inline-block; min-width: min(560px, 100%);
+      padding: 22px 28px 18px; border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border: 1px solid rgba(251,146,60,.35);
+      box-shadow: 0 0 0 1px rgba(251,146,60,.08), 0 20px 60px rgba(251,146,60,.08);
+      animation: glow 3.2s ease-in-out infinite;
     }
-    
-    .current-price {
-      display: inline-block;
-      padding: 24px 32px;
-      background: var(--bg-card);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      animation: fadeInUp 0.8s ease 0.4s both;
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(251,146,60,.12), 0 16px 50px rgba(251,146,60,.06); }
+      50% { box-shadow: 0 0 0 1px rgba(251,146,60,.35), 0 18px 70px rgba(251,146,60,.16); }
     }
-    
-    .price-label {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
+    .ticker .k { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+    .ticker .px { font-size: clamp(36px, 6vw, 56px); font-weight: 820; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: #fff; margin-top: 4px; }
+    .ticker .sub { margin-top: 6px; font-weight: 700; color: var(--red); font-size: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 28px; }
+    .glass {
+      background: var(--glass); border: 1px solid var(--line); border-radius: 18px;
+      backdrop-filter: blur(12px); box-shadow: var(--shadow);
     }
-    
-    .price-value {
-      font-size: 36px;
-      font-weight: 800;
-      color: var(--orange);
+    .stat { padding: 16px 12px; text-align: center; }
+    .stat b { display: block; font-size: 26px; color: var(--orange); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    .stat span { display: block; margin-top: 4px; color: var(--dim); font-size: 12px; line-height: 1.4; }
+    .method-note { max-width: 860px; margin: 18px auto 0; color: var(--dim); font-size: 13px; text-align: center; }
+    h2.st { font-size: 28px; letter-spacing: -.03em; margin-bottom: 8px; }
+    .subh { color: var(--muted); margin-bottom: 18px; font-size: 14px; }
+    .chart-box { padding: 16px 12px 8px; min-height: 420px; }
+    .chart-box canvas { max-height: 460px; }
+    .ladder { display: flex; flex-direction: column; gap: 8px; }
+    .lv {
+      display: grid; grid-template-columns: 170px 1fr auto; gap: 12px; align-items: center;
+      padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.03);
     }
-    
-    .price-change {
-      font-size: 15px;
-      font-weight: 600;
-      margin-top: 8px;
-    }
-    
-    .price-change.down { color: var(--red); }
-    .price-change.up { color: var(--green); }
-    
-    /* Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-      margin: 60px 0;
-    }
-    
-    .stat-card {
-      padding: 24px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      text-align: center;
-      transition: all 0.3s;
-      animation: fadeInUp 1s ease both;
-    }
-    
-    .stat-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--orange);
-      box-shadow: var(--shadow);
-    }
-    
-    .stat-value {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--orange);
-      margin-bottom: 8px;
-    }
-    
-    .stat-label {
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    .method-note {
-      max-width: 980px;
-      margin: -28px auto 0;
-      font-size: 13px;
-      line-height: 1.7;
-      color: var(--text-muted);
-      text-align: center;
-    }
-    
-    /* Section */
-    section {
-      margin: 80px 0;
-    }
-    
-    .section-title {
-      font-size: 28px;
-      font-weight: 800;
-      margin-bottom: 24px;
-      text-align: center;
-    }
-    
-    /* Chart Container */
-    .chart-container {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      margin-bottom: 40px;
-      min-height: 500px;
-      position: relative;
-    }
-    
-    .chart-container canvas {
-      max-height: 500px;
-    }
-    
-    /* Crashes */
-    .crashes-timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    
-    .crash-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      transition: all 0.3s;
-      cursor: pointer;
-      position: relative;
-    }
-    
-    .crash-card:hover {
-      transform: translateX(8px);
-      border-color: var(--orange);
-      box-shadow: var(--shadow);
-    }
-    
-    .crash-card.ongoing {
-      border: 2px solid var(--red);
-      animation: pulse 2s ease-in-out infinite;
-    }
-    
-    .crash-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    
-    .crash-title {
-      font-size: 22px;
-      font-weight: 800;
-    }
-    
-    .crash-dates {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-    
-    .crash-drawdown {
-      font-size: 32px;
-      font-weight: 900;
-      color: var(--red);
-    }
-    
-    .crash-metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px;
-      margin-top: 16px;
-    }
-    
-    .metric {
-      padding: 12px;
-      background: var(--bg-hover);
-      border-radius: 8px;
-      text-align: center;
-    }
-    
-    .metric-value {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--orange);
-      margin-bottom: 4px;
-    }
-    
-    .metric-label {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-    
-    /* Table */
-    .table-container {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow-x: auto;
-    }
-    
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    
-    th, td {
-      padding: 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-    
-    th {
-      background: var(--bg-hover);
-      font-weight: 700;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    
-    tr:hover td {
-      background: var(--bg-hover);
-    }
-    
-    .table-ongoing {
-      color: var(--red) !important;
-      font-weight: 700;
-    }
-    
-    /* Tooltip */
-    .tooltip {
-      position: fixed;
-      background: rgba(20, 22, 28, 0.98);
-      border: 1px solid var(--orange);
-      border-radius: 12px;
-      padding: 16px;
-      pointer-events: none;
-      z-index: 1000;
-      display: none;
-      min-width: 280px;
-      box-shadow: var(--shadow);
-    }
-    
-    .tooltip.show {
-      display: block;
-    }
-    
-    .tooltip-title {
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--orange);
-    }
-    
-    .tooltip-content {
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-    
-    .tooltip-row {
-      display: flex;
-      justify-content: space-between;
-      margin: 4px 0;
-    }
-    
-    /* Footer */
-    footer {
-      margin-top: 100px;
-      padding: 40px 0;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-    
-    footer a {
-      color: var(--orange);
-      text-decoration: none;
-    }
-    
+    .lv.live { border-color: rgba(251,146,60,.7); background: rgba(251,146,60,.1); }
+    .lv.passed { opacity: .72; }
+    .lv .nm { font-weight: 750; font-size: 14px; }
+    .lv .meta { color: var(--dim); font-size: 12px; }
+    .lv .px { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+    .lv .bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.06); overflow: hidden; }
+    .lv .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #fb7185, var(--orange)); }
+    .gauge-wrap { display: grid; grid-template-columns: 72px 1fr; gap: 16px; margin-bottom: 18px; align-items: stretch; }
+    .gauge { position: relative; border-radius: 999px; background: linear-gradient(#4ade80, #fbbf24 40%, #f87171); min-height: 220px; }
+    .gauge .dot { position: absolute; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(251,146,60,.45); }
     .disclaimer {
-      margin-top: 20px;
-      padding: 20px;
-      background: rgba(239,68,68,0.1);
-      border: 1px solid var(--red);
-      border-radius: 12px;
-      font-size: 12px;
+      margin-top: 16px; padding: 14px 16px; border-radius: 14px;
+      background: rgba(248,113,113,.08); border: 1px solid rgba(248,113,113,.35); color: #fecaca; font-size: 13px;
     }
-    
-    /* Animations */
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.85; }
-    }
-    
-    /* Language */
+    .dca { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    .dca div { padding: 12px; border-radius: 14px; background: rgba(255,255,255,.03); border: 1px solid var(--line); }
+    .dca b { color: var(--orange-2); }
+    .crash-card { padding: 22px; margin-bottom: 14px; transition: transform .2s, border-color .2s; }
+    .crash-card:hover { transform: translateY(-3px); border-color: rgba(251,146,60,.45); }
+    .crash-card.ongoing { border-color: rgba(248,113,113,.7); }
+    .crash-header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .crash-title { font-size: 20px; font-weight: 800; }
+    .crash-dates, .after-label { color: var(--dim); font-size: 12px; margin-top: 4px; }
+    .crash-drawdown { font-size: 28px; font-weight: 850; color: var(--red); font-variant-numeric: tabular-nums; }
+    .crash-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 8px; margin-top: 14px; }
+    .metric { background: rgba(0,0,0,.25); border-radius: 12px; padding: 10px 8px; text-align: center; }
+    .metric-value { font-weight: 780; color: var(--orange-2); font-variant-numeric: tabular-nums; }
+    .metric-label { color: var(--dim); font-size: 11px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th { color: var(--dim); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+    tr:hover td { background: rgba(255,255,255,.03); }
+    .hm { display: grid; grid-template-columns: 52px repeat(12, 1fr); gap: 4px; align-items: center; }
+    .hm .y { color: var(--dim); font-size: 12px; }
+    .hm .c { height: 22px; border-radius: 4px; }
+    .hm .mh { color: var(--dim); font-size: 10px; text-align: center; }
+    footer { position: relative; z-index: 1; padding: 28px 0 80px; color: var(--dim); font-size: 13px; text-align: center; }
+    footer a { color: var(--orange); }
+    .tooltip { position: fixed; z-index: 80; display: none; min-width: 220px; padding: 12px 14px; border-radius: 12px; background: rgba(12,14,18,.96); border: 1px solid rgba(251,146,60,.45); pointer-events: none; }
+    .tooltip.show { display: block; }
+    .tooltip-title { font-weight: 750; margin-bottom: 6px; }
+    .tooltip-row { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--muted); }
     [data-lang="en"] .zh { display: none; }
     [data-lang="zh"] .en { display: none; }
-    
-    /* Responsive */
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 28px; }
-      .price-value { font-size: 28px; }
-      .crash-title { font-size: 18px; }
-      .chart-container { padding: 16px; min-height: 350px; }
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      .dca { grid-template-columns: 1fr 1fr; }
+      .lv { grid-template-columns: 1fr; }
+      .hamb { display: grid; place-items: center; }
+      .dropmenu { display: none !important; }
+    }
+    @media (max-width: 640px) {
+      .x-link span { display: none; }
+      .hero { padding-top: 28px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .dca { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ticker { animation: none; }
     }
   </style>
 </head>
 <body data-lang="zh">
-  <header>
-    <div class="container">
-      <div class="header-content">
-        <a href="./" class="logo">
-          <span class="logo-icon">💥</span>
-          <div>
-            <div class="zh">比特币崩盘史</div>
-            <div class="en">Bitcoin Crash History</div>
+  <div class="sticky-stack">
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="logo" href="./"><span class="mark">💥</span><span class="zh">比特币崩盘史</span><span class="en">Bitcoin Crashes</span></a>
+        <div class="tools">
+          <div class="lang" role="group">
+            <button type="button" class="lang-btn active" data-lang-btn="zh">中</button>
+            <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
           </div>
-        </a>
-        <div class="header-links">
-          <div class="lang-toggle">
-            <button class="lang-btn active" data-lang-btn="zh">中</button>
-            <button class="lang-btn" data-lang-btn="en">EN</button>
-          </div>
-          <a href="https://x.com/0xVeryBigOrange" class="x-link" target="_blank" rel="noopener">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L8.3 3.9H6.5L17.8 20z"/>
-            </svg>
+          <a class="x-link" href="https://x.com/0xVeryBigOrange" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L8.3 3.9H6.5L17.8 20z"/></svg>
             <span>@0xVeryBigOrange</span>
           </a>
         </div>
       </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="hero">
-      <h1 class="zh">比特币崩盘完全史</h1>
-      <h1 class="en">Complete Bitcoin Crash History</h1>
-      <p class="zh">从2011年-93%到2026年正在发生的崩盘，记录每一次的真实数据</p>
-      <p class="en">From 2011's -93% to today's ongoing crash — real data, every drawdown</p>
-      
-      <div class="current-price">
-        <div class="price-label zh">当前BTC价格 · 24h变化</div>
-        <div class="price-label en">Current BTC Price · 24h Change</div>
-        <div class="price-value" id="currentPrice">加载中...</div>
-        <div class="price-change down" id="priceChange">
-          <span class="zh">距ATH </span>
-          <span class="en">From ATH </span>
-          <span>...</span>
+    </header>
+    <nav class="catbar" aria-label="页面分类">
+      <div class="wrap cat-row">
+        <button class="hamb" id="hamb" type="button" aria-expanded="false" aria-controls="catpanel"><span class="zh">目录</span><span class="en">Menu</span></button>
+        <div class="cattabs" id="cattabs">
+          <a href="#overview" data-group="overview"><span class="zh">概览</span><span class="en">Now</span></a>
+          <a href="#zones" data-group="zones"><span class="zh">抄底参考价</span><span class="en">Buy zones</span></a>
+          <div class="drop">
+            <button class="tab" type="button" data-group="history"><span class="zh">历史走势</span><span class="en">History</span></button>
+            <div class="dropmenu">
+              <a href="#price" data-group="history"><span class="zh">价格与 200 周均线</span><span class="en">Price + 200w MA</span></a>
+              <a href="#underwater" data-group="history"><span class="zh">距高点回撤</span><span class="en">Drawdown</span></a>
+              <a href="#cycles" data-group="history"><span class="zh">熊市叠加</span><span class="en">Bear overlay</span></a>
+              <a href="#halving" data-group="history"><span class="zh">减半周期</span><span class="en">Halvings</span></a>
+            </div>
+          </div>
+          <div class="drop">
+            <button class="tab" type="button" data-group="events"><span class="zh">崩盘事件</span><span class="en">Crashes</span></button>
+            <div class="dropmenu">
+              <a href="#events" data-group="events"><span class="zh">事件卡片</span><span class="en">Cards</span></a>
+              <a href="#table" data-group="events"><span class="zh">对比表</span><span class="en">Table</span></a>
+              <a href="#scatter" data-group="events"><span class="zh">跌幅与恢复</span><span class="en">Depth vs time</span></a>
+            </div>
+          </div>
+          <div class="drop">
+            <button class="tab" type="button" data-group="stats"><span class="zh">指标与统计</span><span class="en">Stats</span></button>
+            <div class="dropmenu">
+              <a href="#fng" data-group="stats"><span class="zh">恐慌贪婪</span><span class="en">Fear & Greed</span></a>
+              <a href="#onchain" data-group="stats"><span class="zh">已实现价格 / MVRV</span><span class="en">Realized / MVRV</span></a>
+              <a href="#heatmap" data-group="stats"><span class="zh">月度收益</span><span class="en">Monthly heatmap</span></a>
+              <a href="#drops" data-group="stats"><span class="zh">单日最大跌幅</span><span class="en">Worst days</span></a>
+              <a href="#after" data-group="stats"><span class="zh">低点之后</span><span class="en">After the trough</span></a>
+              <a href="#dip" data-group="stats"><span class="zh">历史抄底回报</span><span class="en">Buy-the-dip</span></a>
+            </div>
+          </div>
+          <a href="#method" data-group="method"><span class="zh">方法与来源</span><span class="en">Method</span></a>
         </div>
       </div>
-    </div>
+      <div class="progress" id="progress"></div>
+    </nav>
+  </div>
+  <div class="scrim" id="scrim"></div>
+  <div class="catpanel" id="catpanel">
+    <div class="g"><span class="zh">概览</span><span class="en">Now</span></div>
+    <a href="#overview" data-group="overview"><span class="zh">现价与统计</span><span class="en">Price and stats</span></a>
+    <div class="g"><span class="zh">抄底参考价</span><span class="en">Zones</span></div>
+    <a href="#zones" data-group="zones"><span class="zh">这轮价格阶梯</span><span class="en">This-cycle ladder</span></a>
+    <div class="g"><span class="zh">历史走势</span><span class="en">History</span></div>
+    <a href="#price" data-group="history"><span class="zh">价格与 200 周均线</span><span class="en">Price + 200w MA</span></a>
+    <a href="#underwater" data-group="history"><span class="zh">距高点回撤</span><span class="en">Drawdown from ATH</span></a>
+    <a href="#cycles" data-group="history"><span class="zh">熊市叠加</span><span class="en">Bear overlay</span></a>
+    <a href="#halving" data-group="history"><span class="zh">减半周期</span><span class="en">Halvings</span></a>
+    <div class="g"><span class="zh">崩盘事件</span><span class="en">Crashes</span></div>
+    <a href="#events" data-group="events"><span class="zh">事件卡片</span><span class="en">Cards</span></a>
+    <a href="#table" data-group="events"><span class="zh">对比表</span><span class="en">Table</span></a>
+    <a href="#scatter" data-group="events"><span class="zh">跌幅与恢复</span><span class="en">Depth vs recovery</span></a>
+    <div class="g"><span class="zh">指标与统计</span><span class="en">Stats</span></div>
+    <a href="#fng" data-group="stats"><span class="zh">恐慌贪婪</span><span class="en">Fear & Greed</span></a>
+    <a href="#onchain" data-group="stats"><span class="zh">已实现价格 / MVRV</span><span class="en">Realized price / MVRV</span></a>
+    <a href="#heatmap" data-group="stats"><span class="zh">月度收益</span><span class="en">Monthly returns</span></a>
+    <a href="#drops" data-group="stats"><span class="zh">单日最大跌幅</span><span class="en">Worst single days</span></a>
+    <a href="#after" data-group="stats"><span class="zh">低点之后的涨跌</span><span class="en">After the trough</span></a>
+    <a href="#dip" data-group="stats"><span class="zh">历史抄底回报</span><span class="en">Historical dip returns</span></a>
+    <div class="g"><span class="zh">说明</span><span class="en">Notes</span></div>
+    <a href="#method" data-group="method"><span class="zh">方法与数据来源</span><span class="en">Method and sources</span></a>
+  </div>
 
-    <div class="stats-grid" id="statsGrid">
-      <!-- JS populated -->
-    </div>
-    <p class="method-note">
-      <span class="zh">算法：周期级回撤 = 历史收盘新高到下一次收盘新高之前的最低收盘，跌幅至少 10%。天数一律用结束日期减开始日期，不用样本序号。恢复天数只统计已经重新站上前高的回撤；当前这轮不计入平均。跌幅 ≥50% 的深熊单独给出，因为大量 10–30% 的小回撤几天就收复，会把总平均数拉低。2020-03-12 和 2024-08-05 是局部高点，不是历史新高。</span>
-      <span class="en">Method: an ATH-cycle drawdown runs from an all-time-high close to the lowest close before the next ATH, at least −10%. Every duration is an end date minus a start date, never a row count. Recovery averages include only crashes that have retaken the prior peak; the current one is excluded. Crashes of −50% or worse are shown separately, because many −10% to −30% dips recover in days and pull the mean down. 2020-03-12 and 2024-08-05 are local peaks, not all-time highs.</span>
-    </p>
-
-    <section>
-      <h2 class="section-title zh">📈 历史价格走势（对数坐标）</h2>
-      <h2 class="section-title en">📈 Historical Price (Log Scale)</h2>
-      <div class="chart-container">
-        <canvas id="priceChart"></canvas>
+  <main>
+    <div class="hero wrap" id="overview">
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <h1 class="zh">比特币崩盘完全史</h1>
+      <h1 class="en">Every Bitcoin Crash</h1>
+      <p class="lede zh">收盘算出来的回撤、恢复天数，以及这轮还能对照的历史价位。数字会跟着交易所现价变。</p>
+      <p class="lede en">Drawdowns from daily closes, how long they took to heal, and where this cycle sits against those levels. The price updates from the exchange.</p>
+      <div class="ticker">
+        <div class="k zh">现价 · Binance BTCUSDT</div>
+        <div class="k en">Last · Binance BTCUSDT</div>
+        <div class="px" id="currentPrice">—</div>
+        <div class="sub" id="priceChange"></div>
       </div>
-    </section>
-
-    <section>
-      <h2 class="section-title zh">🌊 Underwater Chart（距ATH回撤%）</h2>
-      <h2 class="section-title en">🌊 Underwater Chart (Drawdown from ATH)</h2>
-      <div class="chart-container">
-        <canvas id="underwaterChart"></canvas>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title zh">💥 重大崩盘事件</h2>
-      <h2 class="section-title en">💥 Major Crash Events</h2>
-      <div class="crashes-timeline" id="crashesTimeline">
-        <!-- JS populated -->
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title zh">📊 崩盘对比表</h2>
-      <h2 class="section-title en">📊 Crash Comparison Table</h2>
-      <div class="table-container">
-        <table id="comparisonTable">
-          <!-- JS populated -->
-        </table>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title zh">📊 跌幅 vs 恢复时间对比</h2>
-      <h2 class="section-title en">📊 Drawdown vs Recovery Time</h2>
-      <div class="chart-container" id="comparisonChart">
-        <canvas id="comparisonChartCanvas"></canvas>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title zh">💰 "抄底"策略历史回报表</h2>
-      <h2 class="section-title en">💰 "Buy the Dip" Historical Returns</h2>
-      <div class="table-container" id="buyHoldTable">
-        <!-- JS populated -->
-      </div>
-      <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted);">
-        <span class="zh">规则：收盘第一次跌到距当时历史高点 −30%/−50%/−70% 时买入，持有满 1/2/4 个日历年的那个收盘卖出。每一段连续处于阈值下方只记一次。请看中位数：平均数会被 2011–2013 年从个位数美元涨起来的样本拉得很高。</span>
-        <span class="en">Rule: buy the first close that reaches −30%/−50%/−70% from the ATH then in force, sell the close on or after 1/2/4 calendar years. One entry per episode. Read the median: the mean is dominated by 2011–2013 entries that started from single-digit dollars.</span>
+      <div class="stats" id="statsGrid"></div>
+      <p class="method-note">
+        <span class="zh">周期级回撤 = 收盘创历史新高，到下一次收盘再创新高之前的最低收盘，跌幅至少 10%。天数是日期相减。平均恢复只算已经重新站上前高的那些，当前这轮不算。≥50% 的深熊单独列出，因为小回撤几天就结束，会把总平均拉低。</span>
+        <span class="en">An ATH-cycle drawdown runs from an all-time-high close to the lowest close before the next one, at least −10%. Durations are calendar dates. Recovery averages skip crashes that have not retaken the prior peak, including this one. Bears of −50% or worse are shown apart, because small dips recover in days and pull the mean down.</span>
       </p>
+    </div>
+
+    <section class="wrap" id="zones">
+      <h2 class="st zh">这轮抄底参考价</h2>
+      <h2 class="st en">Reference prices for this drawdown</h2>
+      <p class="subh zh">锚是 2025-10-06 的收盘高点。阶梯上的价是历史深度、均线和链上价格换算出来的，现价标记会在打开页面时重算。已经跌破的位置会变淡。</p>
+      <p class="subh en">Anchored to the 6 Oct 2025 closing high. Each rung is a historical depth, a moving average, or an on-chain price. The live mark is recomputed when the page loads. Levels already traded through are dimmed.</p>
+      <div class="glass" style="padding:18px">
+        <div class="gauge-wrap">
+          <div class="gauge" id="gauge" title="depth"></div>
+          <div>
+            <div id="gaugeReadout" class="subh"></div>
+            <div class="ladder" id="zonesLadder"></div>
+          </div>
+        </div>
+        <h3 style="margin:8px 0 6px;font-size:16px"><span class="zh">若按区间分批（示意）</span><span class="en">Split across zones (illustration)</span></h3>
+        <div class="dca" id="dca"></div>
+        <div class="disclaimer">
+          <strong class="zh">历史数据推算，不构成投资建议。</strong>
+          <strong class="en">Historical arithmetic, not investment advice.</strong>
+          <span class="zh">这些价位只说明过去的熊市跌到过哪里，以及均线、已实现价格现在在哪。外推那一档只有四次样本。不要把它当成下单计划。</span>
+          <span class="en">These prices only show how deep past bears went, and where the average and realized price sit. The extrapolated rung uses four samples. It is not an order plan.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="price">
+      <h2 class="st zh">价格与 200 周均线</h2>
+      <h2 class="st en">Price and the 200-week average</h2>
+      <p class="subh zh">对数坐标。色带是跌幅超过 30% 的周期，以及两次点名的局部崩盘。浅色线是过去 1400 个日收盘的简单平均。</p>
+      <p class="subh en">Log scale. Bands are cycle drawdowns deeper than 30%, plus the two named local crashes. The pale line is the average of the last 1,400 daily closes.</p>
+      <div class="glass chart-box"><canvas id="priceChart"></canvas></div>
+    </section>
+
+    <section class="wrap" id="underwater">
+      <h2 class="st zh">距历史高点的回撤</h2>
+      <h2 class="st en">Drawdown from the all-time high</h2>
+      <p class="subh zh">每一天的收盘相对当时历史高点跌了多少。越往下越深。</p>
+      <p class="subh en">Each close versus the all-time high at that moment. Deeper is lower on the chart.</p>
+      <div class="glass chart-box"><canvas id="underwaterChart"></canvas></div>
+    </section>
+
+    <section class="wrap" id="cycles">
+      <h2 class="st zh">四次大熊和本轮叠在一起</h2>
+      <h2 class="st en">Four bears, plus this one</h2>
+      <p class="subh zh">横轴是距离该轮收盘高点的天数，纵轴是相对那个高点的跌幅。本轮用亮橙色。</p>
+      <p class="subh en">Days since that cycle’s closing high, and the drop from it. This cycle is the bright orange line.</p>
+      <div class="glass chart-box"><canvas id="cycleChart"></canvas></div>
+    </section>
+
+    <section class="wrap" id="halving">
+      <h2 class="st zh">四次减半之后的价格</h2>
+      <h2 class="st en">Price after each halving</h2>
+      <p class="subh zh">减半当日收盘记为 1。第四次减半（2024-04-20）画到今天。</p>
+      <p class="subh en">The close on the halving day is 1. The fourth halving (20 Apr 2024) runs through today.</p>
+      <div class="glass chart-box"><canvas id="halvingChart"></canvas></div>
+    </section>
+
+    <section class="wrap" id="events">
+      <h2 class="st zh">重大崩盘</h2>
+      <h2 class="st en">Major crashes</h2>
+      <p class="subh zh">最深的周期级回撤，加上 2020-03-12 和 2024-08-05 两次局部行情。低点之后的百分比是日历日之后的收盘。</p>
+      <p class="subh en">The deepest ATH-cycle drawdowns, plus the 12 Mar 2020 and 5 Aug 2024 local moves. Percentages after the trough are later closes.</p>
+      <div id="crashesTimeline"></div>
+    </section>
+
+    <section class="wrap" id="table">
+      <h2 class="st zh">全部回撤对比</h2>
+      <h2 class="st en">Every drawdown</h2>
+      <div class="glass table-wrap"><table id="comparisonTable"></table></div>
+    </section>
+
+    <section class="wrap" id="scatter">
+      <h2 class="st zh">跌幅和恢复要多久</h2>
+      <h2 class="st en">Depth and time to recover</h2>
+      <div class="glass chart-box"><canvas id="comparisonChartCanvas"></canvas></div>
+    </section>
+
+    <section class="wrap" id="fng">
+      <h2 class="st zh">恐慌贪婪指数</h2>
+      <h2 class="st en">Fear and Greed</h2>
+      <p class="subh" id="fngNote"></p>
+      <div class="glass chart-box"><canvas id="fngChart"></canvas></div>
+    </section>
+
+    <section class="wrap" id="onchain">
+      <h2 class="st zh">已实现价格与 MVRV</h2>
+      <h2 class="st en">Realized price and MVRV</h2>
+      <p class="subh zh">已实现价格 = 市值 ÷ MVRV ÷ 流通量，三项都来自 CoinMetrics。这条序列停在他们公布的最后一天，没有外推到今天。</p>
+      <p class="subh en">Realized price = market cap ÷ MVRV ÷ supply, all from CoinMetrics. The series stops on their last published day. It is not extended.</p>
+      <div class="glass chart-box"><canvas id="onchainChart"></canvas></div>
+    </section>
+
+    <section class="wrap" id="heatmap">
+      <h2 class="st zh">月度收益</h2>
+      <h2 class="st en">Monthly returns</h2>
+      <p class="subh zh">当月最后一个收盘相对上月最后一个收盘。绿涨红跌。</p>
+      <p class="subh en">Last close of the month versus the previous month’s last close. Green up, red down.</p>
+      <div class="glass" style="padding:16px" id="heatmap"></div>
+    </section>
+
+    <section class="wrap" id="drops">
+      <h2 class="st zh">单日跌幅最大的 15 天</h2>
+      <h2 class="st en">15 largest one-day drops</h2>
+      <p class="subh zh">相邻两个日收盘之间的百分比。只比较隔了一天的收盘。</p>
+      <p class="subh en">Percent change from one daily close to the next calendar day.</p>
+      <div class="glass table-wrap" id="dropsTable"></div>
+    </section>
+
+    <section class="wrap" id="after">
+      <h2 class="st zh">低点之后 1 / 3 / 6 / 12 个月</h2>
+      <h2 class="st en">1 / 3 / 6 / 12 months after the trough</h2>
+      <div class="glass table-wrap" id="afterTable"></div>
+    </section>
+
+    <section class="wrap" id="dip">
+      <h2 class="st zh">跌到某深度再拿住</h2>
+      <h2 class="st en">Buy a depth, then hold</h2>
+      <div class="glass table-wrap" id="buyHoldTable"></div>
+      <p class="method-note">
+        <span class="zh">收盘第一次到达距当时高点 −30% / −50% / −70% 时记一次买入，持有满 1、2、4 个日历年后的收盘卖出。看中位数。平均数会被 2011–2013 年从几美元涨起来的样本拉得很高。</span>
+        <span class="en">One buy the first time the close reaches −30% / −50% / −70% from the high then in force, sold on the close after 1, 2, or 4 calendar years. Read the median. The mean is dominated by 2011–2013 entries that started from a few dollars.</span>
+      </p>
+    </section>
+
+    <section class="wrap" id="method">
+      <h2 class="st zh">方法与数据来源</h2>
+      <h2 class="st en">Method and sources</h2>
+      <div class="glass" style="padding:18px;color:var(--muted);font-size:14px">
+        <p class="zh">日收盘用 CoinMetrics 社区数据 <code>csv/btc.csv</code> 的 PriceUSD（2010-07-18 起，连续日）。CoinMetrics 结束后的日子用 Binance BTCUSDT 日线收盘（data-api.binance.vision）。现价和 24 小时最低价用同一站点的 24 小时行情，打不开则用 Kraken，再不行用 Coinbase。</p>
+        <p class="en">Daily closes are CoinMetrics community PriceUSD from csv/btc.csv (continuous days from 18 Jul 2010). After CoinMetrics ends, Binance BTCUSDT daily closes from data-api.binance.vision. The live last and 24h low use that same ticker, then Kraken, then Coinbase.</p>
+        <p style="margin-top:10px" class="zh">恐慌贪婪指数来自 alternative.me。已实现价格由 CoinMetrics 的 CapMrktCurUSD、CapMVRVCur、SplyCur 相除得到。200 周均线是最近 1400 个日收盘的简单平均。2021-11-10 的 $69,000 是 Binance BTCUSDT 那天 K 线的最高价，不是收盘。</p>
+        <p style="margin-top:10px" class="en">Fear &amp; Greed is alternative.me. Realized price divides CoinMetrics market cap by MVRV and by supply. The 200-week average is the last 1,400 daily closes. The $69,000 on 10 Nov 2021 is that day’s Binance BTCUSDT high, not the close.</p>
+        <p style="margin-top:10px" class="zh">2020-03-12 与 2024-08-05 是局部高点（回看窗口里的最高收盘到指定低点），不放进平均恢复。四次大熊是跌幅超过 75%、且高点到低点超过 150 天的已结束周期：2011、2013–15、2017–18、2021–22。</p>
+        <p style="margin-top:10px" class="en">12 Mar 2020 and 5 Aug 2024 are local peaks (highest close in a lookback window) and are left out of the recovery average. The four major bears are finished cycles down more than 75% and longer than 150 days: 2011, 2013–15, 2017–18, 2021–22.</p>
+      </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
+    <div class="wrap">
       <p>
-        <span class="zh">数据来源：</span>
-        <span class="en">Data:</span>
-        <a href="https://blockchain.info" target="_blank">blockchain.info</a>
-        &nbsp;·&nbsp;
-        <span class="zh">制作：</span>
-        <span class="en">By:</span>
-        <a href="https://x.com/0xVeryBigOrange" target="_blank">@0xVeryBigOrange 大橙子🍊</a>
+        <a href="https://coinmetrics.io" target="_blank" rel="noopener">CoinMetrics</a>
+        · <a href="https://data-api.binance.vision" target="_blank" rel="noopener">Binance</a>
+        · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me</a>
+        · <a href="https://x.com/0xVeryBigOrange" target="_blank" rel="noopener">@0xVeryBigOrange 🍊</a>
       </p>
-      <div class="disclaimer">
-        <strong class="zh">⚠️ 免责声明：</strong>
-        <strong class="en">⚠️ Disclaimer:</strong>
-        <span class="zh">仅供教育研究，不构成投资建议。加密货币极高风险，过往不代表未来。</span>
-        <span class="en">For education only. Not investment advice. Crypto is high risk. Past ≠ future.</span>
-      </div>
+      <p style="margin-top:8px" class="zh">仅供对照历史，不是买卖建议。加密货币可能归零。</p>
+      <p style="margin-top:8px" class="en">History for comparison, not a recommendation to buy or sell. Crypto can go to zero.</p>
     </div>
   </footer>
 
@@ -599,5 +465,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
   <script src="app.js"></script>
+  <script src="extra.js"></script>
 </body>
 </html>

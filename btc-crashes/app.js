@@ -106,6 +106,26 @@ async function loadData() {
   }
 }
 
+function afterReturnsHtml(dd) {
+  const block = dd.returns_after_trough;
+  if (!block) return '';
+  const bits = [
+    ['m1', currentLang === 'zh' ? '1个月' : '1 mo'],
+    ['m3', currentLang === 'zh' ? '3个月' : '3 mo'],
+    ['m6', currentLang === 'zh' ? '6个月' : '6 mo'],
+    ['m12', currentLang === 'zh' ? '12个月' : '12 mo']
+  ];
+  const cells = bits.map(([k, lab]) => {
+    const r = block[k];
+    if (!r || r.return_pct == null) {
+      return `<div class="metric"><div class="metric-value">—</div><div class="metric-label">${lab}</div></div>`;
+    }
+    const up = r.return_pct >= 0;
+    return `<div class="metric"><div class="metric-value" style="color:${up ? 'var(--green)' : 'var(--red)'}">${up ? '+' : ''}${r.return_pct.toFixed(0)}%</div><div class="metric-label">${lab}</div></div>`;
+  }).join('');
+  return `<div class="after-label">${currentLang === 'zh' ? '低点之后的收盘涨跌' : 'Close-to-close after the trough'}</div><div class="crash-metrics">${cells}</div>`;
+}
+
 function renderAll() {
   updateHero();
   updateStats();
@@ -115,6 +135,7 @@ function renderAll() {
   renderComparisonTable();
   renderComparisonChart();
   renderBuyHoldTable();
+  if (window.renderRound2) window.renderRound2();
 }
 
 function updateHero() {
@@ -131,10 +152,21 @@ function updateHero() {
   
   const currentDD = ((price - ath) / ath) * 100;
   
-  document.getElementById('currentPrice').textContent = `$${price.toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  })}`;
+  const priceEl = document.getElementById('currentPrice');
+  const fmt = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (!priceEl.dataset.seen) {
+    priceEl.dataset.seen = '1';
+    const t0 = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / 900);
+      const e = 1 - Math.pow(1 - t, 3);
+      priceEl.textContent = fmt(price * e);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  } else {
+    priceEl.textContent = fmt(price);
+  }
   
   const low = livePrice?.low_24h;
   const lowDD = low ? ((low - ath) / ath) * 100 : null;
@@ -194,12 +226,21 @@ function renderPriceChart() {
   const sampledDates = [];
   const sampledPrices = [];
   
+  const prefix = [0];
+  dates.forEach((date) => { prefix.push(prefix[prefix.length - 1] + prices[date]); });
+  const indexOf = {};
+  dates.forEach((date, i) => { indexOf[date] = i; });
   dates.forEach((date, i) => {
     const isYearBoundary = date.endsWith('-01-01');
     if (i === 0 || i === dates.length - 1 || i % 7 === 0 || crashDates.has(date) || isYearBoundary) {
       sampledDates.push(date);
       sampledPrices.push(prices[date]);
     }
+  });
+  const ma200 = sampledDates.map((date) => {
+    const i = indexOf[date];
+    if (i < 1399) return null;
+    return (prefix[i + 1] - prefix[i + 1 - 1400]) / 1400;
   });
   
   if (priceChart) {
@@ -238,14 +279,24 @@ function renderPriceChart() {
     data: {
       labels: sampledDates,
       datasets: [{
-        label: 'BTC Price (USD)',
+        label: currentLang === 'zh' ? '收盘价' : 'Close',
         data: sampledPrices,
         borderColor: '#fb923c',
-        backgroundColor: 'rgba(251, 146, 60, 0.1)',
+        backgroundColor: 'rgba(251, 146, 60, 0.08)',
         borderWidth: 2,
         pointRadius: 0,
-        pointHoverRadius: 6,
+        pointHoverRadius: 5,
         fill: true,
+        tension: 0.1
+      }, {
+        label: currentLang === 'zh' ? '200周均线' : '200-week MA',
+        data: ma200,
+        borderColor: '#7dd3fc',
+        borderWidth: 1.5,
+        pointRadius: 0,
+        pointHoverRadius: 4,
+        fill: false,
+        spanGaps: true,
         tension: 0.1
       }]
     },
@@ -258,7 +309,8 @@ function renderPriceChart() {
       },
       plugins: {
         legend: {
-          display: false
+          display: true,
+          labels: { color: '#a1a1aa', boxWidth: 12, font: { size: 12 } }
         },
         tooltip: {
           backgroundColor: 'rgba(20, 22, 28, 0.95)',
@@ -273,7 +325,9 @@ function renderPriceChart() {
               return context[0].label;
             },
             label: function(context) {
-              return '$' + context.parsed.y.toLocaleString('en-US', {
+              const name = context.dataset.label ? context.dataset.label + '  ' : '';
+              if (context.parsed.y == null) return name;
+              return name + '$' + context.parsed.y.toLocaleString('en-US', {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2
               });
@@ -539,10 +593,17 @@ function renderCrashCards() {
           ${dd.distance_from_200wma_pct !== undefined ? `
           <div class="metric">
             <div class="metric-value">${dd.distance_from_200wma_pct.toFixed(0)}%</div>
-            <div class="metric-label">${currentLang === 'zh' ? '距200周MA' : 'vs 200w MA'}</div>
+            <div class="metric-label">${currentLang === 'zh' ? '距200周均线' : 'vs 200w MA'}</div>
+          </div>
+          ` : ''}
+          ${dd.halving_at_trough && dd.halving_at_trough.days_since_halving != null ? `
+          <div class="metric">
+            <div class="metric-value">${dd.halving_at_trough.days_since_halving}</div>
+            <div class="metric-label">${currentLang === 'zh' ? '减半后天数' : 'Days after halving'}</div>
           </div>
           ` : ''}
         </div>
+        ${afterReturnsHtml(dd)}
       </div>
     `;
   }).join('');
@@ -604,9 +665,6 @@ function renderComparisonTable() {
 }
 
 function renderComparisonChart() {
-  const container = document.getElementById('comparisonChart');
-  if (!container) return;
-  
   const topCrashes = [...btcData.drawdowns]
     .sort((a, b) => a.drawdown_pct - b.drawdown_pct)
     .slice(0, 10);

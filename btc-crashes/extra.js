@@ -16,7 +16,7 @@
     charts[id] = new Chart(el, config);
   }
   function axisColor() {
-    return { ticks: { color: '#71717a' }, grid: { color: 'rgba(255,255,255,.05)' } };
+    return { ticks: { color: '#c4c4cc', font: { size: 13 } }, grid: { color: 'rgba(255,255,255,.05)' } };
   }
 
   function renderZones() {
@@ -24,8 +24,7 @@
     const box = document.getElementById('zonesLadder');
     if (!ref || !box) return;
     const ath = ref.ath.close;
-    const live = (livePrice && livePrice.price) || (btcData.current_metrics && btcData.current_metrics.price);
-    if (!live) return;
+    const live = livePrice && Number.isFinite(livePrice.price) ? livePrice.price : null;
     const bears = ref.major_bears || [];
     const levels = [];
     function add(price, nameZh, nameEn, methodZh, methodEn, kind) {
@@ -47,10 +46,12 @@
     if (ref.realized_price) {
       add(ref.realized_price.price, '已实现价格', 'Realized price', '截至 ' + ref.realized_price.date + '。用 CoinMetrics 市值 ÷ MVRV ÷ 流通量（CapMrktCurUSD / CapMVRVCur / SplyCur）。序列在这一天结束，没有往后补。', 'As of ' + ref.realized_price.date + '. CoinMetrics CapMrktCurUSD / CapMVRVCur / SplyCur. Series ends on this date; not extended.', 'ref');
     }
-    const venue = (livePrice && livePrice.source) || 'Binance';
-    add(live, '现价', 'Live price', venue + ' 现货', venue + ' spot', 'live');
-    if (livePrice && livePrice.low_24h) {
-      add(livePrice.low_24h, '24 小时最低', '24h low', 'Binance 24 小时行情', 'Binance 24h ticker', 'low');
+    if (live) {
+      const venue = (livePrice.exchange || '') + ' ' + (livePrice.pair || '');
+      add(live, '最新成交', 'Last trade', venue + '。滚动行情，不是日线收盘，也没有写入历史序列。', venue + '. A rolling quote, not a daily close, and not written into the history.', 'live');
+      if (livePrice.low_24h) {
+        add(livePrice.low_24h, '滚动 24 小时最低', 'Rolling 24h low', '过去 24 小时里的最低成交，不是某一天的日线低点，没有写入历史。', 'Lowest trade in the past 24 hours. Not a daily-close low, and not stored in the history.', 'low');
+      }
     }
     const ex = ref.extrapolation;
     if (ex) {
@@ -72,24 +73,26 @@
 
     levels.sort(function (a, b) { return b.price - a.price; });
     box.innerHTML = levels.map(function (lv) {
-      const vs = (lv.price / live - 1) * 100;
-      const vsText = lv.kind === 'live'
-        ? (zh() ? '这就是现价' : 'This is the live price')
+      const vs = live ? (lv.price / live - 1) * 100 : null;
+      const vsText = !live ? ''
+        : lv.kind === 'live'
+        ? (zh() ? '这就是最新成交' : 'This is the last trade')
         : (zh()
-          ? (vs >= 0 ? '高于现价 ' + vs.toFixed(1) + '%' : '低于现价 ' + Math.abs(vs).toFixed(1) + '%')
-          : (vs >= 0 ? vs.toFixed(1) + '% above live' : Math.abs(vs).toFixed(1) + '% below live'));
+          ? (vs >= 0 ? '高于最新成交 ' + vs.toFixed(1) + '%' : '低于最新成交 ' + Math.abs(vs).toFixed(1) + '%')
+          : (vs >= 0 ? vs.toFixed(1) + '% above the last trade' : Math.abs(vs).toFixed(1) + '% below the last trade'));
       let hit = '';
       if (lv.kind === 'depth') {
         const n = bears.filter(function (b) { return b.drawdown_pct <= lv.fromAth + 0.02; }).length;
         hit = zh() ? ' · 四次大熊里 ' + n + ' 次至少跌到这里' : ' · ' + n + ' of 4 major bears reached this depth';
       }
-      const passed = (lv.kind === 'ref' || lv.kind === 'ath') && lv.price > live * 1.005;
+      const passed = live && (lv.kind === 'ref' || lv.kind === 'ath') && lv.price > live * 1.005;
       const cls = 'lv' + (lv.kind === 'live' ? ' live' : '') + (passed ? ' passed' : '');
       const width = Math.max(6, Math.min(100, lv.price / ath * 100));
       return '<div class="' + cls + '"><div><div class="nm">' + (zh() ? lv.nameZh : lv.nameEn) + '</div><div class="meta">' + (zh() ? lv.methodZh : lv.methodEn) + '</div></div><div><div class="bar"><i style="width:' + width + '%"></i></div><div class="meta">' + (zh() ? '距高点 ' : 'From ATH ') + lv.fromAth.toFixed(1) + '% · ' + vsText + hit + '</div></div><div class="px">' + money(lv.price) + '</div></div>';
     }).join('');
 
-    const ddLive = (live / ath - 1) * 100;
+    const mark = live || (btcData.hero && btcData.hero.trough_close) || ath;
+    const ddLive = (mark / ath - 1) * 100;
     const gauge = document.getElementById('gauge');
     if (gauge) {
       const pos = Math.max(2, Math.min(96, (0 - ddLive) / 95 * 100));
@@ -97,15 +100,23 @@
     }
     const read = document.getElementById('gaugeReadout');
     if (read) {
-      read.innerHTML = zh()
-        ? '现价距 2025-10-06 收盘高点 <b>' + ddLive.toFixed(1) + '%</b>。左边从 0%（顶）到 −95%（底）。'
-        : 'Live price is <b>' + ddLive.toFixed(1) + '%</b> from the 6 Oct 2025 close. The bar runs from 0% at the top to −95% at the bottom.';
+      read.innerHTML = live
+        ? (zh()
+          ? '最新成交距 2025-10-06 收盘高点 <b>' + ddLive.toFixed(1) + '%</b>。这不是本轮日线收盘回撤。左边从 0%（顶）到 −95%（底）。'
+          : 'The last trade is <b>' + ddLive.toFixed(1) + '%</b> from the 6 Oct 2025 close. That is not the cycle’s daily-close drawdown. The bar runs from 0% at the top to −95% at the bottom.')
+        : (zh()
+          ? '行情暂无。刻度停在本轮收盘低点，距高点 <b>' + ddLive.toFixed(1) + '%</b>。'
+          : 'No ticker. The mark sits on this cycle’s closing low, <b>' + ddLive.toFixed(1) + '%</b> from the high.');
     }
 
-    const below = levels.filter(function (l) { return l.kind === 'depth' && l.price < live * 0.995; })
+    const below = (live ? levels.filter(function (l) { return l.kind === 'depth' && l.price < live * 0.995; }) : [])
       .sort(function (a, b) { return b.price - a.price; });
     const dca = document.getElementById('dca');
     if (!dca) return;
+    if (!live) {
+      dca.innerHTML = '<div>' + (zh() ? '没有最新成交，这里不做分批示意。' : 'No last trade, so this illustration is left blank.') + '</div>';
+      return;
+    }
     if (!below.length) {
       dca.innerHTML = '<div>' + (zh() ? '现价已经低于列出的每一档历史深度。' : 'Live price is already under every listed historical depth.') + '</div>';
       return;
@@ -117,8 +128,84 @@
     }).join('');
   }
 
+  const DEFAULT_PEAKS = ['2025-10-06', '2021-11-08', '2017-12-16'];
+  let selectedPeaks = null;
+
+  function daySpan(a, b) {
+    return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
+  }
+  function seriesDates() {
+    return Object.keys(btcData.daily_prices || {}).sort();
+  }
+  function chosenPeaks() {
+    if (!selectedPeaks) {
+      const have = new Set((btcData.drawdowns || []).map(function (d) { return d.peak_date; }));
+      selectedPeaks = new Set(DEFAULT_PEAKS.filter(function (p) { return have.has(p); }));
+    }
+    return selectedPeaks;
+  }
+  function cyclePath(dd) {
+    const dates = seriesDates();
+    const prices = btcData.daily_prices;
+    const endLimit = (!dd.ongoing && dd.recovery_days != null) ? dd.days_to_trough + dd.recovery_days : null;
+    const last = dates[dates.length - 1];
+    const pts = [];
+    dates.forEach(function (date) {
+      if (date < dd.peak_date) return;
+      const day = daySpan(dd.peak_date, date);
+      if (endLimit != null && day > endLimit) return;
+      if (day % 7 === 0 || date === dd.peak_date || date === dd.trough_date || date === last) {
+        pts.push({ day: day, dd: (prices[date] / dd.peak_price - 1) * 100 });
+      }
+    });
+    return pts;
+  }
+  function overlayCandidates() {
+    return (btcData.drawdowns || []).filter(function (d) {
+      return d.ongoing || (d.kind === 'ath_cycle' && d.drawdown_pct <= -50 && d.days_to_trough >= 80);
+    });
+  }
+  function renderCycleToggles() {
+    const host = document.getElementById('cycleToggles');
+    if (!host) return;
+    const picked = chosenPeaks();
+    host.innerHTML = overlayCandidates().map(function (d) {
+      const id = 'cy-' + d.peak_date;
+      const on = picked.has(d.peak_date) ? ' checked' : '';
+      const name = d.ongoing ? (zh() ? '本轮' : 'This cycle') : d.peak_date.slice(0, 7);
+      return '<label><input type="checkbox" id="' + id + '" data-peak="' + d.peak_date + '"' + on + '> ' + name + ' ' + d.drawdown_pct.toFixed(0) + '%</label>';
+    }).join('');
+    host.querySelectorAll('input').forEach(function (input) {
+      input.addEventListener('change', function () {
+        const peak = input.getAttribute('data-peak');
+        if (input.checked) chosenPeaks().add(peak);
+        else chosenPeaks().delete(peak);
+        renderCycle();
+      });
+    });
+  }
+  window.compareEvent = function (peak) {
+    const current = btcData.hero && btcData.hero.peak_date;
+    selectedPeaks = new Set([peak]);
+    if (current && current !== peak) selectedPeaks.add(current);
+    DEFAULT_PEAKS.forEach(function (p) {
+      if (p !== peak && selectedPeaks.size < 3) selectedPeaks.add(p);
+    });
+    const section = document.getElementById('cycles');
+    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    renderCycle();
+  };
+
   function renderCycle() {
-    const paths = btcData.cycle_paths || [];
+    renderCycleToggles();
+    const picked = chosenPeaks();
+    const paths = (btcData.drawdowns || []).filter(function (d) { return picked.has(d.peak_date); }).map(function (d) {
+      return {
+        label: { zh: d.ongoing ? '本轮' : d.peak_date.slice(0, 7), en: d.ongoing ? 'This cycle' : d.peak_date.slice(0, 7) },
+        current: !!d.ongoing,
+        points: cyclePath(d)
+      };
+    });
     mount('cycleChart', {
       type: 'line',
       data: {
@@ -135,16 +222,40 @@
       },
       options: {
         responsive: true, maintainAspectRatio: false, parsing: false,
-        plugins: { legend: { labels: { color: '#a1a1aa', boxWidth: 12 } } },
+        plugins: { legend: { labels: { color: '#d4d4d8', boxWidth: 12 } } },
         scales: {
-          x: Object.assign({ type: 'linear', title: { display: true, text: zh() ? '距该轮高点的天数' : 'Days since that high', color: '#71717a' } }, axisColor()),
-          y: Object.assign({ title: { display: true, text: zh() ? '相对该轮高点 %' : '% from that high', color: '#71717a' } }, axisColor())
+          x: Object.assign({ type: 'linear', title: { display: true, text: zh() ? '距该轮高点的天数' : 'Days since that high', color: '#c4c4cc' } }, axisColor()),
+          y: Object.assign({ title: { display: true, text: zh() ? '相对该轮高点 %' : '% from that high', color: '#c4c4cc' } }, axisColor())
         }
       }
     });
   }
 
   function renderHalving() {
+    if (!btcData.halving_paths && btcData.daily_prices) {
+      const dates = seriesDates();
+      const prices = btcData.daily_prices;
+      const halvings = ['2012-11-28', '2016-07-09', '2020-05-11', '2024-04-20'];
+      btcData.halving_paths = halvings.map(function (h, i) {
+        const hUse = dates.filter(function (d) { return d >= h; })[0];
+        if (!hUse) return null;
+        const base = prices[hUse];
+        const nxt = halvings[i + 1];
+        const pts = [];
+        dates.forEach(function (date) {
+          if (date < hUse) return;
+          if (nxt && date >= nxt) return;
+          const day = daySpan(hUse, date);
+          if (day % 14 === 0 || date === dates[dates.length - 1]) pts.push({ day: day, multiple: prices[date] / base });
+        });
+        return {
+          halving_date: h,
+          current: i === halvings.length - 1,
+          label: { zh: '第' + (i + 1) + '次减半', en: 'Halving ' + (i + 1) },
+          points: pts
+        };
+      }).filter(Boolean);
+    }
     const paths = btcData.halving_paths || [];
     mount('halvingChart', {
       type: 'line',
@@ -162,17 +273,24 @@
       },
       options: {
         responsive: true, maintainAspectRatio: false, parsing: false,
-        plugins: { legend: { labels: { color: '#a1a1aa', boxWidth: 12 } } },
+        plugins: { legend: { labels: { color: '#d4d4d8', boxWidth: 12 } } },
         scales: {
-          x: Object.assign({ type: 'linear', title: { display: true, text: zh() ? '减半后天数' : 'Days after halving', color: '#71717a' } }, axisColor()),
-          y: Object.assign({ type: 'logarithmic', title: { display: true, text: zh() ? '相对减半日收盘的倍数' : 'Multiple of halving-day close', color: '#71717a' } }, axisColor())
+          x: Object.assign({ type: 'linear', title: { display: true, text: zh() ? '减半后天数' : 'Days after halving', color: '#c4c4cc' } }, axisColor()),
+          y: Object.assign({ type: 'logarithmic', title: { display: true, text: zh() ? '相对减半日收盘的倍数' : 'Multiple of halving-day close', color: '#c4c4cc' } }, axisColor())
         }
       }
     });
   }
 
+  function fngRows() {
+    if (btcData.fng_history) return btcData.fng_history;
+    const ind = window.indicators;
+    if (!ind || !ind.fng_dates) return [];
+    return ind.fng_dates.map(function (date, i) { return { date: date, value: ind.fng_values[i] }; });
+  }
+
   function renderFng() {
-    const rows = btcData.fng_history || [];
+    const rows = fngRows();
     const sampled = rows.filter(function (_, i) { return i % 3 === 0 || i === rows.length - 1; });
     const last = rows[rows.length - 1];
     const note = document.getElementById('fngNote');
@@ -197,7 +315,7 @@
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: Object.assign({ ticks: { color: '#71717a', maxTicksLimit: 8, callback: function (v) { const s = this.getLabelForValue(v); return s && s.slice(0, 4); } } }, { grid: { color: 'rgba(255,255,255,.05)' } }),
+          x: Object.assign({ ticks: { color: '#c4c4cc', maxTicksLimit: 8, callback: function (v) { const s = this.getLabelForValue(v); return s && s.slice(0, 4); } } }, { grid: { color: 'rgba(255,255,255,.05)' } }),
           y: Object.assign({ min: 0, max: 100 }, axisColor())
         }
       }
@@ -205,7 +323,7 @@
   }
 
   function renderOnchain() {
-    const rows = btcData.onchain_weekly || [];
+    const rows = (window.indicators && window.indicators.onchain) || btcData.onchain_weekly || [];
     mount('onchainChart', {
       type: 'line',
       data: {
@@ -217,9 +335,9 @@
       },
       options: {
         responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: '#a1a1aa', boxWidth: 12 } } },
+        plugins: { legend: { labels: { color: '#d4d4d8', boxWidth: 12 } } },
         scales: {
-          x: { ticks: { color: '#71717a', maxTicksLimit: 8, callback: function (v) { const s = this.getLabelForValue(v); return s && s.slice(0, 4); } }, grid: { color: 'rgba(255,255,255,.05)' } },
+          x: { ticks: { color: '#c4c4cc', maxTicksLimit: 8, callback: function (v) { const s = this.getLabelForValue(v); return s && s.slice(0, 4); } }, grid: { color: 'rgba(255,255,255,.05)' } },
           y: { type: 'logarithmic', position: 'left', ticks: { color: '#7dd3fc' }, grid: { color: 'rgba(255,255,255,.05)' } },
           y1: { position: 'right', ticks: { color: '#fb923c' }, grid: { drawOnChartArea: false } }
         }
@@ -227,9 +345,24 @@
     });
   }
 
+  function monthlyRows() {
+    if (btcData.monthly_returns) return btcData.monthly_returns;
+    const dates = seriesDates();
+    if (!dates.length) return [];
+    const prices = btcData.daily_prices;
+    const by = {};
+    dates.forEach(function (date) { by[date.slice(0, 7)] = prices[date]; });
+    const months = Object.keys(by).sort();
+    const rows = [];
+    for (let i = 1; i < months.length; i++) {
+      rows.push({ month: months[i], return_pct: (by[months[i]] - by[months[i - 1]]) / by[months[i - 1]] * 100 });
+    }
+    return rows;
+  }
+
   function renderHeatmap() {
-    const host = document.getElementById('heatmap');
-    const rows = btcData.monthly_returns || [];
+    const host = document.getElementById('heatmapGrid');
+    const rows = monthlyRows();
     if (!host || !rows.length) return;
     const map = {};
     rows.forEach(function (r) { map[r.month] = r.return_pct; });
@@ -257,9 +390,27 @@
     host.innerHTML = html + '</div>';
   }
 
+  function dropRows() {
+    if (btcData.top_daily_drops) return btcData.top_daily_drops;
+    const dates = seriesDates();
+    const prices = btcData.daily_prices;
+    const rows = [];
+    for (let i = 1; i < dates.length; i++) {
+      if (daySpan(dates[i - 1], dates[i]) !== 1) continue;
+      rows.push({
+        date: dates[i],
+        prev_close: prices[dates[i - 1]],
+        close: prices[dates[i]],
+        change_pct: (prices[dates[i]] - prices[dates[i - 1]]) / prices[dates[i - 1]] * 100
+      });
+    }
+    rows.sort(function (a, b) { return a.change_pct - b.change_pct; });
+    return rows.slice(0, 15);
+  }
+
   function renderDrops() {
     const host = document.getElementById('dropsTable');
-    const rows = btcData.top_daily_drops || [];
+    const rows = dropRows();
     if (!host) return;
     host.innerHTML = '<table><thead><tr><th>#</th><th>' + (zh() ? '日期' : 'Date') + '</th><th>' + (zh() ? '前收' : 'Prior close') + '</th><th>' + (zh() ? '收盘' : 'Close') + '</th><th>' + (zh() ? '跌幅' : 'Change') + '</th></tr></thead><tbody>' +
       rows.map(function (r, i) {
@@ -308,6 +459,8 @@
     });
     scrim.addEventListener('click', close);
     panel.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    const panelClose = document.getElementById('panelClose');
+    if (panelClose) panelClose.addEventListener('click', close);
     const progress = document.getElementById('progress');
     const ids = ['overview', 'zones', 'price', 'underwater', 'cycles', 'halving', 'events', 'table', 'scatter', 'fng', 'onchain', 'heatmap', 'drops', 'after', 'dip', 'method'];
     const groupOf = { overview: 'overview', zones: 'zones', price: 'history', underwater: 'history', cycles: 'history', halving: 'history', events: 'events', table: 'events', scatter: 'events', fng: 'stats', onchain: 'stats', heatmap: 'stats', drops: 'stats', after: 'stats', dip: 'stats', method: 'method' };
@@ -353,14 +506,15 @@
     requestAnimationFrame(frame);
   }
 
+  window.renderZones = renderZones;
+  window.renderCycle = renderCycle;
+  window.renderHalving = renderHalving;
+  window.renderFng = renderFng;
+  window.renderOnchain = renderOnchain;
+  window.renderHeatmap = renderHeatmap;
+  window.renderDrops = renderDrops;
   window.renderRound2 = function () {
     renderZones();
-    renderCycle();
-    renderHalving();
-    renderFng();
-    renderOnchain();
-    renderHeatmap();
-    renderDrops();
     renderAfter();
     initNav();
   };

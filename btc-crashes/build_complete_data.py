@@ -12,26 +12,39 @@ from datetime import datetime, timedelta
 import time
 
 def load_coinmetrics():
-    """Load CoinMetrics daily data"""
+    """Load CoinMetrics daily closes plus MVRV / realized price when the columns exist."""
     print("📂 Loading CoinMetrics data...")
     prices = {}
-    
+    onchain = {}
+
     with open('coinmetrics_btc.csv', 'r') as f:
         reader = csv.DictReader(f)
         for row in reader:
             date = row['time']
             price_str = row.get('PriceUSD', '')
-            
-            if price_str and price_str.strip():
-                try:
-                    price = float(price_str)
-                    if price > 0:
-                        prices[date] = price
-                except ValueError:
-                    pass
-    
-    print(f"  ✓ Loaded {len(prices)} days from CoinMetrics")
-    return prices
+            if not price_str or not price_str.strip():
+                continue
+            try:
+                price = float(price_str)
+            except ValueError:
+                continue
+            if price <= 0:
+                continue
+            prices[date] = price
+            try:
+                mvrv = float(row['CapMVRVCur']) if row.get('CapMVRVCur') else None
+                mkt = float(row['CapMrktCurUSD']) if row.get('CapMrktCurUSD') else None
+                supply = float(row['SplyCur']) if row.get('SplyCur') else None
+            except ValueError:
+                mvrv = mkt = supply = None
+            if mvrv and mkt and supply and mvrv > 0 and supply > 0:
+                onchain[date] = {
+                    'mvrv': mvrv,
+                    'realized_price': mkt / mvrv / supply
+                }
+
+    print(f"  ✓ Loaded {len(prices)} days from CoinMetrics, {len(onchain)} with MVRV")
+    return prices, onchain
 
 BINANCE_VISION = "https://data-api.binance.vision"
 
@@ -411,11 +424,242 @@ def apply_intraday_low(drawdowns, live):
             dd['days_to_trough'] = days_between(dd['peak_date'], today)
             print(f"  ✓ Ongoing trough updated to 24h low ${live['low_24h']:,.2f} ({dd['drawdown_pct']:.1f}%)")
 
+def price_on_or_after(dates, prices, start_date, offset_days):
+    target = datetime.strptime(start_date, '%Y-%m-%d') + timedelta(days=offset_days)
+    for date in dates:
+        if datetime.strptime(date, '%Y-%m-%d') >= target:
+            px = prices[date]
+            base = prices[start_date]
+            return {
+                'date': date,
+                'price': px,
+                'return_pct': ((px - base) / base) * 100 if base else None
+            }
+    return None
+
+def linreg(xs, ys):
+    n = len(xs)
+    sx, sy = sum(xs), sum(ys)
+    sxy = sum(x * y for x, y in zip(xs, ys))
+    sx2 = sum(x * x for x in xs)
+    den = n * sx2 - sx * sx
+    if den == 0:
+        return None
+    slope = (n * sxy - sx * sy) / den
+    intercept = (sy - slope * sx) / n
+    mean_y = sy / n
+    ss_tot = sum((y - mean_y) ** 2 for y in ys)
+    ss_res = sum((y - (intercept + slope * x)) ** 2 for x, y in zip(xs, ys))
+    r2 = 1 - ss_res / ss_tot if ss_tot else None
+    return slope, intercept, r2
+
+def build_extras(prices, onchain, drawdowns, fng, live):
+    dates = sorted(prices.keys())
+    print("📎 Building returns, paths, on-chain and reference inputs...")
+
+    returns_by_trough = {}
+    for dd in drawdowns:
+        block = {}
+        for label, days in (('m1', 30), ('m3', 90), ('m6', 180), ('m12', 365)):
+            block[label] = price_on_or_after(dates, prices, dd['trough_date'], days)
+        returns_by_trough[dd['trough_date'] + '|' + dd['peak_date']] = block
+
+    drops = []
+    for a, b in zip(dates, dates[1:]):
+        if days_between(a, b) != 1:
+            continue
+        change = (prices[b] - prices[a]) / prices[a] * 100
+        drops.append({
+            'date': b,
+            'prev_date': a,
+            'prev_close': prices[a],
+            'close': prices[b],
+            'change_pct': change
+        })
+    drops.sort(key=lambda x: x['change_pct'])
+    top_daily_drops = drops[:15]
+
+    # Month-end close to previous month-end close.
+    by_month = {}
+    for date in dates:
+        by_month[date[:7]] = prices[date]
+    months = sorted(by_month)
+    monthly = []
+    for i in range(1, len(months)):
+        prev, cur = months[i - 1], months[i]
+        monthly.append({
+            'month': cur,
+            'return_pct': (by_month[cur] - by_month[prev]) / by_month[prev] * 100
+        })
+
+    major = [d for d in drawdowns
+             if d.get('kind') == 'ath_cycle' and not d.get('ongoing')
+             and d['drawdown_pct'] <= -75 and d['days_to_trough'] >= 150]
+    major.sort(key=lambda d: d['peak_date'])
+    current = next((d for d in drawdowns if d.get('ongoing') and d.get('kind') == 'ath_cycle'), None)
+
+    def path_for(dd, until_recovery=True):
+        peak_dt = datetime.strptime(dd['peak_date'], '%Y-%m-%d')
+        end_limit = None
+        if until_recovery and dd.get('recovery_days'):
+            end_limit = peak_dt + timedelta(days=dd['days_to_trough'] + dd['recovery_days'])
+        pts = []
+        for i, date in enumerate(dates):
+            if date < dd['peak_date']:
+                continue
+            dt = datetime.strptime(date, '%Y-%m-%d')
+            if end_limit and dt > end_limit:
+                break
+            day = (dt - peak_dt).days
+            if day % 7 == 0 or date in (dd['peak_date'], dd['trough_date']) or date == dates[-1]:
+                pts.append({'day': day, 'dd': (prices[date] / dd['peak_price'] - 1) * 100})
+        return pts
+
+    names = {
+        '2011-06-08': {'zh': '2011', 'en': '2011'},
+        '2013-12-04': {'zh': '2013–15', 'en': '2013–15'},
+        '2017-12-16': {'zh': '2017–18', 'en': '2017–18'},
+        '2021-11-08': {'zh': '2021–22', 'en': '2021–22'},
+    }
+    cycle_paths = []
+    for dd in major:
+        cycle_paths.append({
+            'peak_date': dd['peak_date'],
+            'drawdown_pct': dd['drawdown_pct'],
+            'label': names.get(dd['peak_date'], {'zh': dd['peak_date'][:4], 'en': dd['peak_date'][:4]}),
+            'current': False,
+            'points': path_for(dd)
+        })
+    if current:
+        cycle_paths.append({
+            'peak_date': current['peak_date'],
+            'drawdown_pct': current['drawdown_pct'],
+            'label': {'zh': '本轮', 'en': 'This cycle'},
+            'current': True,
+            'points': path_for(current, until_recovery=False)
+        })
+
+    halvings = ['2012-11-28', '2016-07-09', '2020-05-11', '2024-04-20']
+    halving_paths = []
+    for i, h in enumerate(halvings):
+        if h not in prices:
+            # nearest later close
+            h_use = next((d for d in dates if d >= h), None)
+        else:
+            h_use = h
+        if not h_use:
+            continue
+        base = prices[h_use]
+        nxt = halvings[i + 1] if i + 1 < len(halvings) else None
+        hdt = datetime.strptime(h_use, '%Y-%m-%d')
+        pts = []
+        for date in dates:
+            if date < h_use:
+                continue
+            if nxt and date >= nxt:
+                break
+            day = days_between(h_use, date)
+            if day % 14 == 0 or date == dates[-1]:
+                pts.append({'day': day, 'multiple': prices[date] / base})
+        halving_paths.append({
+            'halving_date': h,
+            'price_on_halving': base,
+            'price_date': h_use,
+            'current': i == len(halvings) - 1,
+            'label': {'zh': f'第{i+1}次减半', 'en': f'Halving {i+1}'},
+            'points': pts
+        })
+
+    fng_history = [{'date': d, 'value': fng[d]['value']} for d in sorted(fng)]
+
+    onchain_weekly = []
+    oc_dates = sorted(onchain)
+    for i, date in enumerate(oc_dates):
+        if i % 7 == 0 or date == oc_dates[-1]:
+            onchain_weekly.append({
+                'date': date,
+                'mvrv': onchain[date]['mvrv'],
+                'realized_price': onchain[date]['realized_price']
+            })
+
+    depths = [d['drawdown_pct'] for d in major]  # negative numbers
+    mean_dd = sum(depths) / len(depths)
+    ordered = sorted(depths)
+    median_dd = (ordered[len(ordered)//2 - 1] + ordered[len(ordered)//2]) / 2
+    fit = linreg(list(range(len(depths))), [abs(x) for x in depths])
+    extrapolation = None
+    if fit:
+        slope, intercept, r2 = fit
+        next_mag = intercept + slope * len(depths)
+        extrapolation = {
+            'next_drawdown_pct': -next_mag,
+            'slope_per_cycle': -slope,
+            'r_squared': r2,
+            'n': len(depths),
+            'note_zh': '只用上面四次大熊的跌幅对周期序号做直线拟合，外推下一次。样本只有 4 个，只是算术示意，不是预测。',
+            'note_en': 'Straight line through the four bear-market depths above, stepped one cycle forward. Four points only — an arithmetic sketch, not a forecast.'
+        }
+
+    # 200-week average of daily closes, ending on the last close in the file.
+    ma_window = dates[-1400:]
+    ma_200 = sum(prices[d] for d in ma_window) / len(ma_window) if len(ma_window) == 1400 else None
+    latest_oc = onchain[oc_dates[-1]] if oc_dates else None
+
+    reference_inputs = {
+        'ath': {'date': max(dates, key=lambda d: prices[d]), 'close': max(prices.values())},
+        'major_bears': [{
+            'peak_date': d['peak_date'],
+            'trough_date': d['trough_date'],
+            'peak_price': d['peak_price'],
+            'trough_price': d['trough_price'],
+            'drawdown_pct': d['drawdown_pct'],
+            'label': names.get(d['peak_date'], {'zh': d['peak_date'], 'en': d['peak_date']})
+        } for d in major],
+        'mean_drawdown_pct': mean_dd,
+        'median_drawdown_pct': median_dd,
+        'extrapolation': extrapolation,
+        'prev_cycle_close_ath': {
+            'date': '2021-11-08',
+            'price': prices.get('2021-11-08'),
+            'source': 'CoinMetrics PriceUSD close'
+        },
+        'prev_cycle_intraday_high': {
+            'date': '2021-11-10',
+            'price': 69000.0,
+            'source': 'Binance BTCUSDT 1d high on 2021-11-10 (kline high = 69000)'
+        },
+        'realized_price': None if not latest_oc else {
+            'date': oc_dates[-1],
+            'price': latest_oc['realized_price'],
+            'mvrv': latest_oc['mvrv'],
+            'source': 'CoinMetrics CapMrktCurUSD / CapMVRVCur / SplyCur. Series ends on this date; not extended.'
+        },
+        'ma_200w': {
+            'date': dates[-1],
+            'price': ma_200,
+            'source': 'Simple average of the last 1400 daily closes (200 weeks)'
+        }
+    }
+    print(f"  ✓ major bears {len(major)}, mean {mean_dd:.2f}%, median {median_dd:.2f}%")
+    if extrapolation:
+        print(f"  ✓ extrapolated next depth {extrapolation['next_drawdown_pct']:.2f}%  R² {extrapolation['r_squared']:.3f}")
+    print(f"  ✓ 200w MA ${ma_200:,.0f}" if ma_200 else "  ⚠ no 200w MA")
+    return {
+        'returns_by_trough': returns_by_trough,
+        'top_daily_drops': top_daily_drops,
+        'monthly_returns': monthly,
+        'cycle_paths': cycle_paths,
+        'halving_paths': halving_paths,
+        'fng_history': fng_history,
+        'onchain_weekly': onchain_weekly,
+        'reference_inputs': reference_inputs
+    }
+
 def main():
     print("🚀 Building complete Bitcoin crash dataset\n")
     
     # Load data
-    coinmetrics = load_coinmetrics()
+    coinmetrics, onchain = load_coinmetrics()
     last_cm = max(coinmetrics.keys())
     # Binance daily closes extend the series after CoinMetrics ends.
     # History stays on CoinMetrics PriceUSD so published anchors are not restated.
@@ -512,6 +756,12 @@ def main():
     print(f"  Average recovery: {stats['average_recovery_days']:.0f} days" if stats['average_recovery_days'] else "  No recovered crashes")
     print(f"  Median recovery: {stats['median_recovery_days']} days" if stats['median_recovery_days'] else "")
     
+    extras = build_extras(prices, onchain, drawdowns, fng, live)
+    for dd in drawdowns:
+        extra = extras['returns_by_trough'].get(dd['trough_date'] + '|' + dd['peak_date'])
+        if extra:
+            dd['returns_after_trough'] = extra
+
     # Output
     output = {
         'generated_at': datetime.now().isoformat(),
@@ -537,7 +787,14 @@ def main():
         'underwater_data': underwater,
         'buy_hold_strategies': strategies,
         'daily_prices': prices,
-        'statistics': stats
+        'statistics': stats,
+        'top_daily_drops': extras['top_daily_drops'],
+        'monthly_returns': extras['monthly_returns'],
+        'cycle_paths': extras['cycle_paths'],
+        'halving_paths': extras['halving_paths'],
+        'fng_history': extras['fng_history'],
+        'onchain_weekly': extras['onchain_weekly'],
+        'reference_inputs': extras['reference_inputs']
     }
     
     with open('btc_data.json', 'w') as f:

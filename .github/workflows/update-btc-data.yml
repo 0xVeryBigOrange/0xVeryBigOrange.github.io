@@ -22,7 +22,7 @@ jobs:
       - name: Fetch and update BTC data
         run: |
           cd btc-crashes
-          python3 fetch_data.py
+          python3 build_complete_data.py
           
       - name: Check for changes
         id: check_changes

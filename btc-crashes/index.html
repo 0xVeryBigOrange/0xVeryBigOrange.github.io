@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>比特币崩盘史 · Bitcoin Crash History | 大橙子</title>
+  <meta name="description" content="比特币历史上每一次重大崩盘的完整数据：2011年-93%、2017-18熊市-83%、2020年312、2021-22 LUNA/FTX、当前崩盘...真实数据，深度复盘。">
+  <meta property="og:title" content="比特币崩盘史 · Bitcoin Crash History">
+  <meta property="og:description" content="记录比特币每一次崩盘：从2011年-93%到2026年正在发生的-57%。真实历史数据，完整复盘分析。">
+  <meta property="og:image" content="https://0xverybigorange.github.io/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0c0d11">
+  <link rel="icon" href="../avatar.jpg">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --bg-dark: #0a0b0d;
+      --bg-card: #14161c;
+      --bg-hover: #1a1d25;
+      --text-primary: #ffffff;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --orange: #fb923c;
+      --orange-dark: #ea580c;
+      --red: #ef4444;
+      --green: #22c55e;
+      --border: rgba(255,255,255,0.1);
+      --shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Header */
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(10,11,13,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--orange);
+      text-decoration: none;
+    }
+    
+    .logo-icon {
+      font-size: 28px;
+    }
+    
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .lang-toggle {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .lang-btn {
+      padding: 6px 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    
+    .lang-btn.active {
+      background: var(--orange);
+      color: var(--bg-dark);
+    }
+    
+    .x-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    
+    .x-link:hover {
+      background: var(--bg-hover);
+      border-color: var(--orange);
+    }
+    
+    /* Hero */
+    .hero {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+    
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 900;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeInUp 0.8s ease;
+    }
+    
+    .hero p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 800px;
+      margin: 0 auto 32px;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+    
+    .current-price {
+      display: inline-block;
+      padding: 24px 32px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      animation: fadeInUp 0.8s ease 0.4s both;
+    }
+    
+    .price-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    
+    .price-value {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--orange);
+    }
+    
+    .price-change {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    
+    .price-change.down { color: var(--red); }
+    .price-change.up { color: var(--green); }
+    
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 60px 0;
+    }
+    
+    .stat-card {
+      padding: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+      transition: all 0.3s;
+      animation: fadeInUp 1s ease both;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange);
+      box-shadow: var(--shadow);
+    }
+    
+    .stat-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+    
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .method-note {
+      max-width: 980px;
+      margin: -28px auto 0;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    
+    /* Section */
+    section {
+      margin: 80px 0;
+    }
+    
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    
+    /* Chart Container */
+    .chart-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 40px;
+      min-height: 500px;
+      position: relative;
+    }
+    
+    .chart-container canvas {
+      max-height: 500px;
+    }
+    
+    /* Crashes */
+    .crashes-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    
+    .crash-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.3s;
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .crash-card:hover {
+      transform: translateX(8px);
+      border-color: var(--orange);
+      box-shadow: var(--shadow);
+    }
+    
+    .crash-card.ongoing {
+      border: 2px solid var(--red);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    .crash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    
+    .crash-title {
+      font-size: 22px;
+      font-weight: 800;
+    }
+    
+    .crash-dates {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    
+    .crash-drawdown {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--red);
+    }
+    
+    .crash-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    
+    .metric {
+      padding: 12px;
+      background: var(--bg-hover);
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .metric-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+    
+    .metric-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    
+    /* Table */
+    .table-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow-x: auto;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    th, td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    
+    th {
+      background: var(--bg-hover);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    tr:hover td {
+      background: var(--bg-hover);
+    }
+    
+    .table-ongoing {
+      color: var(--red) !important;
+      font-weight: 700;
+    }
+    
+    /* Tooltip */
+    .tooltip {
+      position: fixed;
+      background: rgba(20, 22, 28, 0.98);
+      border: 1px solid var(--orange);
+      border-radius: 12px;
+      padding: 16px;
+      pointer-events: none;
+      z-index: 1000;
+      display: none;
+      min-width: 280px;
+      box-shadow: var(--shadow);
+    }
+    
+    .tooltip.show {
+      display: block;
+    }
+    
+    .tooltip-title {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--orange);
+    }
+    
+    .tooltip-content {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    
+    .tooltip-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 4px 0;
+    }
+    
+    /* Footer */
+    footer {
+      margin-top: 100px;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    
+    footer a {
+      color: var(--orange);
+      text-decoration: none;
+    }
+    
+    .disclaimer {
+      margin-top: 20px;
+      padding: 20px;
+      background: rgba(239,68,68,0.1);
+      border: 1px solid var(--red);
+      border-radius: 12px;
+      font-size: 12px;
+    }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.85; }
+    }
+    
+    /* Language */
+    [data-lang="en"] .zh { display: none; }
+    [data-lang="zh"] .en { display: none; }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 28px; }
+      .price-value { font-size: 28px; }
+      .crash-title { font-size: 18px; }
+      .chart-container { padding: 16px; min-height: 350px; }
+    }
+  </style>
+</head>
+<body data-lang="zh">
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <a href="./" class="logo">
+          <span class="logo-icon">💥</span>
+          <div>
+            <div class="zh">比特币崩盘史</div>
+            <div class="en">Bitcoin Crash History</div>
+          </div>
+        </a>
+        <div class="header-links">
+          <div class="lang-toggle">
+            <button class="lang-btn active" data-lang-btn="zh">中</button>
+            <button class="lang-btn" data-lang-btn="en">EN</button>
+          </div>
+          <a href="https://x.com/0xVeryBigOrange" class="x-link" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L8.3 3.9H6.5L17.8 20z"/>
+            </svg>
+            <span>@0xVeryBigOrange</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <h1 class="zh">比特币崩盘完全史</h1>
+      <h1 class="en">Complete Bitcoin Crash History</h1>
+      <p class="zh">从2011年-93%到2026年正在发生的崩盘，记录每一次的真实数据</p>
+      <p class="en">From 2011's -93% to today's ongoing crash — real data, every drawdown</p>
+      
+      <div class="current-price">
+        <div class="price-label zh">当前BTC价格 · 24h变化</div>
+        <div class="price-label en">Current BTC Price · 24h Change</div>
+        <div class="price-value" id="currentPrice">加载中...</div>
+        <div class="price-change down" id="priceChange">
+          <span class="zh">距ATH </span>
+          <span class="en">From ATH </span>
+          <span>...</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid" id="statsGrid">
+      <!-- JS populated -->
+    </div>
+    <p class="method-note">
+      <span class="zh">算法：周期级回撤 = 历史收盘新高到下一次收盘新高之前的最低收盘，跌幅至少 10%。天数一律用结束日期减开始日期，不用样本序号。恢复天数只统计已经重新站上前高的回撤；当前这轮不计入平均。跌幅 ≥50% 的深熊单独给出，因为大量 10–30% 的小回撤几天就收复，会把总平均数拉低。2020-03-12 和 2024-08-05 是局部高点，不是历史新高。</span>
+      <span class="en">Method: an ATH-cycle drawdown runs from an all-time-high close to the lowest close before the next ATH, at least −10%. Every duration is an end date minus a start date, never a row count. Recovery averages include only crashes that have retaken the prior peak; the current one is excluded. Crashes of −50% or worse are shown separately, because many −10% to −30% dips recover in days and pull the mean down. 2020-03-12 and 2024-08-05 are local peaks, not all-time highs.</span>
+    </p>
+
+    <section>
+      <h2 class="section-title zh">📈 历史价格走势（对数坐标）</h2>
+      <h2 class="section-title en">📈 Historical Price (Log Scale)</h2>
+      <div class="chart-container">
+        <canvas id="priceChart"></canvas>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title zh">🌊 Underwater Chart（距ATH回撤%）</h2>
+      <h2 class="section-title en">🌊 Underwater Chart (Drawdown from ATH)</h2>
+      <div class="chart-container">
+        <canvas id="underwaterChart"></canvas>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title zh">💥 重大崩盘事件</h2>
+      <h2 class="section-title en">💥 Major Crash Events</h2>
+      <div class="crashes-timeline" id="crashesTimeline">
+        <!-- JS populated -->
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title zh">📊 崩盘对比表</h2>
+      <h2 class="section-title en">📊 Crash Comparison Table</h2>
+      <div class="table-container">
+        <table id="comparisonTable">
+          <!-- JS populated -->
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title zh">📊 跌幅 vs 恢复时间对比</h2>
+      <h2 class="section-title en">📊 Drawdown vs Recovery Time</h2>
+      <div class="chart-container" id="comparisonChart">
+        <canvas id="comparisonChartCanvas"></canvas>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title zh">💰 "抄底"策略历史回报表</h2>
+      <h2 class="section-title en">💰 "Buy the Dip" Historical Returns</h2>
+      <div class="table-container" id="buyHoldTable">
+        <!-- JS populated -->
+      </div>
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted);">
+        <span class="zh">规则：收盘第一次跌到距当时历史高点 −30%/−50%/−70% 时买入，持有满 1/2/4 个日历年的那个收盘卖出。每一段连续处于阈值下方只记一次。请看中位数：平均数会被 2011–2013 年从个位数美元涨起来的样本拉得很高。</span>
+        <span class="en">Rule: buy the first close that reaches −30%/−50%/−70% from the ATH then in force, sell the close on or after 1/2/4 calendar years. One entry per episode. Read the median: the mean is dominated by 2011–2013 entries that started from single-digit dollars.</span>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <span class="zh">数据来源：</span>
+        <span class="en">Data:</span>
+        <a href="https://blockchain.info" target="_blank">blockchain.info</a>
+        &nbsp;·&nbsp;
+        <span class="zh">制作：</span>
+        <span class="en">By:</span>
+        <a href="https://x.com/0xVeryBigOrange" target="_blank">@0xVeryBigOrange 大橙子🍊</a>
+      </p>
+      <div class="disclaimer">
+        <strong class="zh">⚠️ 免责声明：</strong>
+        <strong class="en">⚠️ Disclaimer:</strong>
+        <span class="zh">仅供教育研究，不构成投资建议。加密货币极高风险，过往不代表未来。</span>
+        <span class="en">For education only. Not investment advice. Crypto is high risk. Past ≠ future.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip">
+    <div class="tooltip-title" id="tooltipTitle"></div>
+    <div class="tooltip-content" id="tooltipContent"></div>
+  </div>
+
+  <script src="https://0xverybigorange.github.io/nav.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -87,7 +87,9 @@ btc-crashes/
 ## 🔄 数据更新机制 | Data Updates
 
 ### 自动更新
-GitHub Actions 每天运行 `build_complete_data.py`，通过 `test_metrics.py` 才提交 `summary.json`、`series.json`、`indicators.json`、`events.csv`、`backtest.csv`。校验失败就保留上一份文件。推送到仓库不等于 GitHub Pages 已经换成新文件，Pages 还要再部署一次。
+GitHub Actions 每天运行 `build_complete_data.py`。`test_metrics.py` 和 `test_publish_guard.py` 通过之后，才提交 `summary.json`、`series.json`、`indicators.json`、`events.csv`、`backtest.csv`。拉取或校验失败时脚本直接退出，不写文件、不提交，仓库和 Pages 上仍是上一份。
+
+Pages 的发布源是 `main` 分支（不是 Actions 部署）。用 `GITHUB_TOKEN` 推上去的提交不会触发这次构建。数据有变化时，工作流会再请求一次 Pages 构建，等构建完成，然后用带查询参数的地址核对公网 `summary.json` 的 `generated_at`、最后一根日线和收盘价。对不上就让这次运行失败。
 
 实时成交价不写入日线。日线只保留已经走完的 UTC 日。
 

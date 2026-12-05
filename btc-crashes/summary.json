@@ -1,0 +1,1693 @@
+{
+  "generated_at": "2026-12-05T04:19:06Z",
+  "methodology": {
+    "price_zh": "2010-07-18 \u81f3 2026-05-23 \u662f Coin Metrics PriceUSD\uff08\u7f8e\u5143\uff09\u30022026-05-24 \u8d77\u662f Binance BTCUSDT \u5df2\u5b8c\u6210\u65e5\u7ebf\u6536\u76d8\uff08USDT\uff09\u3002\u4e24\u6bb5\u76f4\u63a5\u62fc\u63a5\uff0c\u6ca1\u6709\u628a USDT \u6362\u7b97\u6210\u7f8e\u5143\u3002\u6eda\u52a8 24 \u5c0f\u65f6\u884c\u60c5\u4e0d\u5199\u5165\u8fd9\u6761\u65e5\u7ebf\u3002",
+    "price_en": "2010-07-18 through 2026-05-23 is Coin Metrics PriceUSD (US dollars). From 2026-05-24 the series is the completed Binance BTCUSDT daily close (USDT). The two are joined with no USDT-to-USD conversion. The rolling 24h ticker is not written into this series.",
+    "ath_drawdown_zh": "\u5468\u671f\u56de\u64a4\uff1a\u6536\u76d8\u521b\u5386\u53f2\u65b0\u9ad8\uff0c\u5230\u4e0b\u4e00\u6b21\u6536\u76d8\u518d\u521b\u65b0\u9ad8\u4e4b\u524d\u7684\u6700\u4f4e\u6536\u76d8\uff0c\u8dcc\u5e45\u81f3\u5c11 10%\u3002\u4f4e\u70b9\u662f\u65e5\u7ebf\u6536\u76d8\uff0c\u4e0d\u662f\u76d8\u4e2d\u4ef7\u3002",
+    "ath_drawdown_en": "ATH-cycle: from an all-time-high close to the lowest close before the next one, at least \u221210%. The trough is a daily close, not an intraday print.",
+    "local_drawdown_zh": "2020-03-12 \u4e0e 2024-08-05 \u662f\u5c40\u90e8\u9ad8\u70b9\uff08\u56de\u770b\u7a97\u53e3\u91cc\u7684\u6700\u9ad8\u6536\u76d8\uff09\uff0c\u4e0d\u662f\u5386\u53f2\u65b0\u9ad8\u3002\u5b83\u4eec\u4e0d\u8fdb\u6062\u590d\u5e73\u5747\u6570\u3002",
+    "local_drawdown_en": "2020-03-12 and 2024-08-05 use a local peak (highest close in a lookback window), not an ATH. They are left out of the recovery average.",
+    "durations_zh": "\u9ad8\u70b9\u5230\u4f4e\u70b9\u3001\u4f4e\u70b9\u5230 +20%\u3001\u4f4e\u70b9\u5230 +50%\u3001\u4f4e\u70b9\u5230\u91cd\u65b0\u7ad9\u4e0a\u524d\u9ad8\uff0c\u90fd\u662f\u4e24\u4e2a\u65e5\u5386\u65e5\u671f\u76f8\u51cf\u3002\u672a\u6536\u590d\u7684\u4e8b\u4ef6\u4e0d\u8fdb\u6062\u590d\u6837\u672c\u3002",
+    "durations_en": "Peak to trough, trough to +20%, trough to +50%, and trough to retaking the prior peak are calendar-date subtraction. Events that have not retaken the peak are excluded from recovery samples."
+  },
+  "data_sources": [
+    "Coin Metrics community csv/btc.csv column PriceUSD",
+    "Binance BTCUSDT 1d klines via data-api.binance.vision, completed UTC days only",
+    "alternative.me Fear & Greed, 2018+"
+  ],
+  "splice": {
+    "coinmetrics_end": "2026-05-23",
+    "binance_start": "2026-05-24",
+    "quote_before": "USD",
+    "quote_after": "USDT",
+    "pair_after": "BTCUSDT",
+    "note_zh": "2010-07-18 \u81f3 2026-05-23 \u662f Coin Metrics PriceUSD\uff08\u7f8e\u5143\uff09\u30022026-05-24 \u8d77\u662f Binance BTCUSDT \u5df2\u5b8c\u6210\u65e5\u7ebf\u6536\u76d8\uff08USDT\uff09\u3002\u4e24\u6bb5\u76f4\u63a5\u62fc\u63a5\uff0c\u6ca1\u6709\u628a USDT \u6362\u7b97\u6210\u7f8e\u5143\u3002\u6eda\u52a8 24 \u5c0f\u65f6\u884c\u60c5\u4e0d\u5199\u5165\u8fd9\u6761\u65e5\u7ebf\u3002",
+    "note_en": "2010-07-18 through 2026-05-23 is Coin Metrics PriceUSD (US dollars). From 2026-05-24 the series is the completed Binance BTCUSDT daily close (USDT). The two are joined with no USDT-to-USD conversion. The rolling 24h ticker is not written into this series."
+  },
+  "total_days": 5984,
+  "date_range": {
+    "start": "2010-07-18",
+    "end": "2026-12-04"
+  },
+  "hero": {
+    "close_drawdown_pct": -63.548809016674625,
+    "peak_date": "2025-10-06",
+    "peak_price": 124824.453666861,
+    "trough_date": "2026-12-04",
+    "trough_close": 45500.0,
+    "days_to_trough": 424,
+    "finished_ath_count": 27,
+    "deeper_finished_count": 5,
+    "major_bear_count": 4,
+    "major_bears_deeper_count": 4,
+    "similar_recovered_count": 5,
+    "similar_median_recovery_days": 481,
+    "similar_rule_zh": "\u5df2\u7ed3\u675f\u3001\u800c\u4e14\u6536\u76d8\u8dcc\u5e45\u81f3\u5c11\u8fbe\u5230\u672c\u8f6e\u6536\u76d8\u8dcc\u5e45\u7684\u5468\u671f\u3002\u672c\u8f6e\u8fd8\u6ca1\u6536\u590d\u524d\u9ad8\uff0c\u4e0d\u8ba1\u5165\u3002",
+    "similar_rule_en": "Finished ATH-cycles at least as deep as this cycle\u2019s close drawdown. This cycle has not retaken the prior peak, so it is excluded."
+  },
+  "statistics": {
+    "definition": "ATH-cycle: peak close is an all-time high; trough is the lowest close before the next ATH. Durations are calendar days (date subtraction), not row counts. Recovery stats exclude crashes that have not yet retaken the prior peak, including the current one.",
+    "total_drawdowns": 28,
+    "recovered_drawdowns": 27,
+    "average_drawdown_pct": -36.740777706934786,
+    "median_drawdown_pct": -27.47865747652615,
+    "worst_drawdown_pct": -92.74863345469116,
+    "average_recovery_days": 113.92592592592592,
+    "median_recovery_days": 20,
+    "deep_50_count": 7,
+    "deep_50_average_recovery_days": 383.2857142857143,
+    "deep_50_median_recovery_days": 459
+  },
+  "drawdowns": [
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2011-06-08",
+      "peak_price": 29.0299213267095,
+      "trough_date": "2011-11-18",
+      "trough_price": 2.10506600321449,
+      "drawdown_pct": -92.74863345469116,
+      "days_to_trough": 163,
+      "rebound_20_days": 10,
+      "rebound_50_days": 23,
+      "recovery_days": 459,
+      "ma_200w_at_trough": null,
+      "halving_at_peak": {
+        "days_since_halving": null,
+        "days_to_halving": 539
+      },
+      "halving_at_trough": {
+        "days_since_halving": null,
+        "days_to_halving": 376
+      },
+      "event_id": "2011-06-crash",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2011-12-18",
+          "price": 3.19401080888369,
+          "return_pct": 51.72972267883065
+        },
+        "m3": {
+          "date": "2012-02-16",
+          "price": 4.25523904500292,
+          "return_pct": 102.14278500080572
+        },
+        "m6": {
+          "date": "2012-05-16",
+          "price": 5.08778450905903,
+          "return_pct": 141.69239830436916
+        },
+        "m12": {
+          "date": "2012-11-17",
+          "price": 11.7500423991818,
+          "return_pct": 458.1792865990511
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2013-12-04",
+      "peak_price": 1134.93223088837,
+      "trough_date": "2015-01-14",
+      "trough_price": 175.637640561075,
+      "drawdown_pct": -84.52439398750758,
+      "days_to_trough": 406,
+      "rebound_20_days": 1,
+      "rebound_50_days": 12,
+      "recovery_days": 771,
+      "ma_200w_at_trough": 192.49536128690121,
+      "distance_from_200wma_pct": -8.757468550476363,
+      "halving_at_peak": {
+        "days_since_halving": 371,
+        "days_to_halving": 948
+      },
+      "halving_at_trough": {
+        "days_since_halving": 777,
+        "days_to_halving": 542
+      },
+      "event_id": "2013-2015-bear",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2015-02-13",
+          "price": 236.555363822326,
+          "return_pct": 34.68375176679051
+        },
+        "m3": {
+          "date": "2015-04-14",
+          "price": 219.757236703682,
+          "return_pct": 25.119670249308072
+        },
+        "m6": {
+          "date": "2015-07-13",
+          "price": 292.649223845704,
+          "return_pct": 66.62101751699416
+        },
+        "m12": {
+          "date": "2016-01-14",
+          "price": 429.823224722385,
+          "return_pct": 144.72158891984282
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2017-12-16",
+      "peak_price": 19640.5138834015,
+      "trough_date": "2018-12-15",
+      "trough_price": 3185.07404383402,
+      "drawdown_pct": -83.7831430341251,
+      "days_to_trough": 364,
+      "rebound_20_days": 5,
+      "rebound_50_days": 108,
+      "recovery_days": 716,
+      "ma_200w_at_trough": 3170.596435300473,
+      "distance_from_200wma_pct": 0.45662098059398737,
+      "halving_at_peak": {
+        "days_since_halving": 525,
+        "days_to_halving": 877
+      },
+      "halving_at_trough": {
+        "days_since_halving": 889,
+        "days_to_halving": 513
+      },
+      "fng_at_trough": 11,
+      "fng_classification": "Extreme Fear",
+      "event_id": "2017-2018-bear",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2019-01-14",
+          "price": 3666.94519374635,
+          "return_pct": 15.129040746954809
+        },
+        "m3": {
+          "date": "2019-03-15",
+          "price": 3901.91420689655,
+          "return_pct": 22.506232294670188
+        },
+        "m6": {
+          "date": "2019-06-13",
+          "price": 8232.77734137931,
+          "return_pct": 158.47993572762087
+        },
+        "m12": {
+          "date": "2019-12-15",
+          "price": 7111.28666995909,
+          "return_pct": 123.26911626201658
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2021-11-08",
+      "peak_price": 67541.7555081824,
+      "trough_date": "2022-11-09",
+      "trough_price": 15758.2912819988,
+      "drawdown_pct": -76.66881595920356,
+      "days_to_trough": 366,
+      "rebound_20_days": 65,
+      "rebound_50_days": 81,
+      "recovery_days": 481,
+      "ma_200w_at_trough": 23896.07607966636,
+      "distance_from_200wma_pct": -34.05489993644672,
+      "halving_at_peak": {
+        "days_since_halving": 546,
+        "days_to_halving": 894
+      },
+      "halving_at_trough": {
+        "days_since_halving": 912,
+        "days_to_halving": 528
+      },
+      "fng_at_trough": 29,
+      "fng_classification": "Fear",
+      "event_id": "2021-2022-bear",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2022-12-09",
+          "price": 17136.1490008767,
+          "return_pct": 8.743700025724687
+        },
+        "m3": {
+          "date": "2023-02-07",
+          "price": 23266.2692036821,
+          "return_pct": 47.64461950427267
+        },
+        "m6": {
+          "date": "2023-05-08",
+          "price": 27727.2854091175,
+          "return_pct": 75.95362919069318
+        },
+        "m12": {
+          "date": "2023-11-09",
+          "price": 36675.3264333723,
+          "return_pct": 132.7366957308861
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2013-04-09",
+      "peak_price": 230.682996695207,
+      "trough_date": "2013-07-06",
+      "trough_price": 66.3416808883694,
+      "drawdown_pct": -71.24119166180928,
+      "days_to_trough": 88,
+      "rebound_20_days": 4,
+      "rebound_50_days": 42,
+      "recovery_days": 122,
+      "ma_200w_at_trough": null,
+      "halving_at_peak": {
+        "days_since_halving": 132,
+        "days_to_halving": 1187
+      },
+      "halving_at_trough": {
+        "days_since_halving": 220,
+        "days_to_halving": 1099
+      },
+      "event_id": "2013-04-crash",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2013-08-05",
+          "price": 97.5271338398598,
+          "return_pct": 47.00733013377362
+        },
+        "m3": {
+          "date": "2013-10-04",
+          "price": 121.930347749854,
+          "return_pct": 83.79146581320651
+        },
+        "m6": {
+          "date": "2014-01-02",
+          "price": 784.954921314436,
+          "return_pct": 1083.2002306894356
+        },
+        "m12": {
+          "date": "2014-07-06",
+          "price": 634.67267445938,
+          "return_pct": 856.6725864653918
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2025-10-06",
+      "peak_price": 124824.453666861,
+      "trough_date": "2026-12-04",
+      "trough_price": 45500.0,
+      "drawdown_pct": -63.548809016674625,
+      "ongoing": true,
+      "days_to_trough": 424,
+      "rebound_20_days": null,
+      "rebound_50_days": null,
+      "recovery_days": null,
+      "ma_200w_at_trough": 68451.19419076476,
+      "distance_from_200wma_pct": -33.52928237716745,
+      "halving_at_peak": {
+        "days_since_halving": 534,
+        "days_to_halving": null
+      },
+      "halving_at_trough": {
+        "days_since_halving": 958,
+        "days_to_halving": null
+      },
+      "fng_at_trough": 6,
+      "fng_classification": "Extreme Fear",
+      "event_id": "2025-2026-ongoing",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": null,
+        "m3": null,
+        "m6": null,
+        "m12": null
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2021-04-13",
+      "peak_price": 63445.638314436,
+      "trough_date": "2021-07-20",
+      "trough_price": 29766.6577182934,
+      "drawdown_pct": -53.083208697861764,
+      "days_to_trough": 98,
+      "rebound_20_days": 6,
+      "rebound_50_days": 20,
+      "recovery_days": 91,
+      "ma_200w_at_trough": 13844.088507431807,
+      "distance_from_200wma_pct": 115.01348898711544,
+      "halving_at_peak": {
+        "days_since_halving": 337,
+        "days_to_halving": 1103
+      },
+      "halving_at_trough": {
+        "days_since_halving": 435,
+        "days_to_halving": 1005
+      },
+      "fng_at_trough": 19,
+      "fng_classification": "Extreme Fear",
+      "event_id": "2021-05-519",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2021-08-19",
+          "price": 46646.8615049679,
+          "return_pct": 56.70842842493733
+        },
+        "m3": {
+          "date": "2021-10-18",
+          "price": 61977.0575514319,
+          "return_pct": 108.20966242825196
+        },
+        "m6": {
+          "date": "2022-01-16",
+          "price": 43168.8596671537,
+          "return_pct": 45.02420821207562
+        },
+        "m12": {
+          "date": "2022-07-20",
+          "price": 23280.9356680304,
+          "return_pct": -21.788546472508852
+        }
+      }
+    },
+    {
+      "id": "2020-03-covid",
+      "kind": "local",
+      "peak_date": "2020-02-14",
+      "peak_price": 10361.6156901812,
+      "trough_date": "2020-03-12",
+      "trough_price": 4959.31341437756,
+      "drawdown_pct": -52.137643754949636,
+      "days_to_trough": 27,
+      "rebound_20_days": 7,
+      "rebound_50_days": 42,
+      "recovery_days": 137,
+      "ma_200w_at_trough": 5486.357079250866,
+      "distance_from_200wma_pct": -9.606441164148064,
+      "halving_at_peak": {
+        "days_since_halving": 1315,
+        "days_to_halving": 87
+      },
+      "halving_at_trough": {
+        "days_since_halving": 1342,
+        "days_to_halving": 60
+      },
+      "fng_at_trough": 14,
+      "fng_classification": "Extreme Fear",
+      "event_id": "2020-03-covid",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2020-04-11",
+          "price": 6883.18222895967,
+          "return_pct": 38.793047622370814
+        },
+        "m3": {
+          "date": "2020-06-10",
+          "price": 9888.44417469316,
+          "return_pct": 99.39139450282663
+        },
+        "m6": {
+          "date": "2020-09-08",
+          "price": 10108.6354501461,
+          "return_pct": 103.83134933235164
+        },
+        "m12": {
+          "date": "2021-03-12",
+          "price": 57334.641534775,
+          "return_pct": 1056.1003861654715
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2010-11-06",
+      "peak_price": 0.400982302746932,
+      "trough_date": "2010-12-09",
+      "trough_price": 0.199991694330801,
+      "drawdown_pct": -50.12455837558003,
+      "days_to_trough": 33,
+      "rebound_20_days": 5,
+      "rebound_50_days": 20,
+      "recovery_days": 43,
+      "ma_200w_at_trough": null,
+      "halving_at_peak": {
+        "days_since_halving": null,
+        "days_to_halving": 753
+      },
+      "halving_at_trough": {
+        "days_since_halving": null,
+        "days_to_halving": 720
+      },
+      "event_id": "ath-2010-11-06",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2011-01-08",
+          "price": 0.3229,
+          "return_pct": 61.456705029909706
+        },
+        "m3": {
+          "date": "2011-03-09",
+          "price": 0.86,
+          "return_pct": 330.0178579303882
+        },
+        "m6": {
+          "date": "2011-06-07",
+          "price": 23.2378784628872,
+          "return_pct": 11519.421766810992
+        },
+        "m12": {
+          "date": "2011-12-09",
+          "price": 2.95579195207481,
+          "return_pct": 1377.957353161733
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2010-07-18",
+      "peak_price": 0.08584,
+      "trough_date": "2010-07-25",
+      "trough_price": 0.050540618351841,
+      "drawdown_pct": -41.122299217333406,
+      "days_to_trough": 7,
+      "rebound_20_days": 4,
+      "rebound_50_days": 75,
+      "recovery_days": 76,
+      "ma_200w_at_trough": null,
+      "halving_at_peak": {
+        "days_since_halving": null,
+        "days_to_halving": 864
+      },
+      "halving_at_trough": {
+        "days_since_halving": null,
+        "days_to_halving": 857
+      },
+      "event_id": "ath-2010-07-18",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2010-08-24",
+          "price": 0.065,
+          "return_pct": 28.60942766370467
+        },
+        "m3": {
+          "date": "2010-10-23",
+          "price": 0.104556424313267,
+          "return_pct": 106.87602906911884
+        },
+        "m6": {
+          "date": "2011-01-21",
+          "price": 0.41991,
+          "return_pct": 730.8366887733266
+        },
+        "m12": {
+          "date": "2011-07-25",
+          "price": 14.0334253787259,
+          "return_pct": 27666.627786449935
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2011-02-12",
+      "peak_price": 1.07870328404442,
+      "trough_date": "2011-04-04",
+      "trough_price": 0.68,
+      "drawdown_pct": -36.961348865978024,
+      "days_to_trough": 51,
+      "rebound_20_days": 8,
+      "rebound_50_days": 12,
+      "recovery_days": 13,
+      "ma_200w_at_trough": null,
+      "halving_at_peak": {
+        "days_since_halving": null,
+        "days_to_halving": 655
+      },
+      "halving_at_trough": {
+        "days_since_halving": null,
+        "days_to_halving": 604
+      },
+      "event_id": "ath-2011-02-12",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2011-05-04",
+          "price": 3.40867304734074,
+          "return_pct": 401.2754481383441
+        },
+        "m3": {
+          "date": "2011-07-03",
+          "price": 15.4575505604909,
+          "return_pct": 2173.169200072191
+        },
+        "m6": {
+          "date": "2011-10-01",
+          "price": 5.03407054471069,
+          "return_pct": 640.3044918692191
+        },
+        "m12": {
+          "date": "2012-04-03",
+          "price": 4.95623319286967,
+          "return_pct": 628.8578224808338
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2017-06-11",
+      "peak_price": 2974.21455920514,
+      "trough_date": "2017-07-16",
+      "trough_price": 1910.74954161309,
+      "drawdown_pct": -35.756163397850536,
+      "days_to_trough": 35,
+      "rebound_20_days": 2,
+      "rebound_50_days": 20,
+      "recovery_days": 20,
+      "ma_200w_at_trough": 608.4940040314707,
+      "distance_from_200wma_pct": 214.01287916622888,
+      "halving_at_peak": {
+        "days_since_halving": 337,
+        "days_to_halving": 1065
+      },
+      "halving_at_trough": {
+        "days_since_halving": 372,
+        "days_to_halving": 1030
+      },
+      "event_id": "ath-2017-06-11",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2017-08-15",
+          "price": 4160.0305458796,
+          "return_pct": 117.7172075816711
+        },
+        "m3": {
+          "date": "2017-10-14",
+          "price": 5785.73831502046,
+          "return_pct": 202.79940876688804
+        },
+        "m6": {
+          "date": "2018-01-12",
+          "price": 13789.4436639392,
+          "return_pct": 621.677193354075
+        },
+        "m12": {
+          "date": "2018-07-16",
+          "price": 6710.80743746347,
+          "return_pct": 251.2133480245706
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2017-09-01",
+      "peak_price": 4918.16624488603,
+      "trough_date": "2017-09-14",
+      "trough_price": 3247.4687390415,
+      "drawdown_pct": -33.969927461922246,
+      "days_to_trough": 13,
+      "rebound_20_days": 4,
+      "rebound_50_days": 28,
+      "recovery_days": 28,
+      "ma_200w_at_trough": 758.0945109036268,
+      "distance_from_200wma_pct": 328.37254357251726,
+      "halving_at_peak": {
+        "days_since_halving": 419,
+        "days_to_halving": 983
+      },
+      "halving_at_trough": {
+        "days_since_halving": 432,
+        "days_to_halving": 970
+      },
+      "event_id": "ath-2017-09-01",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2017-10-14",
+          "price": 5785.73831502046,
+          "return_pct": 78.16147836816859
+        },
+        "m3": {
+          "date": "2017-12-13",
+          "price": 16515.15257218,
+          "return_pct": 408.55462821343417
+        },
+        "m6": {
+          "date": "2018-03-13",
+          "price": 9160.54293278784,
+          "return_pct": 182.08255933794146
+        },
+        "m12": {
+          "date": "2018-09-14",
+          "price": 6494.69547895967,
+          "return_pct": 99.99254806919554
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2011-05-13",
+      "peak_price": 8.13903486732905,
+      "trough_date": "2011-05-20",
+      "trough_price": 5.61809621858562,
+      "drawdown_pct": -30.973434686497598,
+      "days_to_trough": 7,
+      "rebound_20_days": 3,
+      "rebound_50_days": 5,
+      "recovery_days": 5,
+      "ma_200w_at_trough": null,
+      "halving_at_peak": {
+        "days_since_halving": null,
+        "days_to_halving": 565
+      },
+      "halving_at_trough": {
+        "days_since_halving": null,
+        "days_to_halving": 558
+      },
+      "event_id": "ath-2011-05-13",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2011-06-19",
+          "price": 17.5107167913501,
+          "return_pct": 211.68417396308845
+        },
+        "m3": {
+          "date": "2011-08-18",
+          "price": 10.8584714558738,
+          "return_pct": 93.27670857526658
+        },
+        "m6": {
+          "date": "2011-11-16",
+          "price": 2.54678093074226,
+          "return_pct": -54.66825715235929
+        },
+        "m12": {
+          "date": "2012-05-19",
+          "price": 5.11254581122151,
+          "return_pct": -8.998607138333854
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2024-12-17",
+      "peak_price": 106115.910582992,
+      "trough_date": "2025-04-08",
+      "trough_price": 76351.4295303916,
+      "drawdown_pct": -28.049027604886785,
+      "days_to_trough": 112,
+      "rebound_20_days": 14,
+      "rebound_50_days": 93,
+      "recovery_days": 42,
+      "ma_200w_at_trough": 45585.48603404828,
+      "distance_from_200wma_pct": 67.49065584902158,
+      "halving_at_peak": {
+        "days_since_halving": 241,
+        "days_to_halving": null
+      },
+      "halving_at_trough": {
+        "days_since_halving": 353,
+        "days_to_halving": null
+      },
+      "fng_at_trough": 24,
+      "fng_classification": "Extreme Fear",
+      "event_id": "ath-2024-12-17",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2025-05-08",
+          "price": 103069.539295733,
+          "return_pct": 34.99359465785285
+        },
+        "m3": {
+          "date": "2025-07-07",
+          "price": 108249.401004091,
+          "return_pct": 41.7778313646406
+        },
+        "m6": {
+          "date": "2025-10-05",
+          "price": 123523.768313852,
+          "return_pct": 61.78317691443288
+        },
+        "m12": {
+          "date": "2026-04-08",
+          "price": 71085.0583702513,
+          "return_pct": -6.897541005494902
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2017-03-03",
+      "peak_price": 1289.36319111631,
+      "trough_date": "2017-03-24",
+      "trough_price": 935.063496201052,
+      "drawdown_pct": -27.47865747652615,
+      "days_to_trough": 21,
+      "rebound_20_days": 10,
+      "rebound_50_days": 38,
+      "recovery_days": 33,
+      "ma_200w_at_trough": 460.39832071658753,
+      "distance_from_200wma_pct": 103.09880686481898,
+      "halving_at_peak": {
+        "days_since_halving": 237,
+        "days_to_halving": 1165
+      },
+      "halving_at_trough": {
+        "days_since_halving": 258,
+        "days_to_halving": 1144
+      },
+      "event_id": "ath-2017-03-03",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2017-04-23",
+          "price": 1250.00148322618,
+          "return_pct": 33.6809198845478
+        },
+        "m3": {
+          "date": "2017-06-22",
+          "price": 2686.64751431911,
+          "return_pct": 187.3224679644047
+        },
+        "m6": {
+          "date": "2017-09-20",
+          "price": 3895.777078609,
+          "return_pct": 316.6323564588551
+        },
+        "m12": {
+          "date": "2018-03-24",
+          "price": 8610.9885163647,
+          "return_pct": 820.898800065361
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2024-03-13",
+      "peak_price": 73081.5759053185,
+      "trough_date": "2024-09-06",
+      "trough_price": 53838.9534623028,
+      "drawdown_pct": -26.330333199089267,
+      "days_to_trough": 177,
+      "rebound_20_days": 20,
+      "rebound_50_days": 66,
+      "recovery_days": 61,
+      "ma_200w_at_trough": 38740.062998328984,
+      "distance_from_200wma_pct": 38.97487328460228,
+      "halving_at_peak": {
+        "days_since_halving": 1402,
+        "days_to_halving": 38
+      },
+      "halving_at_trough": {
+        "days_since_halving": 139,
+        "days_to_halving": null
+      },
+      "fng_at_trough": 22,
+      "fng_classification": "Extreme Fear",
+      "event_id": "ath-2024-03-13",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2024-10-06",
+          "price": 62789.8814555815,
+          "return_pct": 16.625375156198004
+        },
+        "m3": {
+          "date": "2024-12-05",
+          "price": 96949.6644117475,
+          "return_pct": 80.07345644196101
+        },
+        "m6": {
+          "date": "2025-03-05",
+          "price": 90619.4090976038,
+          "return_pct": 68.31569573701707
+        },
+        "m12": {
+          "date": "2025-09-06",
+          "price": 110243.650741672,
+          "return_pct": 104.76559006456708
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2021-01-08",
+      "peak_price": 40775.4045634132,
+      "trough_date": "2021-01-27",
+      "trough_price": 30358.9347235535,
+      "drawdown_pct": -25.54596318881444,
+      "days_to_trough": 19,
+      "rebound_20_days": 7,
+      "rebound_50_days": 12,
+      "recovery_days": 12,
+      "ma_200w_at_trough": 8436.76765325407,
+      "distance_from_200wma_pct": 259.84082970264126,
+      "halving_at_peak": {
+        "days_since_halving": 242,
+        "days_to_halving": 1198
+      },
+      "halving_at_trough": {
+        "days_since_halving": 261,
+        "days_to_halving": 1179
+      },
+      "fng_at_trough": 78,
+      "fng_classification": "Extreme Greed",
+      "event_id": "ath-2021-01-08",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2021-02-26",
+          "price": 46231.7675784921,
+          "return_pct": 52.28389269740718
+        },
+        "m3": {
+          "date": "2021-04-27",
+          "price": 55027.0309848042,
+          "return_pct": 81.25481505157146
+        },
+        "m6": {
+          "date": "2021-07-26",
+          "price": 37444.7825102279,
+          "return_pct": 23.340238553156347
+        },
+        "m12": {
+          "date": "2022-01-27",
+          "price": 37021.9371332554,
+          "return_pct": 21.947418347760788
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2017-11-08",
+      "peak_price": 7451.21278667446,
+      "trough_date": "2017-11-12",
+      "trough_price": 5829.09782758621,
+      "drawdown_pct": -21.769811244542574,
+      "days_to_trough": 4,
+      "rebound_20_days": 3,
+      "rebound_50_days": 13,
+      "recovery_days": 4,
+      "ma_200w_at_trough": 947.1328391743552,
+      "distance_from_200wma_pct": 515.4467025626113,
+      "halving_at_peak": {
+        "days_since_halving": 487,
+        "days_to_halving": 915
+      },
+      "halving_at_trough": {
+        "days_since_halving": 491,
+        "days_to_halving": 911
+      },
+      "event_id": "ath-2017-11-08",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2017-12-12",
+          "price": 17433.9307381648,
+          "return_pct": 199.08454539326323
+        },
+        "m3": {
+          "date": "2018-02-10",
+          "price": 8530.29280479252,
+          "return_pct": 46.339846355346836
+        },
+        "m6": {
+          "date": "2018-05-11",
+          "price": 8419.75858737581,
+          "return_pct": 44.44359721549528
+        },
+        "m12": {
+          "date": "2018-11-12",
+          "price": 6320.65605376972,
+          "return_pct": 8.43283541849667
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2021-02-21",
+      "peak_price": 57500.7161102864,
+      "trough_date": "2021-02-28",
+      "trough_price": 45359.4641642314,
+      "drawdown_pct": -21.11495780812202,
+      "days_to_trough": 7,
+      "rebound_20_days": 9,
+      "rebound_50_days": 1100,
+      "recovery_days": 11,
+      "ma_200w_at_trough": 9431.991860440323,
+      "distance_from_200wma_pct": 380.9107645064681,
+      "halving_at_peak": {
+        "days_since_halving": 286,
+        "days_to_halving": 1154
+      },
+      "halving_at_trough": {
+        "days_since_halving": 293,
+        "days_to_halving": 1147
+      },
+      "fng_at_trough": 55,
+      "fng_classification": "Greed",
+      "event_id": "ath-2021-02-21",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2021-03-30",
+          "price": 58684.5483921683,
+          "return_pct": 29.37663500541196
+        },
+        "m3": {
+          "date": "2021-05-29",
+          "price": 34681.8183670368,
+          "return_pct": -23.540061581270947
+        },
+        "m6": {
+          "date": "2021-08-27",
+          "price": 49048.4755891292,
+          "return_pct": 8.132837309411606
+        },
+        "m12": {
+          "date": "2022-02-28",
+          "price": 43179.2545140269,
+          "return_pct": -4.806515443636403
+        }
+      }
+    },
+    {
+      "id": "2024-08-yen",
+      "kind": "local",
+      "peak_date": "2024-07-28",
+      "peak_price": 68170.6691309176,
+      "trough_date": "2024-08-05",
+      "trough_price": 54343.6276773816,
+      "drawdown_pct": -20.282977459091693,
+      "days_to_trough": 8,
+      "rebound_20_days": 53,
+      "rebound_50_days": 98,
+      "recovery_days": 74,
+      "ma_200w_at_trough": 37669.5635501448,
+      "distance_from_200wma_pct": 44.26402261082929,
+      "halving_at_peak": {
+        "days_since_halving": 99,
+        "days_to_halving": null
+      },
+      "halving_at_trough": {
+        "days_since_halving": 107,
+        "days_to_halving": null
+      },
+      "fng_at_trough": 26,
+      "fng_classification": "Fear",
+      "event_id": "2024-08-yen",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2024-09-04",
+          "price": 58033.3989704851,
+          "return_pct": 6.789703688918841
+        },
+        "m3": {
+          "date": "2024-11-03",
+          "price": 68742.7546227352,
+          "return_pct": 26.496440448981424
+        },
+        "m6": {
+          "date": "2025-02-01",
+          "price": 100610.290439801,
+          "return_pct": 85.13723639703957
+        },
+        "m12": {
+          "date": "2025-08-05",
+          "price": 114111.36101841,
+          "return_pct": 109.9811254704006
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2013-11-18",
+      "peak_price": 657.778503874927,
+      "trough_date": "2013-11-19",
+      "trough_price": 546.878397311514,
+      "drawdown_pct": -16.859794886897063,
+      "days_to_trough": 1,
+      "rebound_20_days": 2,
+      "rebound_50_days": 4,
+      "recovery_days": 2,
+      "ma_200w_at_trough": null,
+      "halving_at_peak": {
+        "days_since_halving": 355,
+        "days_to_halving": 964
+      },
+      "halving_at_trough": {
+        "days_since_halving": 356,
+        "days_to_halving": 963
+      },
+      "event_id": "ath-2013-11-18",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2013-12-19",
+          "price": 685.525128959673,
+          "return_pct": 25.3523877208817
+        },
+        "m3": {
+          "date": "2014-02-17",
+          "price": 631.334596306254,
+          "return_pct": 15.443323307325995
+        },
+        "m6": {
+          "date": "2014-05-18",
+          "price": 446.962641437756,
+          "return_pct": -18.270196146885613
+        },
+        "m12": {
+          "date": "2014-11-19",
+          "price": 377.613398012858,
+          "return_pct": -30.951121882080663
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2021-03-13",
+      "peak_price": 61288.7941276447,
+      "trough_date": "2021-03-25",
+      "trough_price": 51547.1248953828,
+      "drawdown_pct": -15.8946988122709,
+      "days_to_trough": 12,
+      "rebound_20_days": 19,
+      "rebound_50_days": 1326,
+      "recovery_days": 19,
+      "ma_200w_at_trough": 10372.077642933831,
+      "distance_from_200wma_pct": 396.97974378836466,
+      "halving_at_peak": {
+        "days_since_halving": 306,
+        "days_to_halving": 1134
+      },
+      "halving_at_trough": {
+        "days_since_halving": 318,
+        "days_to_halving": 1122
+      },
+      "fng_at_trough": 60,
+      "fng_classification": "Greed",
+      "event_id": "ath-2021-03-13",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2021-04-24",
+          "price": 50279.9484464056,
+          "return_pct": -2.45828734686754
+        },
+        "m3": {
+          "date": "2021-06-23",
+          "price": 33610.4968129749,
+          "return_pct": -34.79656356937674
+        },
+        "m6": {
+          "date": "2021-09-21",
+          "price": 40526.4893760958,
+          "return_pct": -21.379728824165998
+        },
+        "m12": {
+          "date": "2022-03-25",
+          "price": 44347.034279661,
+          "return_pct": -13.96797712837469
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2017-05-24",
+      "peak_price": 2415.00722665108,
+      "trough_date": "2017-05-27",
+      "trough_price": 2044.30049982466,
+      "drawdown_pct": -15.350129090109752,
+      "days_to_trough": 3,
+      "rebound_20_days": 6,
+      "rebound_50_days": 70,
+      "recovery_days": 6,
+      "ma_200w_at_trough": 522.5481127444722,
+      "distance_from_200wma_pct": 291.2176601476561,
+      "halving_at_peak": {
+        "days_since_halving": 319,
+        "days_to_halving": 1083
+      },
+      "halving_at_trough": {
+        "days_since_halving": 322,
+        "days_to_halving": 1080
+      },
+      "event_id": "ath-2017-05-24",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2017-06-26",
+          "price": 2426.36505119813,
+          "return_pct": 18.689255880250474
+        },
+        "m3": {
+          "date": "2017-08-25",
+          "price": 4353.13177255991,
+          "return_pct": 112.93991626638449
+        },
+        "m6": {
+          "date": "2017-11-23",
+          "price": 8071.66982144945,
+          "return_pct": 294.83773653343815
+        },
+        "m12": {
+          "date": "2018-05-27",
+          "price": 7338.19304441847,
+          "return_pct": 258.95862888297825
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2013-11-29",
+      "peak_price": 1128.7254880187,
+      "trough_date": "2013-12-01",
+      "trough_price": 964.485793687902,
+      "drawdown_pct": -14.550897988411243,
+      "days_to_trough": 2,
+      "rebound_20_days": 1180,
+      "rebound_50_days": 1248,
+      "recovery_days": 3,
+      "ma_200w_at_trough": null,
+      "halving_at_peak": {
+        "days_since_halving": 366,
+        "days_to_halving": 953
+      },
+      "halving_at_trough": {
+        "days_since_halving": 368,
+        "days_to_halving": 951
+      },
+      "event_id": "ath-2013-11-29",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2013-12-31",
+          "price": 729.557582910579,
+          "return_pct": -24.357871553403456
+        },
+        "m3": {
+          "date": "2014-03-01",
+          "price": 567.534235441262,
+          "return_pct": -41.156807165486306
+        },
+        "m6": {
+          "date": "2014-05-30",
+          "price": 620.846360607832,
+          "return_pct": -35.629289236713035
+        },
+        "m12": {
+          "date": "2014-12-01",
+          "price": 379.111978959673,
+          "return_pct": -60.69283949636382
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2011-04-23",
+      "peak_price": 1.82885230099357,
+      "trough_date": "2011-04-25",
+      "trough_price": 1.56448363530099,
+      "drawdown_pct": -14.455441018881348,
+      "days_to_trough": 2,
+      "rebound_20_days": 2,
+      "rebound_50_days": 4,
+      "recovery_days": 2,
+      "ma_200w_at_trough": null,
+      "halving_at_peak": {
+        "days_since_halving": null,
+        "days_to_halving": 585
+      },
+      "halving_at_trough": {
+        "days_since_halving": null,
+        "days_to_halving": 583
+      },
+      "event_id": "ath-2011-04-23",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2011-05-25",
+          "price": 8.56928963705436,
+          "return_pct": 447.7391673327232
+        },
+        "m3": {
+          "date": "2011-07-24",
+          "price": 13.992515176505,
+          "return_pct": 794.3855250881539
+        },
+        "m6": {
+          "date": "2011-10-22",
+          "price": 3.15548613851549,
+          "return_pct": 101.69505562826855
+        },
+        "m12": {
+          "date": "2012-04-24",
+          "price": 5.08786726241964,
+          "return_pct": 225.2106412375984
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2025-08-13",
+      "peak_price": 123442.67982225,
+      "trough_date": "2025-08-31",
+      "trough_price": 108316.44689481,
+      "drawdown_pct": -12.253649182941311,
+      "days_to_trough": 18,
+      "rebound_20_days": null,
+      "rebound_50_days": null,
+      "recovery_days": 35,
+      "ma_200w_at_trough": 52028.8125379077,
+      "distance_from_200wma_pct": 108.18550647468967,
+      "halving_at_peak": {
+        "days_since_halving": 480,
+        "days_to_halving": null
+      },
+      "halving_at_trough": {
+        "days_since_halving": 498,
+        "days_to_halving": null
+      },
+      "fng_at_trough": 48,
+      "fng_classification": "Neutral",
+      "event_id": "ath-2025-08-13",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2025-09-30",
+          "price": 113971.742796902,
+          "return_pct": 5.22108697637033
+        },
+        "m3": {
+          "date": "2025-11-29",
+          "price": 90842.0738243717,
+          "return_pct": -16.13270520903283
+        },
+        "m6": {
+          "date": "2026-02-27",
+          "price": 65864.1358170661,
+          "return_pct": -39.19285786670132
+        },
+        "m12": {
+          "date": "2026-08-31",
+          "price": 78581.29,
+          "return_pct": -27.452116227267766
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2017-12-07",
+      "peak_price": 17032.2933763881,
+      "trough_date": "2017-12-09",
+      "trough_price": 15050.0219541204,
+      "drawdown_pct": -11.638311872996075,
+      "days_to_trough": 2,
+      "rebound_20_days": 7,
+      "rebound_50_days": 1104,
+      "recovery_days": 3,
+      "ma_200w_at_trough": 1123.7839241562904,
+      "distance_from_200wma_pct": 1239.2273755312517,
+      "halving_at_peak": {
+        "days_since_halving": 516,
+        "days_to_halving": 886
+      },
+      "halving_at_trough": {
+        "days_since_halving": 518,
+        "days_to_halving": 884
+      },
+      "event_id": "ath-2017-12-07",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2018-01-08",
+          "price": 14937.4150894214,
+          "return_pct": -0.7482172786344082
+        },
+        "m3": {
+          "date": "2018-03-09",
+          "price": 9278.13918439509,
+          "return_pct": -38.35132458491253
+        },
+        "m6": {
+          "date": "2018-06-07",
+          "price": 7665.9478962595,
+          "return_pct": -49.063543431172775
+        },
+        "m12": {
+          "date": "2018-12-09",
+          "price": 3540.43957597896,
+          "return_pct": -76.47551886122228
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2011-04-30",
+      "peak_price": 3.5,
+      "trough_date": "2011-05-01",
+      "trough_price": 3.0942275534775,
+      "drawdown_pct": -11.593498472071431,
+      "days_to_trough": 1,
+      "rebound_20_days": 7,
+      "rebound_50_days": 9,
+      "recovery_days": 6,
+      "ma_200w_at_trough": null,
+      "halving_at_peak": {
+        "days_since_halving": null,
+        "days_to_halving": 578
+      },
+      "halving_at_trough": {
+        "days_since_halving": null,
+        "days_to_halving": 577
+      },
+      "event_id": "ath-2011-04-30",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2011-05-31",
+          "price": 8.72157642197545,
+          "return_pct": 181.866031868715
+        },
+        "m3": {
+          "date": "2011-07-30",
+          "price": 13.5402806738749,
+          "return_pct": 337.59808998719006
+        },
+        "m6": {
+          "date": "2011-10-28",
+          "price": 3.17963943658679,
+          "return_pct": 2.760362049432941
+        },
+        "m12": {
+          "date": "2012-04-30",
+          "price": 4.9421168100526,
+          "return_pct": 59.72053524306311
+        }
+      }
+    },
+    {
+      "kind": "ath_cycle",
+      "peak_date": "2021-10-20",
+      "peak_price": 66061.7965639977,
+      "trough_date": "2021-10-27",
+      "trough_price": 58563.3359899766,
+      "drawdown_pct": -11.350676130578636,
+      "days_to_trough": 7,
+      "rebound_20_days": 866,
+      "rebound_50_days": 1111,
+      "recovery_days": 12,
+      "ma_200w_at_trough": 16626.178078634006,
+      "distance_from_200wma_pct": 252.23570752700684,
+      "halving_at_peak": {
+        "days_since_halving": 527,
+        "days_to_halving": 913
+      },
+      "halving_at_trough": {
+        "days_since_halving": 534,
+        "days_to_halving": 906
+      },
+      "fng_at_trough": 73,
+      "fng_classification": "Greed",
+      "event_id": "ath-2021-10-20",
+      "price_basis": "completed_daily_close",
+      "returns_after_trough": {
+        "m1": {
+          "date": "2021-11-26",
+          "price": 53800.6178389831,
+          "return_pct": -8.13259366202886
+        },
+        "m3": {
+          "date": "2022-01-25",
+          "price": 36952.586773232,
+          "return_pct": -36.901499635272465
+        },
+        "m6": {
+          "date": "2022-04-25",
+          "price": 40473.7483176505,
+          "return_pct": -30.888929680205074
+        },
+        "m12": {
+          "date": "2022-10-27",
+          "price": 20280.1751280538,
+          "return_pct": -65.37052614023754
+        }
+      }
+    }
+  ],
+  "buy_hold_strategies": [
+    {
+      "drawdown_level": 30,
+      "hold_days": 365,
+      "hold_years": 1.0,
+      "avg_return": 2617.988464305005,
+      "median_return": -32.76151287569555,
+      "min_return": -73.9272890819574,
+      "max_return": 27666.627786449935,
+      "win_rate": 42.857142857142854,
+      "sample_size": 42,
+      "trade_count": 49,
+      "immature_count": 7,
+      "cycle_count": 13,
+      "fee_pct": 0,
+      "fill": "next_completed_daily_close",
+      "note_zh": "\u4e8b\u540e\u7edf\u8ba1\u3002\u4fe1\u53f7\u662f\u5f53\u5929\u6536\u76d8\uff0c\u6210\u4ea4\u7528\u4e0b\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u7684\u6536\u76d8\uff0c\u4e0d\u7528\u4fe1\u53f7\u5f53\u5929\u7684\u6536\u76d8\u3002\u8d39\u7528\u548c\u6ed1\u70b9\u6309 0\u3002\u6301\u6709\u671f\u8fd8\u6ca1\u8d70\u5b8c\u7684\u6837\u672c\u5355\u72ec\u8ba1\u6570\uff0c\u4e0d\u8fdb\u5e73\u5747\u6570\u3002",
+      "note_en": "Hindsight study. The signal is that day\u2019s close; the fill is the next completed daily close, not the signal close. Fees and slippage are 0. Samples that have not reached the exit are counted separately and left out of the average."
+    },
+    {
+      "drawdown_level": 30,
+      "hold_days": 730,
+      "hold_years": 2.0,
+      "avg_return": 3771.5106636510545,
+      "median_return": 52.896470316525836,
+      "min_return": -52.916676396989374,
+      "max_return": 19421.831405275414,
+      "win_rate": 52.5,
+      "sample_size": 40,
+      "trade_count": 49,
+      "immature_count": 9,
+      "cycle_count": 13,
+      "fee_pct": 0,
+      "fill": "next_completed_daily_close",
+      "note_zh": "\u4e8b\u540e\u7edf\u8ba1\u3002\u4fe1\u53f7\u662f\u5f53\u5929\u6536\u76d8\uff0c\u6210\u4ea4\u7528\u4e0b\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u7684\u6536\u76d8\uff0c\u4e0d\u7528\u4fe1\u53f7\u5f53\u5929\u7684\u6536\u76d8\u3002\u8d39\u7528\u548c\u6ed1\u70b9\u6309 0\u3002\u6301\u6709\u671f\u8fd8\u6ca1\u8d70\u5b8c\u7684\u6837\u672c\u5355\u72ec\u8ba1\u6570\uff0c\u4e0d\u8fdb\u5e73\u5747\u6570\u3002",
+      "note_en": "Hindsight study. The signal is that day\u2019s close; the fill is the next completed daily close, not the signal close. Fees and slippage are 0. Samples that have not reached the exit are counted separately and left out of the average."
+    },
+    {
+      "drawdown_level": 30,
+      "hold_days": 1460,
+      "hold_years": 4.0,
+      "avg_return": 158949.5639516186,
+      "median_return": 1332.7142848600267,
+      "min_return": 46.28621181610796,
+      "max_return": 1192761.6332549667,
+      "win_rate": 100.0,
+      "sample_size": 40,
+      "trade_count": 49,
+      "immature_count": 9,
+      "cycle_count": 13,
+      "fee_pct": 0,
+      "fill": "next_completed_daily_close",
+      "note_zh": "\u4e8b\u540e\u7edf\u8ba1\u3002\u4fe1\u53f7\u662f\u5f53\u5929\u6536\u76d8\uff0c\u6210\u4ea4\u7528\u4e0b\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u7684\u6536\u76d8\uff0c\u4e0d\u7528\u4fe1\u53f7\u5f53\u5929\u7684\u6536\u76d8\u3002\u8d39\u7528\u548c\u6ed1\u70b9\u6309 0\u3002\u6301\u6709\u671f\u8fd8\u6ca1\u8d70\u5b8c\u7684\u6837\u672c\u5355\u72ec\u8ba1\u6570\uff0c\u4e0d\u8fdb\u5e73\u5747\u6570\u3002",
+      "note_en": "Hindsight study. The signal is that day\u2019s close; the fill is the next completed daily close, not the signal close. Fees and slippage are 0. Samples that have not reached the exit are counted separately and left out of the average."
+    },
+    {
+      "drawdown_level": 50,
+      "hold_days": 365,
+      "hold_years": 1.0,
+      "avg_return": 150.83578652343115,
+      "median_return": -5.605134235109938,
+      "min_return": -60.5974888703221,
+      "max_return": 1404.3996407329753,
+      "win_rate": 46.34146341463415,
+      "sample_size": 41,
+      "trade_count": 47,
+      "immature_count": 6,
+      "cycle_count": 8,
+      "fee_pct": 0,
+      "fill": "next_completed_daily_close",
+      "note_zh": "\u4e8b\u540e\u7edf\u8ba1\u3002\u4fe1\u53f7\u662f\u5f53\u5929\u6536\u76d8\uff0c\u6210\u4ea4\u7528\u4e0b\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u7684\u6536\u76d8\uff0c\u4e0d\u7528\u4fe1\u53f7\u5f53\u5929\u7684\u6536\u76d8\u3002\u8d39\u7528\u548c\u6ed1\u70b9\u6309 0\u3002\u6301\u6709\u671f\u8fd8\u6ca1\u8d70\u5b8c\u7684\u6837\u672c\u5355\u72ec\u8ba1\u6570\uff0c\u4e0d\u8fdb\u5e73\u5747\u6570\u3002",
+      "note_en": "Hindsight study. The signal is that day\u2019s close; the fill is the next completed daily close, not the signal close. Fees and slippage are 0. Samples that have not reached the exit are counted separately and left out of the average."
+    },
+    {
+      "drawdown_level": 50,
+      "hold_days": 730,
+      "hold_years": 2.0,
+      "avg_return": 341.9103992258378,
+      "median_return": 112.46515517155258,
+      "min_return": -37.46101933943203,
+      "max_return": 6442.407299366275,
+      "win_rate": 70.73170731707317,
+      "sample_size": 41,
+      "trade_count": 47,
+      "immature_count": 6,
+      "cycle_count": 8,
+      "fee_pct": 0,
+      "fill": "next_completed_daily_close",
+      "note_zh": "\u4e8b\u540e\u7edf\u8ba1\u3002\u4fe1\u53f7\u662f\u5f53\u5929\u6536\u76d8\uff0c\u6210\u4ea4\u7528\u4e0b\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u7684\u6536\u76d8\uff0c\u4e0d\u7528\u4fe1\u53f7\u5f53\u5929\u7684\u6536\u76d8\u3002\u8d39\u7528\u548c\u6ed1\u70b9\u6309 0\u3002\u6301\u6709\u671f\u8fd8\u6ca1\u8d70\u5b8c\u7684\u6837\u672c\u5355\u72ec\u8ba1\u6570\uff0c\u4e0d\u8fdb\u5e73\u5747\u6570\u3002",
+      "note_en": "Hindsight study. The signal is that day\u2019s close; the fill is the next completed daily close, not the signal close. Fees and slippage are 0. Samples that have not reached the exit are counted separately and left out of the average."
+    },
+    {
+      "drawdown_level": 50,
+      "hold_days": 1460,
+      "hold_years": 4.0,
+      "avg_return": 5266.538487188746,
+      "median_return": 1140.497923206266,
+      "min_return": 160.283046594176,
+      "max_return": 172011.19500693335,
+      "win_rate": 100.0,
+      "sample_size": 41,
+      "trade_count": 47,
+      "immature_count": 6,
+      "cycle_count": 8,
+      "fee_pct": 0,
+      "fill": "next_completed_daily_close",
+      "note_zh": "\u4e8b\u540e\u7edf\u8ba1\u3002\u4fe1\u53f7\u662f\u5f53\u5929\u6536\u76d8\uff0c\u6210\u4ea4\u7528\u4e0b\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u7684\u6536\u76d8\uff0c\u4e0d\u7528\u4fe1\u53f7\u5f53\u5929\u7684\u6536\u76d8\u3002\u8d39\u7528\u548c\u6ed1\u70b9\u6309 0\u3002\u6301\u6709\u671f\u8fd8\u6ca1\u8d70\u5b8c\u7684\u6837\u672c\u5355\u72ec\u8ba1\u6570\uff0c\u4e0d\u8fdb\u5e73\u5747\u6570\u3002",
+      "note_en": "Hindsight study. The signal is that day\u2019s close; the fill is the next completed daily close, not the signal close. Fees and slippage are 0. Samples that have not reached the exit are counted separately and left out of the average."
+    },
+    {
+      "drawdown_level": 70,
+      "hold_days": 365,
+      "hold_years": 1.0,
+      "avg_return": 245.7477149157289,
+      "median_return": 57.11964242382943,
+      "min_return": -25.358856283330162,
+      "max_return": 989.0572884599878,
+      "win_rate": 92.85714285714286,
+      "sample_size": 28,
+      "trade_count": 28,
+      "immature_count": 0,
+      "cycle_count": 5,
+      "fee_pct": 0,
+      "fill": "next_completed_daily_close",
+      "note_zh": "\u4e8b\u540e\u7edf\u8ba1\u3002\u4fe1\u53f7\u662f\u5f53\u5929\u6536\u76d8\uff0c\u6210\u4ea4\u7528\u4e0b\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u7684\u6536\u76d8\uff0c\u4e0d\u7528\u4fe1\u53f7\u5f53\u5929\u7684\u6536\u76d8\u3002\u8d39\u7528\u548c\u6ed1\u70b9\u6309 0\u3002\u6301\u6709\u671f\u8fd8\u6ca1\u8d70\u5b8c\u7684\u6837\u672c\u5355\u72ec\u8ba1\u6570\uff0c\u4e0d\u8fdb\u5e73\u5747\u6570\u3002",
+      "note_en": "Hindsight study. The signal is that day\u2019s close; the fill is the next completed daily close, not the signal close. Fees and slippage are 0. Samples that have not reached the exit are counted separately and left out of the average."
+    },
+    {
+      "drawdown_level": 70,
+      "hold_days": 730,
+      "hold_years": 2.0,
+      "avg_return": 1061.3060570302468,
+      "median_return": 217.7395331621869,
+      "min_return": 46.41041640714594,
+      "max_return": 7164.769294770993,
+      "win_rate": 100.0,
+      "sample_size": 28,
+      "trade_count": 28,
+      "immature_count": 0,
+      "cycle_count": 5,
+      "fee_pct": 0,
+      "fill": "next_completed_daily_close",
+      "note_zh": "\u4e8b\u540e\u7edf\u8ba1\u3002\u4fe1\u53f7\u662f\u5f53\u5929\u6536\u76d8\uff0c\u6210\u4ea4\u7528\u4e0b\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u7684\u6536\u76d8\uff0c\u4e0d\u7528\u4fe1\u53f7\u5f53\u5929\u7684\u6536\u76d8\u3002\u8d39\u7528\u548c\u6ed1\u70b9\u6309 0\u3002\u6301\u6709\u671f\u8fd8\u6ca1\u8d70\u5b8c\u7684\u6837\u672c\u5355\u72ec\u8ba1\u6570\uff0c\u4e0d\u8fdb\u5e73\u5747\u6570\u3002",
+      "note_en": "Hindsight study. The signal is that day\u2019s close; the fill is the next completed daily close, not the signal close. Fees and slippage are 0. Samples that have not reached the exit are counted separately and left out of the average."
+    },
+    {
+      "drawdown_level": 70,
+      "hold_days": 1460,
+      "hold_years": 4.0,
+      "avg_return": 1792.269180513777,
+      "median_return": 897.6392023252652,
+      "min_return": 200.24910066263882,
+      "max_return": 7525.680470035488,
+      "win_rate": 100.0,
+      "sample_size": 27,
+      "trade_count": 28,
+      "immature_count": 1,
+      "cycle_count": 5,
+      "fee_pct": 0,
+      "fill": "next_completed_daily_close",
+      "note_zh": "\u4e8b\u540e\u7edf\u8ba1\u3002\u4fe1\u53f7\u662f\u5f53\u5929\u6536\u76d8\uff0c\u6210\u4ea4\u7528\u4e0b\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u7684\u6536\u76d8\uff0c\u4e0d\u7528\u4fe1\u53f7\u5f53\u5929\u7684\u6536\u76d8\u3002\u8d39\u7528\u548c\u6ed1\u70b9\u6309 0\u3002\u6301\u6709\u671f\u8fd8\u6ca1\u8d70\u5b8c\u7684\u6837\u672c\u5355\u72ec\u8ba1\u6570\uff0c\u4e0d\u8fdb\u5e73\u5747\u6570\u3002",
+      "note_en": "Hindsight study. The signal is that day\u2019s close; the fill is the next completed daily close, not the signal close. Fees and slippage are 0. Samples that have not reached the exit are counted separately and left out of the average."
+    }
+  ],
+  "reference_inputs": {
+    "ath": {
+      "date": "2025-10-06",
+      "close": 124824.453666861
+    },
+    "major_bears": [
+      {
+        "peak_date": "2011-06-08",
+        "trough_date": "2011-11-18",
+        "peak_price": 29.0299213267095,
+        "trough_price": 2.10506600321449,
+        "drawdown_pct": -92.74863345469116,
+        "label": {
+          "zh": "2011",
+          "en": "2011"
+        }
+      },
+      {
+        "peak_date": "2013-12-04",
+        "trough_date": "2015-01-14",
+        "peak_price": 1134.93223088837,
+        "trough_price": 175.637640561075,
+        "drawdown_pct": -84.52439398750758,
+        "label": {
+          "zh": "2013\u201315",
+          "en": "2013\u201315"
+        }
+      },
+      {
+        "peak_date": "2017-12-16",
+        "trough_date": "2018-12-15",
+        "peak_price": 19640.5138834015,
+        "trough_price": 3185.07404383402,
+        "drawdown_pct": -83.7831430341251,
+        "label": {
+          "zh": "2017\u201318",
+          "en": "2017\u201318"
+        }
+      },
+      {
+        "peak_date": "2021-11-08",
+        "trough_date": "2022-11-09",
+        "peak_price": 67541.7555081824,
+        "trough_price": 15758.2912819988,
+        "drawdown_pct": -76.66881595920356,
+        "label": {
+          "zh": "2021\u201322",
+          "en": "2021\u201322"
+        }
+      }
+    ],
+    "mean_drawdown_pct": -84.43124660888185,
+    "median_drawdown_pct": -84.15376851081635,
+    "extrapolation": {
+      "next_drawdown_pct": -72.18607074892054,
+      "slope_per_cycle": 4.898070343984523,
+      "r_squared": 0.9237080218094805,
+      "n": 4,
+      "note_zh": "\u53ea\u7528\u4e0a\u9762\u56db\u6b21\u5927\u718a\u7684\u8dcc\u5e45\u5bf9\u5468\u671f\u5e8f\u53f7\u505a\u76f4\u7ebf\u62df\u5408\uff0c\u5916\u63a8\u4e0b\u4e00\u6b21\u3002\u6837\u672c\u53ea\u6709 4 \u4e2a\uff0c\u53ea\u662f\u7b97\u672f\u793a\u610f\uff0c\u4e0d\u662f\u9884\u6d4b\u3002",
+      "note_en": "Straight line through the four bear-market depths above, stepped one cycle forward. Four points only \u2014 an arithmetic sketch, not a forecast."
+    },
+    "prev_cycle_close_ath": {
+      "date": "2021-11-08",
+      "price": 67541.7555081824,
+      "source": "CoinMetrics PriceUSD close"
+    },
+    "prev_cycle_intraday_high": {
+      "date": "2021-11-10",
+      "price": 69000.0,
+      "source": "Binance BTCUSDT 1d high on 2021-11-10 (kline high = 69000)"
+    },
+    "realized_price": {
+      "date": "2026-05-23",
+      "price": 54164.98004144678,
+      "mvrv": 1.4145646606056597,
+      "source": "CoinMetrics CapMrktCurUSD / CapMVRVCur / SplyCur. Series ends on this date; not extended."
+    },
+    "ma_200w": {
+      "date": "2026-12-04",
+      "price": 68451.19419076476,
+      "source": "Simple average of the last 1400 daily closes (200 weeks)"
+    }
+  }
+}

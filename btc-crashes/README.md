@@ -74,8 +74,12 @@
 btc-crashes/
 ├── index.html              # 主页面
 ├── app.js                  # 交互逻辑与数据渲染
-├── fetch_data.py           # 数据获取脚本
-├── btc_data.json          # 历史价格与崩盘数据（自动生成）
+├── build_complete_data.py # 生成并校验数据包
+├── summary.json           # 首屏：回撤、统计、参考价（不含日线）
+├── series.json            # 已完成日线，图表进入视口后再加载
+├── indicators.json        # 恐慌贪婪与已实现价格
+├── events.csv             # 事件表
+├── backtest.csv           # 事后回测的逐笔记录
 ├── crash_narratives.json  # 崩盘事件叙事库
 └── README.md              # 本文件
 ```
@@ -83,16 +87,14 @@ btc-crashes/
 ## 🔄 数据更新机制 | Data Updates
 
 ### 自动更新
-GitHub Actions每日自动运行 `fetch_data.py`：
-1. 从API拉取最新价格数据
-2. 重新计算所有崩盘区间
-3. 更新 `btc_data.json`
-4. 自动commit并推送
+GitHub Actions 每天运行 `build_complete_data.py`，通过 `test_metrics.py` 才提交 `summary.json`、`series.json`、`indicators.json`、`events.csv`、`backtest.csv`。校验失败就保留上一份文件。推送到仓库不等于 GitHub Pages 已经换成新文件，Pages 还要再部署一次。
+
+实时成交价不写入日线。日线只保留已经走完的 UTC 日。
 
 ### 手动更新
 ```bash
 cd btc-crashes
-python3 fetch_data.py
+python3 build_complete_data.py && python3 test_metrics.py
 ```
 
 ## 📱 响应式设计 | Responsive Design

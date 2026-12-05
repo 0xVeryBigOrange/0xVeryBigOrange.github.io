@@ -481,6 +481,59 @@ def find_named_local(prices, trough_date, lookback_days, event_id):
         'drawdown_pct': dd_pct
     }
 
+def attach_intraday(drawdowns, binance_candles):
+    """Copy verified daily-low prints onto each event. Do not invent a wick.
+
+    A later completed Binance low can update only an ongoing event, and only
+    when it prints after the day the static file was checked. Historical
+    events keep the verified Bitstamp low.
+    """
+    path = 'intraday_lows.json'
+    if not os.path.exists(path):
+        raise FileNotFoundError(path)
+    with open(path) as f:
+        book = json.load(f)
+    checked = book.get('checked_through')
+    events = book.get('events') or {}
+    for dd in drawdowns:
+        rec = events.get(dd.get('event_id'))
+        if rec is None:
+            rec = next((
+                row for row in events.values()
+                if row.get('peak_date') == dd['peak_date'] and row.get('trough_date') == dd['trough_date']
+            ), None)
+        note_zh = (rec or {}).get('note_zh') or '未确认。没有覆盖这段窗口的公开日线最低价。'
+        note_en = (rec or {}).get('note_en') or 'Unconfirmed. No public daily low covers this window.'
+        low = None if not rec or rec.get('status') != 'verified' or rec.get('low') is None else float(rec['low'])
+        low_date = None if low is None else rec['low_date']
+        exchange = None if low is None else rec['exchange']
+        pair = None if low is None else rec['pair']
+        quote = None if low is None else rec['quote']
+        if low is not None and dd.get('ongoing') and checked and binance_candles:
+            for date, candle in binance_candles.items():
+                price = candle.get('low') if isinstance(candle, dict) else None
+                if not price or not (date > checked and date >= dd['peak_date']):
+                    continue
+                if price < low:
+                    low = float(price)
+                    low_date = date
+                    exchange = 'Binance'
+                    pair = 'BTCUSDT'
+                    quote = 'USDT'
+                    note_zh = '已核实文件里的日期之后，Binance BTCUSDT 出现了更低的日线最低价，盘中最低改用这一根。报价是 USDT，没有换算成美元。'
+                    note_en = 'After the verified file, a Binance BTCUSDT daily low printed lower, so the intraday low uses that candle. The quote is USDT and is not converted.'
+        dd['intraday_status'] = 'verified' if low is not None else 'unconfirmed'
+        dd['intraday_low'] = low
+        dd['intraday_low_date'] = low_date
+        dd['intraday_exchange'] = exchange
+        dd['intraday_pair'] = pair
+        dd['intraday_quote'] = quote
+        dd['intraday_drawdown_pct'] = None if low is None else (low - dd['peak_price']) / dd['peak_price'] * 100
+        dd['intraday_basis'] = 'from_same_peak_close'
+        dd['intraday_note_zh'] = note_zh
+        dd['intraday_note_en'] = note_en
+
+
 def apply_intraday_low(drawdowns, live):
     """If today's 24h low is under the ongoing cycle trough, that low is the trough."""
     if not live or live.get('low_24h') is None:
@@ -860,6 +913,12 @@ def main():
         refuse('Binance extension is empty')
     if days_between(last_cm, binance_dates[0]) != 1:
         refuse(f'splice is not continuous: {last_cm} then {binance_dates[0]}')
+    if not os.path.exists('intraday_lows.json'):
+        refuse('intraday_lows.json is missing, so the wick file would be dropped')
+    try:
+        attach_intraday(drawdowns, binance)
+    except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+        refuse(f'intraday file could not be applied: {exc}')
 
     ongoing = [d for d in cycles if d.get('ongoing')]
     current = ongoing[0] if ongoing else None
@@ -910,7 +969,9 @@ def main():
             'local_drawdown_zh': '2020-03-12 与 2024-08-05 是局部高点（回看窗口里的最高收盘），不是历史新高。它们不进恢复平均数。',
             'local_drawdown_en': '2020-03-12 and 2024-08-05 use a local peak (highest close in a lookback window), not an ATH. They are left out of the recovery average.',
             'durations_zh': '高点到低点、低点到 +20%、低点到 +50%、低点到重新站上前高，都是两个日历日期相减。未收复的事件不进恢复样本。',
-            'durations_en': 'Peak to trough, trough to +20%, trough to +50%, and trough to retaking the prior peak are calendar-date subtraction. Events that have not retaken the peak are excluded from recovery samples.'
+            'durations_en': 'Peak to trough, trough to +20%, trough to +50%, and trough to retaking the prior peak are calendar-date subtraction. Events that have not retaken the peak are excluded from recovery samples.',
+            'intraday_zh': '盘中最低价来自 intraday_lows.json，是窗口内 Bitstamp BTC/USD 日线最低价。窗口含收盘低点之后、重新站上前高之前的下影线。跌幅用同一收盘高点做分母。恢复天数和中位数不用盘中价。没有覆盖到的事件写未确认。',
+            'intraday_en': 'Intraday lows come from intraday_lows.json: the lowest Bitstamp BTC/USD daily low in the window, which includes wicks after the closing low and before the close retakes the high. The percent uses that same closing high. Recovery days and medians ignore the wick. Events without coverage say unconfirmed.'
         },
         'data_sources': [
             'Coin Metrics community csv/btc.csv column PriceUSD',
@@ -938,7 +999,7 @@ def main():
     write_json('indicators.json', indicators, pretty=False)
 
     with open('events.csv', 'w', newline='') as f:
-        fields = ['event_id', 'kind', 'ongoing', 'peak_date', 'peak_price', 'trough_date', 'trough_price', 'drawdown_pct', 'days_to_trough', 'rebound_20_days', 'rebound_50_days', 'recovery_days']
+        fields = ['event_id', 'kind', 'ongoing', 'peak_date', 'peak_price', 'trough_date', 'trough_price', 'drawdown_pct', 'days_to_trough', 'rebound_20_days', 'rebound_50_days', 'recovery_days', 'intraday_status', 'intraday_low_date', 'intraday_low', 'intraday_exchange', 'intraday_pair', 'intraday_quote', 'intraday_drawdown_pct']
         w = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore')
         w.writeheader()
         for dd in sorted(drawdowns, key=lambda x: x['peak_date']):

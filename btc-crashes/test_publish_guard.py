@@ -18,7 +18,7 @@ FILES = [
     'events.csv',
     'backtest.csv',
 ]
-INPUTS = FILES + ['coinmetrics_btc.csv', 'crash_narratives.json', 'build_complete_data.py']
+INPUTS = FILES + ['coinmetrics_btc.csv', 'crash_narratives.json', 'intraday_lows.json', 'build_complete_data.py']
 
 
 def snapshot(directory):

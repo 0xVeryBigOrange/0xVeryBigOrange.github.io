@@ -450,7 +450,10 @@ function renderPriceChart() {
             },
             afterBody: function(items) {
               const date = items[0].label;
-              const hits = btcData.drawdowns.filter(d => d.peak_date <= date && date <= d.trough_date);
+              const hits = btcData.drawdowns.filter(d => {
+                const end = d.intraday_low_date && d.intraday_low_date > d.trough_date ? d.intraday_low_date : d.trough_date;
+                return d.peak_date <= date && date <= end;
+              });
               if (!hits.length) return [];
               const hit = hits.sort((a, b) => a.drawdown_pct - b.drawdown_pct)[0];
               const narrative = narratives.crashes.find(n => n.peak_date === hit.peak_date && n.trough_date === hit.trough_date);
@@ -462,10 +465,18 @@ function renderPriceChart() {
               const rec = hit.recovery_days
                 ? (currentLang === 'zh' ? `收复前高 ${hit.recovery_days} 天` : `retook peak in ${hit.recovery_days}d`)
                 : (currentLang === 'zh' ? '尚未收复前高' : 'prior peak not yet retaken');
+              const wick = hit.intraday_status === 'verified' && hit.intraday_low != null
+                ? (currentLang === 'zh'
+                  ? `盘中最低 ${hit.intraday_low_date} $${formatPrice(hit.intraday_low)} ${hit.intraday_exchange} ${hit.intraday_pair}，距同一收盘高点 ${hit.intraday_drawdown_pct.toFixed(1)}%`
+                  : `Intraday low ${hit.intraday_low_date} $${formatPrice(hit.intraday_low)} ${hit.intraday_exchange} ${hit.intraday_pair}, ${hit.intraday_drawdown_pct.toFixed(1)}% from the same closing high`)
+                : (currentLang === 'zh' ? '盘中最低未确认' : 'Intraday low unconfirmed');
               return [
                 name,
-                `${hit.drawdown_pct.toFixed(1)}% · ${hit.peak_date} → ${hit.trough_date}`,
-                (currentLang === 'zh' ? `高点到低点 ${hit.days_to_trough} 天` : `${hit.days_to_trough} days peak to trough`),
+                (currentLang === 'zh'
+                  ? `收盘低点 ${hit.trough_date} $${formatPrice(hit.trough_price)}，跌幅 ${hit.drawdown_pct.toFixed(1)}%`
+                  : `Closing low ${hit.trough_date} $${formatPrice(hit.trough_price)}, ${hit.drawdown_pct.toFixed(1)}%`),
+                wick,
+                (currentLang === 'zh' ? `高点到收盘低点 ${hit.days_to_trough} 天` : `${hit.days_to_trough} days, peak to closing low`),
                 rec
               ];
             }
@@ -722,6 +733,7 @@ function renderCrashCards() {
         </div>
         </summary>
         <div class="cause">${cause}</div>
+        <div class="cause">${dd.intraday_note_zh && currentLang === 'zh' ? dd.intraday_note_zh : (dd.intraday_note_en || '')}</div>
         
         <div class="crash-metrics">
           <div class="metric">
@@ -730,7 +742,11 @@ function renderCrashCards() {
           </div>
           <div class="metric">
             <div class="metric-value">$${formatPrice(dd.trough_price)}</div>
-            <div class="metric-label">${currentLang === 'zh' ? '低点' : 'Trough'}</div>
+            <div class="metric-label">${currentLang === 'zh' ? '收盘低点' : 'Close low'}</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">${dd.intraday_status === 'verified' && dd.intraday_low != null ? '$' + formatPrice(dd.intraday_low) : (currentLang === 'zh' ? '未确认' : 'Unconfirmed')}</div>
+            <div class="metric-label">${currentLang === 'zh' ? '盘中最低' : 'Intraday low'}</div>
           </div>
           <div class="metric">
             <div class="metric-value">${dd.days_to_trough}</div>
@@ -828,8 +844,10 @@ function renderComparisonTable() {
         <th class="en">Recovery</th>
         <th class="zh">高点</th>
         <th class="en">Peak</th>
-        <th class="zh">低点</th>
-        <th class="en">Trough</th>
+        <th class="zh">收盘低点</th>
+        <th class="en">Close low</th>
+        <th class="zh">盘中最低</th>
+        <th class="en">Intraday low</th>
       </tr>
     </thead>
     <tbody>
@@ -842,11 +860,12 @@ function renderComparisonTable() {
             <td>${formatDateShort(dd.peak_date)} → ${formatDateShort(dd.trough_date)}</td>
             <td style="color:var(--red);font-weight:700;">${dd.drawdown_pct.toFixed(1)}%</td>
             <td>${dd.days_to_trough}</td>
-            <td>${dd.rebound_20_days || '—'}</td>
-            <td>${dd.rebound_50_days || '—'}</td>
-            <td>${dd.recovery_days || (isOngoing ? (currentLang === 'zh' ? '未恢复' : 'Ongoing') : '—')}</td>
+            <td>${dd.rebound_20_days != null ? dd.rebound_20_days : '—'}</td>
+            <td>${dd.rebound_50_days != null ? dd.rebound_50_days : '—'}</td>
+            <td>${dd.recovery_days != null ? dd.recovery_days : (isOngoing ? (currentLang === 'zh' ? '未恢复' : 'Ongoing') : '—')}</td>
             <td>$${formatPrice(dd.peak_price)}</td>
             <td>$${formatPrice(dd.trough_price)}</td>
+            <td>${dd.intraday_status === 'verified' && dd.intraday_low != null ? (dd.intraday_low_date + ' $' + formatPrice(dd.intraday_low)) : (currentLang === 'zh' ? '未确认' : 'Unconfirmed')}</td>
           </tr>
         `;
       }).join('')}

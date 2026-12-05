@@ -40,10 +40,10 @@
       "id": "2020-03-covid",
       "peak_date": "2020-02-14",
       "trough_date": "2020-03-12",
-      "name_zh": "2020年3月12日 COVID 崩盘",
-      "name_en": "2020-03-12 COVID Crash",
-      "cause_zh": "局部高点（不是历史新高）：2020-02-14 收盘 $10,362 到 2020-03-12 收盘 $4,959，27 天跌 52%。当天全球股市熔断。来源：CoinMetrics；WHO 大流行声明与美股熔断为公开新闻。",
-      "cause_en": "Local peak, not an ATH: 14 Feb 2020 close $10,362 to 12 Mar 2020 close $4,959, −52% in 27 days. Global equities hit circuit breakers the same day. Sources: CoinMetrics; WHO pandemic declaration and US circuit breakers are public news."
+      "name_zh": "2020年3月 COVID 崩盘",
+      "name_en": "March 2020 COVID crash",
+      "cause_zh": "局部高点（不是历史新高）。收盘口径：2020-02-14 收盘 $10,362 到 2020-03-12 收盘 $4,959，27 天，跌 52%。这是 Coin Metrics 当天的参考价，和 Bitstamp、Coinbase、Binance 的 3 月 12 日收盘对齐，没有把日期整体挪到 3 月 13 日。盘中跌破 $4,000 是另一件事：3 月 13 日 Bitstamp BTC/USD 日线最低 $3,850。当天全球股市熔断。来源：Coin Metrics；Bitstamp 日 K；WHO 大流行声明与美股熔断为公开新闻。",
+      "cause_en": "Local peak, not an ATH. On closes: 14 Feb 2020 close $10,362 to 12 Mar 2020 close $4,959, 27 days, −52%. That Coin Metrics reference rate lines up with the 12 March Bitstamp, Coinbase, and Binance closes; the series is not shifted onto 13 March. The break under $4,000 is separate: the 13 March Bitstamp BTC/USD daily low was $3,850. Global equities hit circuit breakers that week. Sources: Coin Metrics; Bitstamp daily candles; the WHO pandemic declaration and US circuit breakers are public news."
     },
     {
       "id": "2021-05-519",

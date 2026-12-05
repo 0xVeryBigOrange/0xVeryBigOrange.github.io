@@ -102,9 +102,48 @@ def test_published_files():
                 assert abs(expect - block['return_pct']) < 1e-4
     assert seen == set(named)
 
+    book = load('intraday_lows.json')
+    assert book['date_check']['same_day_closer_than_neighbors'] is True
+    for dd in summary['drawdowns']:
+        needs = dd['drawdown_pct'] <= -30 or dd.get('ongoing')
+        if needs:
+            assert dd['event_id'] in book['events'], dd['event_id']
+        assert dd.get('intraday_status') in ('verified', 'unconfirmed')
+        if dd['intraday_status'] == 'verified':
+            assert dd['intraday_low'] > 0 and dd['intraday_low_date']
+            assert dd['intraday_exchange'] and dd['intraday_pair'] and dd['intraday_quote']
+            expect = (dd['intraday_low'] - dd['peak_price']) / dd['peak_price'] * 100
+            assert abs(expect - dd['intraday_drawdown_pct']) < 1e-6
+            assert dd['intraday_low'] <= dd['trough_price'] * 1.02
+        else:
+            assert dd['intraday_low'] is None
+    covid = next(d for d in summary['drawdowns'] if d['event_id'] == '2020-03-covid')
+    assert covid['trough_date'] == '2020-03-12'
+    assert abs(covid['trough_price'] - 4959.31341437756) < 1e-4
+    assert covid['days_to_trough'] == 27
+    assert covid['intraday_status'] == 'verified'
+    assert covid['intraday_low_date'] == '2020-03-13'
+    assert covid['intraday_low'] == 3850
+    assert covid['intraday_exchange'] == 'Bitstamp'
+    assert covid['intraday_pair'] == 'BTC/USD'
+    assert covid['intraday_quote'] == 'USD'
+    assert '3,782.13' in covid['intraday_note_zh']
+    import csv
+    with open('events.csv') as f:
+        covid_row = next(row for row in csv.DictReader(f) if row['event_id'] == '2020-03-covid')
+    assert covid_row['trough_date'] == '2020-03-12'
+    assert abs(float(covid_row['trough_price']) - 4959.31341437756) < 1e-4
+    assert covid_row['intraday_low_date'] == '2020-03-13'
+    assert float(covid_row['intraday_low']) == 3850
+    assert covid_row['intraday_exchange'] == 'Bitstamp'
+
     cycles = [d for d in summary['drawdowns'] if d['kind'] == 'ath_cycle']
     recovered = [d for d in cycles if d.get('recovery_days')]
     stats = summary['statistics']
+    assert stats['recovered_drawdowns'] == 27
+    assert stats['median_recovery_days'] == 20
+    assert stats['deep_50_count'] == 7
+    assert stats['deep_50_median_recovery_days'] == 459
     assert stats['recovered_drawdowns'] == len(recovered)
     assert stats['total_drawdowns'] == len(cycles)
     assert all(not d.get('ongoing') for d in recovered)
@@ -126,7 +165,31 @@ def test_published_files():
         assert days_between(row['fill_date'], row['exit_date']) >= int(row['hold_days'])
 
 
+def test_attach_keeps_the_march_2020_wick():
+    from build_complete_data import attach_intraday
+    summary = load('summary.json')
+    rows = []
+    for dd in summary['drawdowns']:
+        if dd['event_id'] in ('2020-03-covid', '2025-2026-ongoing'):
+            rows.append(dict(dd))
+    attach_intraday(rows, {'2020-03-13': {'low': 1}})
+    covid = next(d for d in rows if d['event_id'] == '2020-03-covid')
+    ongoing = next(d for d in rows if d['event_id'] == '2025-2026-ongoing')
+    assert covid['intraday_low'] == 3850 and covid['intraday_low_date'] == '2020-03-13'
+    assert covid['trough_date'] == '2020-03-12'
+    assert ongoing['intraday_low'] == 41666
+    attach_intraday(rows, {'2026-12-06': {'low': 40000}})
+    covid = next(d for d in rows if d['event_id'] == '2020-03-covid')
+    ongoing = next(d for d in rows if d['event_id'] == '2025-2026-ongoing')
+    assert covid['intraday_low'] == 3850
+    assert ongoing['intraday_low'] == 40000
+    assert ongoing['intraday_exchange'] == 'Binance'
+    assert ongoing['intraday_quote'] == 'USDT'
+    assert ongoing['trough_price'] == summary['hero']['trough_close']
+
+
 if __name__ == '__main__':
     test_sparse_sample_is_not_the_day_count()
     test_published_files()
+    test_attach_keeps_the_march_2020_wick()
     print('ok')

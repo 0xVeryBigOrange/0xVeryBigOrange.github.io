@@ -78,7 +78,8 @@ btc-crashes/
 ├── summary.json           # 首屏：回撤、统计、参考价（不含日线）
 ├── series.json            # 已完成日线，图表进入视口后再加载
 ├── indicators.json        # 恐慌贪婪与已实现价格
-├── events.csv             # 事件表
+├── events.csv             # 事件表，收盘低点和盘中最低并列
+├── intraday_lows.json     # 已核实的日线最低价；每日更新会读它，不会把它丢掉
 ├── backtest.csv           # 事后回测的逐笔记录
 ├── crash_narratives.json  # 崩盘事件叙事库
 └── README.md              # 本文件

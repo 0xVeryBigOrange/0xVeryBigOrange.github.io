@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>比特币崩盘史 · Bitcoin Crash History | 大橙子</title>
   <meta name="description" content="用已完成的日线收盘整理比特币的回撤和恢复时间。实时成交价单独标注，不写进历史序列。">
   <link rel="canonical" href="https://0xverybigorange.github.io/btc-crashes/">
@@ -63,7 +63,7 @@
     }
     .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: linear-gradient(90deg, var(--orange), #f43f5e); }
     header.top { padding: 14px 0 8px; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px)); position: relative; z-index: 1; }
     .top-row, .cat-row { display: flex; align-items: center; gap: 12px; }
     .top-row { justify-content: space-between; }
     .logo { display: flex; align-items: center; gap: 10px; color: var(--orange); text-decoration: none; font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
@@ -230,6 +230,20 @@
       .stats { grid-template-columns: 1fr; }
       .dca { grid-template-columns: 1fr; }
       .ticker { min-width: 0; width: 100%; }
+    }
+    /* Phone nav button is a 44px icon in the top-left of this bar. The bar keeps
+       a clear slot so the button never sits on scrolling text. Desktop is unchanged. */
+    @media (max-width: 640px), (pointer: coarse) and (max-height: 500px) {
+      .sticky-stack { padding-top: env(safe-area-inset-top, 0px); }
+      header.top { min-height: 64px; padding-top: 10px; padding-bottom: 10px; box-sizing: border-box; }
+      header.top .top-row {
+        padding-left: calc(64px + env(safe-area-inset-left, 0px));
+        padding-right: max(12px, env(safe-area-inset-right, 0px));
+      }
+      .logo { min-width: 0; font-size: 16px; }
+      .logo span.zh, .logo span.en { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      footer { padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)); }
+      .catpanel { top: calc(108px + env(safe-area-inset-top, 0px)); }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -504,6 +518,8 @@
         <p style="margin-top:10px" class="en">Fear &amp; Greed is alternative.me. Realized price divides CoinMetrics market cap by MVRV and by supply. The 200-week average is the last 1,400 daily closes. The $69,000 on 10 Nov 2021 is that day’s Binance BTCUSDT high, not the close.</p>
         <p style="margin-top:10px" class="zh">2020-03-12 与 2024-08-05 是局部高点（回看窗口里的最高收盘到指定低点），不放进平均恢复。四次大熊是跌幅超过 75%、且高点到低点超过 150 天的已结束周期：2011、2013–15、2017–18、2021–22。</p>
         <p style="margin-top:10px" class="en">12 Mar 2020 and 5 Aug 2024 are local peaks (highest close in a lookback window) and are left out of the recovery average. The four major bears are finished cycles down more than 75% and longer than 150 days: 2011, 2013–15, 2017–18, 2021–22.</p>
+        <p style="margin-top:10px" class="zh">盘中最低和收盘低点并列。盘中最低来自已核实的 Bitstamp BTC/USD 日 K，窗口从收盘高点算到重新站上该高点，所以 2020-03-13 的下影线不会因为收盘低点在 3 月 12 日就被丢掉。跌幅用同一个收盘高点做分母。恢复天数、样本数和中位数仍只看收盘。盖不住的早期事件写未确认。2020 年 2–3 月把 Coin Metrics 和 Bitstamp 收盘错开一天比对过，同一天最近，没有整体日期偏移。</p>
+        <p style="margin-top:10px" class="en">The intraday low sits beside the closing low. It is a checked Bitstamp BTC/USD daily low, measured from the closing high until the close retakes that high, so the 13 March 2020 wick is not dropped just because the closing low was 12 March. The percent uses that same closing high. Recovery days, sample counts, and medians stay on closes. Early events without coverage say unconfirmed. February–March 2020 Coin Metrics closes were compared with Bitstamp one day either side; the same day is the close match, and the series is not shifted.</p>
       </div>
     </section>
   </main>
@@ -526,7 +542,7 @@
     <div class="tooltip-content" id="tooltipContent"></div>
   </div>
 
-  <script src="https://0xverybigorange.github.io/nav.js" data-mpos="bl" defer></script>
+  <script src="https://0xverybigorange.github.io/nav.js" data-mpos="tl" data-mcompact="1" data-mx="12" data-my="10" defer></script>
   <script src="app.js"></script>
   <script src="extra.js"></script>
 </body>

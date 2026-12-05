@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T04:19:06Z",
+  "generated_at": "2026-12-05T06:42:32Z",
   "methodology": {
     "price_zh": "2010-07-18 \u81f3 2026-05-23 \u662f Coin Metrics PriceUSD\uff08\u7f8e\u5143\uff09\u30022026-05-24 \u8d77\u662f Binance BTCUSDT \u5df2\u5b8c\u6210\u65e5\u7ebf\u6536\u76d8\uff08USDT\uff09\u3002\u4e24\u6bb5\u76f4\u63a5\u62fc\u63a5\uff0c\u6ca1\u6709\u628a USDT \u6362\u7b97\u6210\u7f8e\u5143\u3002\u6eda\u52a8 24 \u5c0f\u65f6\u884c\u60c5\u4e0d\u5199\u5165\u8fd9\u6761\u65e5\u7ebf\u3002",
     "price_en": "2010-07-18 through 2026-05-23 is Coin Metrics PriceUSD (US dollars). From 2026-05-24 the series is the completed Binance BTCUSDT daily close (USDT). The two are joined with no USDT-to-USD conversion. The rolling 24h ticker is not written into this series.",
@@ -8,7 +8,9 @@
     "local_drawdown_zh": "2020-03-12 \u4e0e 2024-08-05 \u662f\u5c40\u90e8\u9ad8\u70b9\uff08\u56de\u770b\u7a97\u53e3\u91cc\u7684\u6700\u9ad8\u6536\u76d8\uff09\uff0c\u4e0d\u662f\u5386\u53f2\u65b0\u9ad8\u3002\u5b83\u4eec\u4e0d\u8fdb\u6062\u590d\u5e73\u5747\u6570\u3002",
     "local_drawdown_en": "2020-03-12 and 2024-08-05 use a local peak (highest close in a lookback window), not an ATH. They are left out of the recovery average.",
     "durations_zh": "\u9ad8\u70b9\u5230\u4f4e\u70b9\u3001\u4f4e\u70b9\u5230 +20%\u3001\u4f4e\u70b9\u5230 +50%\u3001\u4f4e\u70b9\u5230\u91cd\u65b0\u7ad9\u4e0a\u524d\u9ad8\uff0c\u90fd\u662f\u4e24\u4e2a\u65e5\u5386\u65e5\u671f\u76f8\u51cf\u3002\u672a\u6536\u590d\u7684\u4e8b\u4ef6\u4e0d\u8fdb\u6062\u590d\u6837\u672c\u3002",
-    "durations_en": "Peak to trough, trough to +20%, trough to +50%, and trough to retaking the prior peak are calendar-date subtraction. Events that have not retaken the peak are excluded from recovery samples."
+    "durations_en": "Peak to trough, trough to +20%, trough to +50%, and trough to retaking the prior peak are calendar-date subtraction. Events that have not retaken the peak are excluded from recovery samples.",
+    "intraday_zh": "\u76d8\u4e2d\u6700\u4f4e\u4ef7\u6765\u81ea intraday_lows.json\uff0c\u662f\u7a97\u53e3\u5185 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7\u3002\u7a97\u53e3\u542b\u6536\u76d8\u4f4e\u70b9\u4e4b\u540e\u3001\u91cd\u65b0\u7ad9\u4e0a\u524d\u9ad8\u4e4b\u524d\u7684\u4e0b\u5f71\u7ebf\u3002\u8dcc\u5e45\u7528\u540c\u4e00\u6536\u76d8\u9ad8\u70b9\u505a\u5206\u6bcd\u3002\u6062\u590d\u5929\u6570\u548c\u4e2d\u4f4d\u6570\u4e0d\u7528\u76d8\u4e2d\u4ef7\u3002\u6ca1\u6709\u8986\u76d6\u5230\u7684\u4e8b\u4ef6\u5199\u672a\u786e\u8ba4\u3002",
+    "intraday_en": "Intraday lows come from intraday_lows.json: the lowest Bitstamp BTC/USD daily low in the window, which includes wicks after the closing low and before the close retakes the high. The percent uses that same closing high. Recovery days and medians ignore the wick. Events without coverage say unconfirmed."
   },
   "data_sources": [
     "Coin Metrics community csv/btc.csv column PriceUSD",
@@ -102,7 +104,17 @@
           "price": 11.7500423991818,
           "return_pct": 458.1792865990511
         }
-      }
+      },
+      "intraday_status": "unconfirmed",
+      "intraday_low": null,
+      "intraday_low_date": null,
+      "intraday_exchange": null,
+      "intraday_pair": null,
+      "intraday_quote": null,
+      "intraday_drawdown_pct": null,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u672a\u786e\u8ba4\u3002Bitstamp BTC/USD \u65e5\u7ebf\u4ece 2011-08-18 \u5f00\u59cb\uff0cBinance BTCUSDT \u4ece 2017-08-17 \u5f00\u59cb\uff0c\u90fd\u76d6\u4e0d\u4f4f\u8fd9\u6b21\u6536\u76d8\u9ad8\u70b9\u3002\u6ca1\u6709\u628a\u522b\u7684\u4ea4\u6613\u6240\u7684\u56de\u5fc6\u6570\u5b57\u5199\u8fdb\u6765\u3002",
+      "intraday_note_en": "Unconfirmed. Bitstamp BTC/USD daily candles start on 2011-08-18 and Binance BTCUSDT on 2017-08-17, so neither covers this closing high. No remembered price from another venue is filled in."
     },
     {
       "kind": "ath_cycle",
@@ -148,7 +160,17 @@
           "price": 429.823224722385,
           "return_pct": 144.72158891984282
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 152.4,
+      "intraday_low_date": "2015-01-14",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -86.57188545251653,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2015-01-14 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $152.40\u3002\u7a97\u53e3\u662f 2013-12-04 \u5230 2017-02-23\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2015-01-14, $152.40. The window is 2013-12-04 through 2017-02-23: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "kind": "ath_cycle",
@@ -196,7 +218,17 @@
           "price": 7111.28666995909,
           "return_pct": 123.26911626201658
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 3122.28,
+      "intraday_low_date": "2018-12-15",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -84.10285994279057,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2018-12-15 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $3,122.28\u3002\u7a97\u53e3\u662f 2017-12-16 \u5230 2020-11-30\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2018-12-15, $3,122.28. The window is 2017-12-16 through 2020-11-30: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "kind": "ath_cycle",
@@ -244,7 +276,17 @@
           "price": 36675.3264333723,
           "return_pct": 132.7366957308861
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 15479.0,
+      "intraday_low_date": "2022-11-21",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -77.08232502466599,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2022-11-21 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $15,479.00\u3002\u7a97\u53e3\u662f 2021-11-08 \u5230 2024-03-04\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2022-11-21, $15,479.00. The window is 2021-11-08 through 2024-03-04: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "kind": "ath_cycle",
@@ -289,7 +331,17 @@
           "price": 634.67267445938,
           "return_pct": 856.6725864653918
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 45.0,
+      "intraday_low_date": "2013-04-12",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -80.49271049679624,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2013-04-12 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $45.00\u3002\u7a97\u53e3\u662f 2013-04-09 \u5230 2013-11-05\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2013-04-12, $45.00. The window is 2013-04-09 through 2013-11-05: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "kind": "ath_cycle",
@@ -322,7 +374,17 @@
         "m3": null,
         "m6": null,
         "m12": null
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 41666.0,
+      "intraday_low_date": "2026-12-04",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -66.62032256019263,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2026-12-04 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $41,666.00\u3002\u7a97\u53e3\u662f 2025-10-06 \u5230 2026-12-04\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2026-12-04, $41,666.00. The window is 2025-10-06 through 2026-12-04: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "kind": "ath_cycle",
@@ -370,7 +432,17 @@
           "price": 23280.9356680304,
           "return_pct": -21.788546472508852
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 28600.0,
+      "intraday_low_date": "2021-06-22",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -54.92203915065262,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2021-06-22 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $28,600.00\u3002\u7a97\u53e3\u662f 2021-04-13 \u5230 2021-10-19\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2021-06-22, $28,600.00. The window is 2021-04-13 through 2021-10-19: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "id": "2020-03-covid",
@@ -419,7 +491,17 @@
           "price": 57334.641534775,
           "return_pct": 1056.1003861654715
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 3850.0,
+      "intraday_low_date": "2020-03-13",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -62.8436325461452,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2020-03-13 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $3,850.00\u3002\u7a97\u53e3\u662f 2020-02-14 \u5230 2020-07-27\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002 Binance BTCUSDT \u5728 2020-03-13 \u7684\u65e5\u7ebf\u6700\u4f4e\u4ef7\u662f $3,782.13\uff0c\u62a5\u4ef7\u662f USDT\uff0c\u6ca1\u6709\u6362\u7b97\u6210\u7f8e\u5143\uff0c\u4e0d\u62ff\u6765\u66ff\u6362\u4e0a\u9762\u7684\u7f8e\u5143\u4f4e\u70b9\u3002 Coinbase BTC-USD \u5728 2020-03-13 \u7684\u65e5\u7ebf\u6700\u4f4e\u4ef7\u662f $3,858.00\u3002\u6536\u76d8\u4f4e\u70b9\u4ecd\u662f 2020-03-12 \u7684 Coin Metrics \u53c2\u8003\u4ef7\uff0c\u4e0d\u662f\u8fd9\u4e00\u6839\u4e0b\u5f71\u7ebf\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2020-03-13, $3,850.00. The window is 2020-02-14 through 2020-07-27: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high. Binance BTCUSDT printed $3,782.13 on 2020-03-13. That quote is USDT, it is not converted, and it does not replace the dollar low above. Coinbase BTC-USD daily low on 2020-03-13 was $3,858.00. The closing low stays the 2020-03-12 Coin Metrics reference rate, not this wick."
     },
     {
       "kind": "ath_cycle",
@@ -464,7 +546,17 @@
           "price": 2.95579195207481,
           "return_pct": 1377.957353161733
         }
-      }
+      },
+      "intraday_status": "unconfirmed",
+      "intraday_low": null,
+      "intraday_low_date": null,
+      "intraday_exchange": null,
+      "intraday_pair": null,
+      "intraday_quote": null,
+      "intraday_drawdown_pct": null,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u672a\u786e\u8ba4\u3002Bitstamp BTC/USD \u65e5\u7ebf\u4ece 2011-08-18 \u5f00\u59cb\uff0cBinance BTCUSDT \u4ece 2017-08-17 \u5f00\u59cb\uff0c\u90fd\u76d6\u4e0d\u4f4f\u8fd9\u6b21\u6536\u76d8\u9ad8\u70b9\u3002\u6ca1\u6709\u628a\u522b\u7684\u4ea4\u6613\u6240\u7684\u56de\u5fc6\u6570\u5b57\u5199\u8fdb\u6765\u3002",
+      "intraday_note_en": "Unconfirmed. Bitstamp BTC/USD daily candles start on 2011-08-18 and Binance BTCUSDT on 2017-08-17, so neither covers this closing high. No remembered price from another venue is filled in."
     },
     {
       "kind": "ath_cycle",
@@ -509,7 +601,17 @@
           "price": 14.0334253787259,
           "return_pct": 27666.627786449935
         }
-      }
+      },
+      "intraday_status": "unconfirmed",
+      "intraday_low": null,
+      "intraday_low_date": null,
+      "intraday_exchange": null,
+      "intraday_pair": null,
+      "intraday_quote": null,
+      "intraday_drawdown_pct": null,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u672a\u786e\u8ba4\u3002Bitstamp BTC/USD \u65e5\u7ebf\u4ece 2011-08-18 \u5f00\u59cb\uff0cBinance BTCUSDT \u4ece 2017-08-17 \u5f00\u59cb\uff0c\u90fd\u76d6\u4e0d\u4f4f\u8fd9\u6b21\u6536\u76d8\u9ad8\u70b9\u3002\u6ca1\u6709\u628a\u522b\u7684\u4ea4\u6613\u6240\u7684\u56de\u5fc6\u6570\u5b57\u5199\u8fdb\u6765\u3002",
+      "intraday_note_en": "Unconfirmed. Bitstamp BTC/USD daily candles start on 2011-08-18 and Binance BTCUSDT on 2017-08-17, so neither covers this closing high. No remembered price from another venue is filled in."
     },
     {
       "kind": "ath_cycle",
@@ -554,7 +656,17 @@
           "price": 4.95623319286967,
           "return_pct": 628.8578224808338
         }
-      }
+      },
+      "intraday_status": "unconfirmed",
+      "intraday_low": null,
+      "intraday_low_date": null,
+      "intraday_exchange": null,
+      "intraday_pair": null,
+      "intraday_quote": null,
+      "intraday_drawdown_pct": null,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u672a\u786e\u8ba4\u3002Bitstamp BTC/USD \u65e5\u7ebf\u4ece 2011-08-18 \u5f00\u59cb\uff0cBinance BTCUSDT \u4ece 2017-08-17 \u5f00\u59cb\uff0c\u90fd\u76d6\u4e0d\u4f4f\u8fd9\u6b21\u6536\u76d8\u9ad8\u70b9\u3002\u6ca1\u6709\u628a\u522b\u7684\u4ea4\u6613\u6240\u7684\u56de\u5fc6\u6570\u5b57\u5199\u8fdb\u6765\u3002",
+      "intraday_note_en": "Unconfirmed. Bitstamp BTC/USD daily candles start on 2011-08-18 and Binance BTCUSDT on 2017-08-17, so neither covers this closing high. No remembered price from another venue is filled in."
     },
     {
       "kind": "ath_cycle",
@@ -600,7 +712,17 @@
           "price": 6710.80743746347,
           "return_pct": 251.2133480245706
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 1830.0,
+      "intraday_low_date": "2017-07-16",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -38.47115049799675,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2017-07-16 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $1,830.00\u3002\u7a97\u53e3\u662f 2017-06-11 \u5230 2017-08-05\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2017-07-16, $1,830.00. The window is 2017-06-11 through 2017-08-05: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "kind": "ath_cycle",
@@ -646,7 +768,17 @@
           "price": 6494.69547895967,
           "return_pct": 99.99254806919554
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 2972.01,
+      "intraday_low_date": "2017-09-15",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -39.57076983539682,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2017-09-15 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $2,972.01\u3002\u7a97\u53e3\u662f 2017-09-01 \u5230 2017-10-12\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002 Binance BTCUSDT \u5728 2017-09-15 \u7684\u65e5\u7ebf\u6700\u4f4e\u4ef7\u662f $2,817.00\uff0c\u62a5\u4ef7\u662f USDT\uff0c\u6ca1\u6709\u6362\u7b97\u6210\u7f8e\u5143\uff0c\u4e0d\u62ff\u6765\u66ff\u6362\u4e0a\u9762\u7684\u7f8e\u5143\u4f4e\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2017-09-15, $2,972.01. The window is 2017-09-01 through 2017-10-12: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high. Binance BTCUSDT printed $2,817.00 on 2017-09-15. That quote is USDT, it is not converted, and it does not replace the dollar low above."
     },
     {
       "kind": "ath_cycle",
@@ -691,7 +823,17 @@
           "price": 5.11254581122151,
           "return_pct": -8.998607138333854
         }
-      }
+      },
+      "intraday_status": "unconfirmed",
+      "intraday_low": null,
+      "intraday_low_date": null,
+      "intraday_exchange": null,
+      "intraday_pair": null,
+      "intraday_quote": null,
+      "intraday_drawdown_pct": null,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u672a\u786e\u8ba4\u3002Bitstamp BTC/USD \u65e5\u7ebf\u4ece 2011-08-18 \u5f00\u59cb\uff0cBinance BTCUSDT \u4ece 2017-08-17 \u5f00\u59cb\uff0c\u90fd\u76d6\u4e0d\u4f4f\u8fd9\u6b21\u6536\u76d8\u9ad8\u70b9\u3002\u6ca1\u6709\u628a\u522b\u7684\u4ea4\u6613\u6240\u7684\u56de\u5fc6\u6570\u5b57\u5199\u8fdb\u6765\u3002",
+      "intraday_note_en": "Unconfirmed. Bitstamp BTC/USD daily candles start on 2011-08-18 and Binance BTCUSDT on 2017-08-17, so neither covers this closing high. No remembered price from another venue is filled in."
     },
     {
       "kind": "ath_cycle",
@@ -739,7 +881,17 @@
           "price": 71085.0583702513,
           "return_pct": -6.897541005494902
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 74434.0,
+      "intraday_low_date": "2025-04-07",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -29.855947528447164,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2025-04-07 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $74,434.00\u3002\u7a97\u53e3\u662f 2024-12-17 \u5230 2025-05-20\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2025-04-07, $74,434.00. The window is 2024-12-17 through 2025-05-20: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "kind": "ath_cycle",
@@ -785,7 +937,17 @@
           "price": 8610.9885163647,
           "return_pct": 820.898800065361
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 891.33,
+      "intraday_low_date": "2017-03-25",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -30.870525377081627,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2017-03-25 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $891.33\u3002\u7a97\u53e3\u662f 2017-03-03 \u5230 2017-04-26\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2017-03-25, $891.33. The window is 2017-03-03 through 2017-04-26: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "kind": "ath_cycle",
@@ -833,7 +995,17 @@
           "price": 110243.650741672,
           "return_pct": 104.76559006456708
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 49577.0,
+      "intraday_low_date": "2024-08-05",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -32.16210873144015,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2024-08-05 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $49,577.00\u3002\u7a97\u53e3\u662f 2024-03-13 \u5230 2024-11-06\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002 Binance BTCUSDT \u5728 2024-08-05 \u7684\u65e5\u7ebf\u6700\u4f4e\u4ef7\u662f $49,000.00\uff0c\u62a5\u4ef7\u662f USDT\uff0c\u6ca1\u6709\u6362\u7b97\u6210\u7f8e\u5143\uff0c\u4e0d\u62ff\u6765\u66ff\u6362\u4e0a\u9762\u7684\u7f8e\u5143\u4f4e\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2024-08-05, $49,577.00. The window is 2024-03-13 through 2024-11-06: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high. Binance BTCUSDT printed $49,000.00 on 2024-08-05. That quote is USDT, it is not converted, and it does not replace the dollar low above."
     },
     {
       "kind": "ath_cycle",
@@ -881,7 +1053,17 @@
           "price": 37021.9371332554,
           "return_pct": 21.947418347760788
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 28800.0,
+      "intraday_low_date": "2021-01-22",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -29.369186379964074,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2021-01-22 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $28,800.00\u3002\u7a97\u53e3\u662f 2021-01-08 \u5230 2021-02-08\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2021-01-22, $28,800.00. The window is 2021-01-08 through 2021-02-08: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "kind": "ath_cycle",
@@ -927,7 +1109,17 @@
           "price": 6320.65605376972,
           "return_pct": 8.43283541849667
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 5555.55,
+      "intraday_low_date": "2017-11-12",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -25.440996532331088,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2017-11-12 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $5,555.55\u3002\u7a97\u53e3\u662f 2017-11-08 \u5230 2017-11-16\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002 Binance BTCUSDT \u5728 2017-11-12 \u7684\u65e5\u7ebf\u6700\u4f4e\u4ef7\u662f $5,325.01\uff0c\u62a5\u4ef7\u662f USDT\uff0c\u6ca1\u6709\u6362\u7b97\u6210\u7f8e\u5143\uff0c\u4e0d\u62ff\u6765\u66ff\u6362\u4e0a\u9762\u7684\u7f8e\u5143\u4f4e\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2017-11-12, $5,555.55. The window is 2017-11-08 through 2017-11-16: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high. Binance BTCUSDT printed $5,325.01 on 2017-11-12. That quote is USDT, it is not converted, and it does not replace the dollar low above."
     },
     {
       "kind": "ath_cycle",
@@ -975,7 +1167,17 @@
           "price": 43179.2545140269,
           "return_pct": -4.806515443636403
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 43021.0,
+      "intraday_low_date": "2021-02-28",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -25.18180135794187,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2021-02-28 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $43,021.00\u3002\u7a97\u53e3\u662f 2021-02-21 \u5230 2021-03-11\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2021-02-28, $43,021.00. The window is 2021-02-21 through 2021-03-11: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "id": "2024-08-yen",
@@ -1024,7 +1226,17 @@
           "price": 114111.36101841,
           "return_pct": 109.9811254704006
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 49577.0,
+      "intraday_low_date": "2024-08-05",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -27.27517474591542,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2024-08-05 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $49,577.00\u3002\u7a97\u53e3\u662f 2024-07-28 \u5230 2024-10-18\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002 Binance BTCUSDT \u5728 2024-08-05 \u7684\u65e5\u7ebf\u6700\u4f4e\u4ef7\u662f $49,000.00\uff0c\u62a5\u4ef7\u662f USDT\uff0c\u6ca1\u6709\u6362\u7b97\u6210\u7f8e\u5143\uff0c\u4e0d\u62ff\u6765\u66ff\u6362\u4e0a\u9762\u7684\u7f8e\u5143\u4f4e\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2024-08-05, $49,577.00. The window is 2024-07-28 through 2024-10-18: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high. Binance BTCUSDT printed $49,000.00 on 2024-08-05. That quote is USDT, it is not converted, and it does not replace the dollar low above."
     },
     {
       "kind": "ath_cycle",
@@ -1069,7 +1281,17 @@
           "price": 377.613398012858,
           "return_pct": -30.951121882080663
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 378.0,
+      "intraday_low_date": "2013-11-19",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -42.533847218595845,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2013-11-19 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $378.00\u3002\u7a97\u53e3\u662f 2013-11-18 \u5230 2013-11-21\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2013-11-19, $378.00. The window is 2013-11-18 through 2013-11-21: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "kind": "ath_cycle",
@@ -1117,7 +1339,17 @@
           "price": 44347.034279661,
           "return_pct": -13.96797712837469
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 50360.0,
+      "intraday_low_date": "2021-03-25",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -17.83163510263159,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2021-03-25 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $50,360.00\u3002\u7a97\u53e3\u662f 2021-03-13 \u5230 2021-04-13\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2021-03-25, $50,360.00. The window is 2021-03-13 through 2021-04-13: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "kind": "ath_cycle",
@@ -1163,7 +1395,17 @@
           "price": 7338.19304441847,
           "return_pct": 258.95862888297825
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 1850.0,
+      "intraday_low_date": "2017-05-27",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -23.39567436552074,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2017-05-27 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $1,850.00\u3002\u7a97\u53e3\u662f 2017-05-24 \u5230 2017-06-02\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2017-05-27, $1,850.00. The window is 2017-05-24 through 2017-06-02: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "kind": "ath_cycle",
@@ -1208,7 +1450,17 @@
           "price": 379.111978959673,
           "return_pct": -60.69283949636382
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 795.6,
+      "intraday_low_date": "2013-12-01",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -29.51341947663903,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2013-12-01 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $795.60\u3002\u7a97\u53e3\u662f 2013-11-29 \u5230 2013-12-04\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2013-12-01, $795.60. The window is 2013-11-29 through 2013-12-04: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "kind": "ath_cycle",
@@ -1253,7 +1505,17 @@
           "price": 5.08786726241964,
           "return_pct": 225.2106412375984
         }
-      }
+      },
+      "intraday_status": "unconfirmed",
+      "intraday_low": null,
+      "intraday_low_date": null,
+      "intraday_exchange": null,
+      "intraday_pair": null,
+      "intraday_quote": null,
+      "intraday_drawdown_pct": null,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u672a\u786e\u8ba4\u3002Bitstamp BTC/USD \u65e5\u7ebf\u4ece 2011-08-18 \u5f00\u59cb\uff0cBinance BTCUSDT \u4ece 2017-08-17 \u5f00\u59cb\uff0c\u90fd\u76d6\u4e0d\u4f4f\u8fd9\u6b21\u6536\u76d8\u9ad8\u70b9\u3002\u6ca1\u6709\u628a\u522b\u7684\u4ea4\u6613\u6240\u7684\u56de\u5fc6\u6570\u5b57\u5199\u8fdb\u6765\u3002",
+      "intraday_note_en": "Unconfirmed. Bitstamp BTC/USD daily candles start on 2011-08-18 and Binance BTCUSDT on 2017-08-17, so neither covers this closing high. No remembered price from another venue is filled in."
     },
     {
       "kind": "ath_cycle",
@@ -1301,7 +1563,17 @@
           "price": 78581.29,
           "return_pct": -27.452116227267766
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 107270.0,
+      "intraday_low_date": "2025-09-01",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -13.101368056443425,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2025-09-01 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $107,270.00\u3002\u7a97\u53e3\u662f 2025-08-13 \u5230 2025-10-05\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2025-09-01, $107,270.00. The window is 2025-08-13 through 2025-10-05: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     },
     {
       "kind": "ath_cycle",
@@ -1347,7 +1619,17 @@
           "price": 3540.43957597896,
           "return_pct": -76.47551886122228
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 12701.05,
+      "intraday_low_date": "2017-12-09",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -25.429595889843654,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2017-12-09 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $12,701.05\u3002\u7a97\u53e3\u662f 2017-12-07 \u5230 2017-12-12\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002 Binance BTCUSDT \u5728 2017-12-10 \u7684\u65e5\u7ebf\u6700\u4f4e\u4ef7\u662f $12,368.00\uff0c\u62a5\u4ef7\u662f USDT\uff0c\u6ca1\u6709\u6362\u7b97\u6210\u7f8e\u5143\uff0c\u4e0d\u62ff\u6765\u66ff\u6362\u4e0a\u9762\u7684\u7f8e\u5143\u4f4e\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2017-12-09, $12,701.05. The window is 2017-12-07 through 2017-12-12: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high. Binance BTCUSDT printed $12,368.00 on 2017-12-10. That quote is USDT, it is not converted, and it does not replace the dollar low above."
     },
     {
       "kind": "ath_cycle",
@@ -1392,7 +1674,17 @@
           "price": 4.9421168100526,
           "return_pct": 59.72053524306311
         }
-      }
+      },
+      "intraday_status": "unconfirmed",
+      "intraday_low": null,
+      "intraday_low_date": null,
+      "intraday_exchange": null,
+      "intraday_pair": null,
+      "intraday_quote": null,
+      "intraday_drawdown_pct": null,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u672a\u786e\u8ba4\u3002Bitstamp BTC/USD \u65e5\u7ebf\u4ece 2011-08-18 \u5f00\u59cb\uff0cBinance BTCUSDT \u4ece 2017-08-17 \u5f00\u59cb\uff0c\u90fd\u76d6\u4e0d\u4f4f\u8fd9\u6b21\u6536\u76d8\u9ad8\u70b9\u3002\u6ca1\u6709\u628a\u522b\u7684\u4ea4\u6613\u6240\u7684\u56de\u5fc6\u6570\u5b57\u5199\u8fdb\u6765\u3002",
+      "intraday_note_en": "Unconfirmed. Bitstamp BTC/USD daily candles start on 2011-08-18 and Binance BTCUSDT on 2017-08-17, so neither covers this closing high. No remembered price from another venue is filled in."
     },
     {
       "kind": "ath_cycle",
@@ -1440,7 +1732,17 @@
           "price": 20280.1751280538,
           "return_pct": -65.37052614023754
         }
-      }
+      },
+      "intraday_status": "verified",
+      "intraday_low": 56425.0,
+      "intraday_low_date": "2021-10-28",
+      "intraday_exchange": "Bitstamp",
+      "intraday_pair": "BTC/USD",
+      "intraday_quote": "USD",
+      "intraday_drawdown_pct": -14.587548424696578,
+      "intraday_basis": "from_same_peak_close",
+      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2021-10-28 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $56,425.00\u3002\u7a97\u53e3\u662f 2021-10-20 \u5230 2021-11-08\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
+      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2021-10-28, $56,425.00. The window is 2021-10-20 through 2021-11-08: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
     }
   ],
   "buy_hold_strategies": [

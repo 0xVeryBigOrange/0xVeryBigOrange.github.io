@@ -4,10 +4,13 @@ on:
   schedule:
     # Run every day at 00:00 UTC
     - cron: '0 0 * * *'
-  workflow_dispatch: # Allow manual trigger
+  workflow_dispatch:
 
 permissions:
   contents: write
+  # Pages is "Deploy from a branch" (main /). A GITHUB_TOKEN push does not
+  # start pages-build-deployment, so the job asks for a build itself.
+  pages: write
 
 concurrency:
   group: update-btc-data
@@ -16,33 +19,41 @@ concurrency:
 jobs:
   update-data:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          
+
       - name: Fetch, validate, and write data files
+        id: build
         run: |
           cd btc-crashes
           python3 build_complete_data.py
           python3 test_metrics.py
+          python3 test_publish_guard.py
+
+      - name: Keep the last valid files
+        if: failure() && steps.build.outcome == 'failure'
+        run: echo "Fetch or validation failed. Nothing was committed. The previous files stay in git and on Pages."
 
       - name: Check for changes
         id: check_changes
+        if: success()
         run: |
           cd btc-crashes
           if git diff --quiet -- summary.json series.json indicators.json events.csv backtest.csv; then
-            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Commit and push if changed
+        id: push
         if: steps.check_changes.outputs.changed == 'true'
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
@@ -50,4 +61,93 @@ jobs:
           git add btc-crashes/summary.json btc-crashes/series.json btc-crashes/indicators.json btc-crashes/events.csv btc-crashes/backtest.csv
           git commit -m "自动更新比特币日线数据包"
           git push
-          echo "Pushed to the default branch. GitHub Pages is a separate deploy and is not updated by this push alone."
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "Pushed. This push alone does not update GitHub Pages."
+
+      - name: Request a Pages build and check the public file
+        if: steps.check_changes.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        env:
+          PUSHED_SHA: ${{ steps.push.outputs.sha }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - << 'PY'
+          import json, os, time, urllib.request, urllib.error
+
+          token = os.environ["GITHUB_TOKEN"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          sha = os.environ["PUSHED_SHA"]
+          headers = {
+              "Authorization": "Bearer " + token,
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "btc-crashes-pages-check",
+          }
+
+          def call(method, url, data=None):
+              req = urllib.request.Request(url, data=data, headers=headers, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      body = response.read().decode()
+                      return response.status, body
+              except urllib.error.HTTPError as exc:
+                  return exc.code, exc.read().decode()
+
+          status, body = call("POST", f"https://api.github.com/repos/{repo}/pages/builds", b"")
+          print("pages build request", status, body[:500])
+          if status != 201:
+              raise SystemExit("Pages build was not requested. A git push is not a Pages update.")
+
+          built = False
+          for i in range(36):
+              code, listing = call("GET", f"https://api.github.com/repos/{repo}/pages/builds?per_page=5")
+              try:
+                  rows = json.loads(listing) if code == 200 else []
+              except json.JSONDecodeError:
+                  rows = []
+              if not isinstance(rows, list):
+                  rows = []
+              def same_commit(row):
+                  commit = str(row.get("commit") or "")
+                  return bool(commit) and (commit == sha or sha.startswith(commit) or commit.startswith(sha))
+              match = next((row for row in rows if same_commit(row)), None)
+              state = match.get("status") if match else "absent"
+              print(f"poll {i} pages {state} for {sha[:7]}")
+              if state == "built":
+                  built = True
+                  break
+              if state == "errored":
+                  raise SystemExit("Pages build errored")
+              time.sleep(10)
+          if not built:
+              raise SystemExit("Pages build did not finish")
+
+          expected = json.load(open("btc-crashes/summary.json"))
+          public_url = "https://0xverybigorange.github.io/btc-crashes/summary.json"
+          last = None
+          for i in range(40):
+              bust = public_url + "?cb=" + str(time.time_ns())
+              req = urllib.request.Request(bust, headers={"Cache-Control": "no-cache", "Pragma": "no-cache", "User-Agent": "btc-crashes-pages-check"})
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  last = json.loads(response.read().decode())
+              same = (
+                  last.get("generated_at") == expected["generated_at"]
+                  and last.get("date_range", {}).get("end") == expected["date_range"]["end"]
+                  and last.get("hero", {}).get("trough_close") == expected["hero"]["trough_close"]
+              )
+              print(
+                  "public",
+                  last.get("generated_at"),
+                  last.get("date_range", {}).get("end"),
+                  (last.get("hero") or {}).get("trough_close"),
+                  "match" if same else "stale",
+              )
+              if same:
+                  raise SystemExit(0)
+              time.sleep(15)
+          raise SystemExit(
+              "Public summary.json does not match this run: "
+              + str(last.get("generated_at") if last else None)
+              + " vs "
+              + expected["generated_at"]
+          )
+          PY

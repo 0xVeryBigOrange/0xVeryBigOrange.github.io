@@ -6,10 +6,27 @@ With proper drawdown calculations and all requested metrics
 
 import csv
 import json
+import os
 import urllib.request
 import urllib.error
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import time
+
+def utcnow():
+    return datetime.now(timezone.utc)
+
+def utc_today():
+    return utcnow().strftime('%Y-%m-%d')
+
+def write_json(path, payload, pretty=False):
+    tmp = path + '.tmp'
+    with open(tmp, 'w') as f:
+        if pretty:
+            json.dump(payload, f, indent=2)
+        else:
+            json.dump(payload, f, separators=(',', ':'))
+        f.write('\n')
+    os.replace(tmp, path)
 
 def load_coinmetrics():
     """Load CoinMetrics daily closes plus MVRV / realized price when the columns exist."""
@@ -67,11 +84,15 @@ def fetch_binance_klines(start_dt):
             break
         if not klines:
             break
+        today = utc_today()
         for kline in klines:
             ts_ms = kline[0]
             close = float(kline[4])
             low = float(kline[3])
-            date = datetime.fromtimestamp(ts_ms / 1000).strftime('%Y-%m-%d')
+            # Binance daily candles open at 00:00 UTC. The in-progress candle is not a historical close.
+            date = datetime.fromtimestamp(ts_ms / 1000, timezone.utc).strftime('%Y-%m-%d')
+            if date >= today or not (close > 0):
+                continue
             all_data[date] = {'close': close, 'low': low}
         current_time = klines[-1][0] + 86400000
         if len(klines) < 1000:
@@ -116,7 +137,7 @@ def fetch_fear_greed_index():
             
             for item in data.get('data', []):
                 ts = int(item['timestamp'])
-                date = datetime.fromtimestamp(ts).strftime('%Y-%m-%d')
+                date = datetime.fromtimestamp(ts, timezone.utc).strftime('%Y-%m-%d')
                 fng_data[date] = {
                     'value': int(item['value']),
                     'classification': item['value_classification']
@@ -326,53 +347,105 @@ def compute_underwater(prices):
 
 def compute_buy_hold_returns(prices, drawdowns):
     """
-    Compute returns for 'buy at -X% from ATH, hold Y years' strategies
+    Threshold study, not a live signal.
+    The signal is the first close at or below −X% from the ATH then in force.
+    Fill is the next completed daily close (the signal close itself is not the fill).
+    Exit is the first close on or after fill date + hold calendar days.
+    Episodes that have not reached that exit are counted as immature and left out of the return stats.
+    Fees and slippage are 0. This is an idealized daily-close simulation.
     """
-    print("📈 Computing buy-hold strategies...")
-    
+    print("📈 Computing threshold study (next-close fill, 0 fees)...")
+
     dates = sorted(prices.keys())
     underwater = compute_underwater(prices)
-    
     strategies = []
+    trades = []
     dd_levels = [30, 50, 70]
-    hold_days = [365, 730, 1460]  # 1y, 2y, 4y
-    
+    hold_days = [365, 730, 1460]
+
     for dd_level in dd_levels:
         for hold_period in hold_days:
-            buys = []
+            matured = []
+            immature = 0
+            cycles = set()
             in_zone = False
-
             for i, date in enumerate(dates):
                 below = underwater[date]['drawdown_pct'] <= -dd_level
-                # One entry per episode: the first close that crosses the threshold.
                 if below and not in_zone:
-                    buy_price = prices[date]
-                    buy_dt = datetime.strptime(date, '%Y-%m-%d')
-                    target = buy_dt + timedelta(days=hold_period)
-                    sell_price = None
-                    for j in range(i + 1, len(dates)):
-                        if datetime.strptime(dates[j], '%Y-%m-%d') >= target:
-                            sell_price = prices[dates[j]]
+                    cycle_peak = None
+                    ath_px = underwater[date]['ath']
+                    for back in range(i, -1, -1):
+                        if prices[dates[back]] == ath_px:
+                            cycle_peak = dates[back]
                             break
-                    if sell_price is not None:
-                        buys.append(((sell_price - buy_price) / buy_price) * 100)
+                    cycles.add(cycle_peak)
+                    if i + 1 >= len(dates):
+                        immature += 1
+                        trades.append({
+                            'drawdown_level': dd_level,
+                            'hold_days': hold_period,
+                            'cycle_peak': cycle_peak,
+                            'signal_date': date,
+                            'fill_date': '',
+                            'exit_date': '',
+                            'buy_price': '',
+                            'sell_price': '',
+                            'return_pct': '',
+                            'matured': False
+                        })
+                    else:
+                        fill_date = dates[i + 1]
+                        buy_price = prices[fill_date]
+                        target = datetime.strptime(fill_date, '%Y-%m-%d') + timedelta(days=hold_period)
+                        exit_date = None
+                        sell_price = None
+                        for j in range(i + 1, len(dates)):
+                            if datetime.strptime(dates[j], '%Y-%m-%d') >= target:
+                                exit_date = dates[j]
+                                sell_price = prices[exit_date]
+                                break
+                        row = {
+                            'drawdown_level': dd_level,
+                            'hold_days': hold_period,
+                            'cycle_peak': cycle_peak,
+                            'signal_date': date,
+                            'fill_date': fill_date,
+                            'exit_date': exit_date or '',
+                            'buy_price': buy_price,
+                            'sell_price': sell_price if sell_price is not None else '',
+                            'return_pct': '',
+                            'matured': exit_date is not None
+                        }
+                        if exit_date is None:
+                            immature += 1
+                        else:
+                            ret = ((sell_price - buy_price) / buy_price) * 100
+                            row['return_pct'] = ret
+                            matured.append(ret)
+                        trades.append(row)
                 in_zone = below
-            
-            if buys:
+            if matured or immature:
                 strategies.append({
                     'drawdown_level': dd_level,
                     'hold_days': hold_period,
                     'hold_years': hold_period / 365,
-                    'avg_return': sum(buys) / len(buys),
-                    'median_return': sorted(buys)[len(buys)//2],
-                    'min_return': min(buys),
-                    'max_return': max(buys),
-                    'win_rate': len([r for r in buys if r > 0]) / len(buys) * 100,
-                    'sample_size': len(buys)
+                    'avg_return': sum(matured) / len(matured) if matured else None,
+                    'median_return': sorted(matured)[len(matured)//2] if matured else None,
+                    'min_return': min(matured) if matured else None,
+                    'max_return': max(matured) if matured else None,
+                    'win_rate': (len([r for r in matured if r > 0]) / len(matured) * 100) if matured else None,
+                    'sample_size': len(matured),
+                    'trade_count': len(matured) + immature,
+                    'immature_count': immature,
+                    'cycle_count': len([c for c in cycles if c]),
+                    'fee_pct': 0,
+                    'fill': 'next_completed_daily_close',
+                    'note_zh': '事后统计。信号是当天收盘，成交用下一根已完成日线的收盘，不用信号当天的收盘。费用和滑点按 0。持有期还没走完的样本单独计数，不进平均数。',
+                    'note_en': 'Hindsight study. The signal is that day’s close; the fill is the next completed daily close, not the signal close. Fees and slippage are 0. Samples that have not reached the exit are counted separately and left out of the average.'
                 })
-    
-    print(f"  ✓ Computed {len(strategies)} strategies")
-    return strategies
+
+    print(f"  ✓ {len(strategies)} strategy rows, {len(trades)} trade rows")
+    return strategies, trades
 
 def days_between(a, b):
     return (datetime.strptime(b, '%Y-%m-%d') - datetime.strptime(a, '%Y-%m-%d')).days
@@ -669,14 +742,8 @@ def main():
     for date, candle in binance.items():
         if date > last_cm:
             prices[date] = candle['close']
-    
-    # Add today if we got live price
-    live = fetch_live_price()
-    if live:
-        today = datetime.now().strftime('%Y-%m-%d')
-        prices[today] = live['price']
-        print(f"  ✓ Live price: ${live['price']:,.2f}  24h low ${live['low_24h']:,.2f}  24h {live['change_24h_pct']:+.2f}%")
-    
+    # The live ticker is not written into the daily series. The page fetches it separately.
+
     dates = sorted(prices.keys())
     print(f"\n📊 Total: {len(prices)} days ({dates[0]} to {dates[-1]})")
     
@@ -699,10 +766,23 @@ def main():
             drawdowns.append(local)
             print(f"  ✓ Local {event_id}: {local['peak_date']} → {local['trough_date']} {local['drawdown_pct']:.1f}% in {local['days_to_trough']}d")
 
-    apply_intraday_low(drawdowns, live)
+    narr_path = 'crash_narratives.json'
+    narratives = []
+    if os.path.exists(narr_path):
+        with open(narr_path) as f:
+            narratives = json.load(f).get('crashes', [])
     for dd in drawdowns:
-        if dd.get('trough_intraday'):
-            add_metrics(dd, prices, dates, fng)
+        hits = [n for n in narratives if n.get('peak_date') == dd['peak_date'] and n.get('kind', dd.get('kind'))]
+        same_kind = [n for n in narratives if n.get('peak_date') == dd['peak_date']]
+        if dd.get('kind') == 'local':
+            same_kind = [n for n in same_kind if n.get('trough_date') == dd['trough_date']] or same_kind
+        exact = [n for n in same_kind if n.get('trough_date') == dd['trough_date']]
+        chosen = (exact or same_kind or [None])[0]
+        if chosen:
+            dd['event_id'] = chosen['id']
+        else:
+            dd['event_id'] = ('local-' if dd.get('kind') == 'local' else 'ath-') + dd['peak_date']
+        dd['price_basis'] = 'completed_daily_close'
 
     # Sort by magnitude
     drawdowns.sort(key=lambda x: x['drawdown_pct'])
@@ -726,8 +806,7 @@ def main():
     # Underwater
     underwater = compute_underwater(prices)
     
-    # Buy-hold strategies
-    strategies = compute_buy_hold_returns(prices, drawdowns)
+    strategies, trades = compute_buy_hold_returns(prices, drawdowns)
     
     # Stats: ATH-cycle drawdowns only. Recovery stats use crashes that have already retaken the prior peak.
     cycles = [d for d in drawdowns if d.get('kind') == 'ath_cycle']
@@ -756,51 +835,129 @@ def main():
     print(f"  Average recovery: {stats['average_recovery_days']:.0f} days" if stats['average_recovery_days'] else "  No recovered crashes")
     print(f"  Median recovery: {stats['median_recovery_days']} days" if stats['median_recovery_days'] else "")
     
-    extras = build_extras(prices, onchain, drawdowns, fng, live)
+    extras = build_extras(prices, onchain, drawdowns, fng, None)
     for dd in drawdowns:
         extra = extras['returns_by_trough'].get(dd['trough_date'] + '|' + dd['peak_date'])
         if extra:
             dd['returns_after_trough'] = extra
 
-    # Output
-    output = {
-        'generated_at': datetime.now().isoformat(),
+    def refuse(msg):
+        print(f'\nREFUSE to publish: {msg}')
+        print('Last published files are left untouched.')
+        raise SystemExit(1)
+
+    gaps = [(a, b) for a, b in zip(dates, dates[1:]) if days_between(a, b) != 1]
+    if gaps:
+        refuse(f'{len(gaps)} gaps in the daily series, first {gaps[0]}')
+    if dates[-1] >= utc_today():
+        refuse(f'series end {dates[-1]} is not a completed UTC day')
+    if dates[-1] < (utcnow().date() - timedelta(days=3)).isoformat():
+        refuse(f'series ends {dates[-1]}, more than 3 days behind UTC today')
+    if not fng:
+        refuse('Fear & Greed fetch returned nothing')
+    binance_dates = [d for d in dates if d > last_cm]
+    if not binance_dates:
+        refuse('Binance extension is empty')
+    if days_between(last_cm, binance_dates[0]) != 1:
+        refuse(f'splice is not continuous: {last_cm} then {binance_dates[0]}')
+
+    ongoing = [d for d in cycles if d.get('ongoing')]
+    current = ongoing[0] if ongoing else None
+    finished = [d for d in cycles if not d.get('ongoing')]
+    if current:
+        window = [prices[d] for d in dates if current['peak_date'] <= d <= dates[-1]]
+        if abs(min(window) - current['trough_price']) > 1e-6:
+            refuse('ongoing trough is not the minimum completed close since the peak')
+        deeper = [d for d in finished if d['drawdown_pct'] < current['drawdown_pct'] - 1e-9]
+        majors = [d for d in finished if d['drawdown_pct'] <= -75 and d['days_to_trough'] >= 150]
+        similar = [d for d in finished if d.get('recovery_days') and d['drawdown_pct'] <= current['drawdown_pct'] + 1e-6]
+        hero = {
+            'close_drawdown_pct': current['drawdown_pct'],
+            'peak_date': current['peak_date'],
+            'peak_price': current['peak_price'],
+            'trough_date': current['trough_date'],
+            'trough_close': current['trough_price'],
+            'days_to_trough': current['days_to_trough'],
+            'finished_ath_count': len(finished),
+            'deeper_finished_count': len(deeper),
+            'major_bear_count': len(majors),
+            'major_bears_deeper_count': len([d for d in majors if d['drawdown_pct'] < current['drawdown_pct'] - 1e-9]),
+            'similar_recovered_count': len(similar),
+            'similar_median_recovery_days': _median([d['recovery_days'] for d in similar]),
+            'similar_rule_zh': '已结束、而且收盘跌幅至少达到本轮收盘跌幅的周期。本轮还没收复前高，不计入。',
+            'similar_rule_en': 'Finished ATH-cycles at least as deep as this cycle’s close drawdown. This cycle has not retaken the prior peak, so it is excluded.'
+        }
+    else:
+        hero = None
+
+    splice = {
+        'coinmetrics_end': last_cm,
+        'binance_start': binance_dates[0],
+        'quote_before': 'USD',
+        'quote_after': 'USDT',
+        'pair_after': 'BTCUSDT',
+        'note_zh': f'{dates[0]} 至 {last_cm} 是 Coin Metrics PriceUSD（美元）。{binance_dates[0]} 起是 Binance BTCUSDT 已完成日线收盘（USDT）。两段直接拼接，没有把 USDT 换算成美元。滚动 24 小时行情不写入这条日线。',
+        'note_en': f'{dates[0]} through {last_cm} is Coin Metrics PriceUSD (US dollars). From {binance_dates[0]} the series is the completed Binance BTCUSDT daily close (USDT). The two are joined with no USDT-to-USD conversion. The rolling 24h ticker is not written into this series.'
+    }
+
+    summary = {
+        'generated_at': utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
         'methodology': {
-            'price': 'Daily close = CoinMetrics PriceUSD through the last CoinMetrics day, then Binance BTCUSDT 1d close. Today’s hero price and the current trough use the live Binance 24h ticker (last and low), because the daily candle is not finished.',
-            'ath_drawdown': 'From an all-time-high close to the lowest close before the next all-time-high close. Kept when the drop is at least 10%.',
-            'local_drawdown': '2020-03-12 and 2024-08-05 are local peaks: highest close in the lookback window before that trough, not a new ATH. They are tagged kind=local and are excluded from the average/median recovery stats.',
-            'durations': 'peak→trough, trough→+20%, trough→+50%, and trough→recovery are (end date − start date) in calendar days. Recovery is the first close at or above the prior peak. +20%/+50% are the first closes at or above trough×1.2 / trough×1.5.'
+            'price_zh': splice['note_zh'],
+            'price_en': splice['note_en'],
+            'ath_drawdown_zh': '周期回撤：收盘创历史新高，到下一次收盘再创新高之前的最低收盘，跌幅至少 10%。低点是日线收盘，不是盘中价。',
+            'ath_drawdown_en': 'ATH-cycle: from an all-time-high close to the lowest close before the next one, at least −10%. The trough is a daily close, not an intraday print.',
+            'local_drawdown_zh': '2020-03-12 与 2024-08-05 是局部高点（回看窗口里的最高收盘），不是历史新高。它们不进恢复平均数。',
+            'local_drawdown_en': '2020-03-12 and 2024-08-05 use a local peak (highest close in a lookback window), not an ATH. They are left out of the recovery average.',
+            'durations_zh': '高点到低点、低点到 +20%、低点到 +50%、低点到重新站上前高，都是两个日历日期相减。未收复的事件不进恢复样本。',
+            'durations_en': 'Peak to trough, trough to +20%, trough to +50%, and trough to retaking the prior peak are calendar-date subtraction. Events that have not retaken the peak are excluded from recovery samples.'
         },
         'data_sources': [
-            'CoinMetrics community csv/btc.csv column PriceUSD — daily closes, 2010-07-18 through last published day',
-            'Binance BTCUSDT 1d klines via data-api.binance.vision — daily closes after CoinMetrics ends',
-            'Binance BTCUSDT 24h ticker via data-api.binance.vision — live last price and 24h low',
-            'Alternative.me Fear & Greed Index — daily, 2018+'
+            'Coin Metrics community csv/btc.csv column PriceUSD',
+            'Binance BTCUSDT 1d klines via data-api.binance.vision, completed UTC days only',
+            'alternative.me Fear & Greed, 2018+'
         ],
+        'splice': splice,
         'total_days': len(prices),
-        'date_range': {
-            'start': dates[0],
-            'end': dates[-1]
-        },
-        'current_metrics': live,
-        'drawdowns': drawdowns,
-        'underwater_data': underwater,
-        'buy_hold_strategies': strategies,
-        'daily_prices': prices,
+        'date_range': {'start': dates[0], 'end': dates[-1]},
+        'hero': hero,
         'statistics': stats,
-        'top_daily_drops': extras['top_daily_drops'],
-        'monthly_returns': extras['monthly_returns'],
-        'cycle_paths': extras['cycle_paths'],
-        'halving_paths': extras['halving_paths'],
-        'fng_history': extras['fng_history'],
-        'onchain_weekly': extras['onchain_weekly'],
+        'drawdowns': drawdowns,
+        'buy_hold_strategies': strategies,
         'reference_inputs': extras['reference_inputs']
     }
-    
-    with open('btc_data.json', 'w') as f:
-        json.dump(output, f, indent=2)
-    
-    print(f"\n✅ Saved to btc_data.json ({len(json.dumps(output))//1024}KB)")
+    indicators = {
+        'generated_at': summary['generated_at'],
+        'fng_dates': [row['date'] for row in extras['fng_history']],
+        'fng_values': [row['value'] for row in extras['fng_history']],
+        'onchain': extras['onchain_weekly']
+    }
+
+    write_json('summary.json', summary, pretty=True)
+    write_json('series.json', {'dates': dates, 'closes': [prices[d] for d in dates]}, pretty=False)
+    write_json('indicators.json', indicators, pretty=False)
+
+    with open('events.csv', 'w', newline='') as f:
+        fields = ['event_id', 'kind', 'ongoing', 'peak_date', 'peak_price', 'trough_date', 'trough_price', 'drawdown_pct', 'days_to_trough', 'rebound_20_days', 'rebound_50_days', 'recovery_days']
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore')
+        w.writeheader()
+        for dd in sorted(drawdowns, key=lambda x: x['peak_date']):
+            w.writerow({**dd, 'ongoing': bool(dd.get('ongoing'))})
+
+    with open('backtest.csv', 'w', newline='') as f:
+        fields = ['drawdown_level', 'hold_days', 'cycle_peak', 'signal_date', 'fill_date', 'exit_date', 'buy_price', 'sell_price', 'return_pct', 'matured', 'fee_pct']
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        for row in trades:
+            w.writerow({**row, 'fee_pct': 0, 'matured': bool(row['matured'])})
+
+    print(f"\n✅ summary.json {os.path.getsize('summary.json')} bytes")
+    print(f"✅ series.json {os.path.getsize('series.json')} bytes")
+    print(f"✅ indicators.json {os.path.getsize('indicators.json')} bytes")
+    print(f"✅ events.csv {os.path.getsize('events.csv')} bytes, backtest.csv {os.path.getsize('backtest.csv')} bytes")
+    if hero:
+        print(f"   close drawdown {hero['close_drawdown_pct']:.2f}% trough {hero['trough_date']} ${hero['trough_close']:,.0f}")
+        print(f"   deeper finished {hero['deeper_finished_count']}/{hero['finished_ath_count']}, similar recovered n={hero['similar_recovered_count']} median {hero['similar_median_recovery_days']}d")
 
 if __name__ == '__main__':
     main()

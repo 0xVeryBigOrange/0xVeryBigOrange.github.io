@@ -6,6 +6,13 @@ on:
     - cron: '0 0 * * *'
   workflow_dispatch: # Allow manual trigger
 
+permissions:
+  contents: write
+
+concurrency:
+  group: update-btc-data
+  cancel-in-progress: false
+
 jobs:
   update-data:
     runs-on: ubuntu-latest
@@ -19,26 +26,28 @@ jobs:
         with:
           python-version: '3.11'
           
-      - name: Fetch and update BTC data
+      - name: Fetch, validate, and write data files
         run: |
           cd btc-crashes
           python3 build_complete_data.py
-          
+          python3 test_metrics.py
+
       - name: Check for changes
         id: check_changes
         run: |
           cd btc-crashes
-          if git diff --quiet btc_data.json; then
+          if git diff --quiet -- summary.json series.json indicators.json events.csv backtest.csv; then
             echo "changed=false" >> $GITHUB_OUTPUT
           else
             echo "changed=true" >> $GITHUB_OUTPUT
           fi
-          
+
       - name: Commit and push if changed
         if: steps.check_changes.outputs.changed == 'true'
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add btc-crashes/btc_data.json
-          git commit -m "🔄 自动更新BTC崩盘数据 | Auto-update BTC crash data"
+          git add btc-crashes/summary.json btc-crashes/series.json btc-crashes/indicators.json btc-crashes/events.csv btc-crashes/backtest.csv
+          git commit -m "自动更新比特币日线数据包"
           git push
+          echo "Pushed to the default branch. GitHub Pages is a separate deploy and is not updated by this push alone."

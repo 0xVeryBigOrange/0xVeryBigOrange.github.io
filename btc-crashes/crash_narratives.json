@@ -75,11 +75,11 @@
     {
       "id": "2025-2026-ongoing",
       "peak_date": "2025-10-06",
-      "trough_date": "2026-12-05",
+      "trough_date": "2026-12-04",
       "name_zh": "2025–2026 年回撤（进行中）",
       "name_en": "2025–2026 Drawdown (ongoing)",
-      "cause_zh": "CoinMetrics 收盘高点 2025-10-06 $124,824。截至 2026-12-05，Binance BTCUSDT 24 小时最低 $42,000，距该高点约 −66%。这一轮还没收复前高。除了价格路径，触发原因没有用单一叙事去概括。",
-      "cause_en": "CoinMetrics close high on 6 Oct 2025 was $124,824. As of 5 Dec 2026 the Binance BTCUSDT 24h low is $42,000, about −66% from that high. The prior peak is not yet retaken. No single cause is asserted beyond the price path."
+      "cause_zh": "收盘高点是 2025-10-06 的 Coin Metrics PriceUSD。低点是这之后最低的已完成日线收盘，以事件表上的日期和价格为准。这一轮还没收复前高。触发原因未确认。",
+      "cause_en": "The closing high is the 6 Oct 2025 Coin Metrics PriceUSD print. The trough is the lowest completed daily close after that; use the date and price on the event card. The prior peak has not been retaken. A single cause is 未确认 / not established."
     }
   ]
 }

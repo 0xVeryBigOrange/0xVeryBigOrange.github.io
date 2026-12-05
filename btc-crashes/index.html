@@ -6,7 +6,7 @@
   <title>比特币崩盘史 · Bitcoin Crash History | 大橙子</title>
   <meta name="description" content="比特币历史上每一次重大崩盘的完整数据：2011年-93%、2017-18熊市-83%、2020年312、2021-22 LUNA/FTX、当前崩盘...真实数据，深度复盘。">
   <meta property="og:title" content="比特币崩盘史 · Bitcoin Crash History">
-  <meta property="og:description" content="记录比特币每一次崩盘：从2011年-93%到2026年正在发生的-64%。真实历史数据，完整复盘分析。">
+  <meta property="og:description" content="记录比特币每一次崩盘：从2011年-93%到2026年正在发生的-57%。真实历史数据，完整复盘分析。">
   <meta property="og:image" content="https://0xverybigorange.github.io/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0c0d11">
@@ -28,9 +28,7 @@
       --orange: #fb923c;
       --orange-dark: #ea580c;
       --red: #ef4444;
-      --red-dark: #dc2626;
       --green: #22c55e;
-      --green-dark: #16a34a;
       --border: rgba(255,255,255,0.1);
       --shadow: 0 8px 32px rgba(0,0,0,0.4);
     }
@@ -55,7 +53,7 @@
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      background: rgba(10,11,13,0.9);
+      background: rgba(10,11,13,0.95);
       backdrop-filter: blur(10px);
       z-index: 100;
     }
@@ -72,14 +70,14 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--orange);
       text-decoration: none;
     }
     
     .logo-icon {
-      font-size: 32px;
+      font-size: 28px;
     }
     
     .header-links {
@@ -135,11 +133,10 @@
     .hero {
       padding: 60px 0 40px;
       text-align: center;
-      position: relative;
     }
     
     .hero h1 {
-      font-size: 48px;
+      font-size: 42px;
       font-weight: 900;
       margin-bottom: 16px;
       background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
@@ -149,10 +146,10 @@
     }
     
     .hero p {
-      font-size: 18px;
+      font-size: 16px;
       color: var(--text-secondary);
       max-width: 800px;
-      margin: 0 auto 40px;
+      margin: 0 auto 32px;
       animation: fadeInUp 0.8s ease 0.2s both;
     }
     
@@ -162,36 +159,31 @@
       background: var(--bg-card);
       border: 2px solid var(--border);
       border-radius: 16px;
-      animation: fadeInUp 0.8s ease 0.4s both, pulse 2s ease-in-out infinite;
+      animation: fadeInUp 0.8s ease 0.4s both;
     }
     
     .price-label {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--text-muted);
       margin-bottom: 8px;
     }
     
     .price-value {
-      font-size: 42px;
+      font-size: 36px;
       font-weight: 800;
       color: var(--orange);
     }
     
     .price-change {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       margin-top: 8px;
     }
     
-    .price-change.down {
-      color: var(--red);
-    }
+    .price-change.down { color: var(--red); }
+    .price-change.up { color: var(--green); }
     
-    .price-change.up {
-      color: var(--green);
-    }
-    
-    /* Stats Grid */
+    /* Stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -209,11 +201,6 @@
       animation: fadeInUp 1s ease both;
     }
     
-    .stat-card:nth-child(1) { animation-delay: 0.1s; }
-    .stat-card:nth-child(2) { animation-delay: 0.2s; }
-    .stat-card:nth-child(3) { animation-delay: 0.3s; }
-    .stat-card:nth-child(4) { animation-delay: 0.4s; }
-    
     .stat-card:hover {
       transform: translateY(-4px);
       border-color: var(--orange);
@@ -228,7 +215,7 @@
     }
     
     .stat-label {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--text-secondary);
     }
     
@@ -238,9 +225,9 @@
     }
     
     .section-title {
-      font-size: 32px;
+      font-size: 28px;
       font-weight: 800;
-      margin-bottom: 32px;
+      margin-bottom: 24px;
       text-align: center;
     }
     
@@ -252,9 +239,14 @@
       padding: 32px;
       margin-bottom: 40px;
       min-height: 500px;
+      position: relative;
     }
     
-    /* Crashes Timeline */
+    .chart-container canvas {
+      max-height: 500px;
+    }
+    
+    /* Crashes */
     .crashes-timeline {
       display: flex;
       flex-direction: column;
@@ -267,15 +259,9 @@
       border-radius: 16px;
       padding: 32px;
       transition: all 0.3s;
-      opacity: 0;
-      animation: fadeInUp 0.6s ease forwards;
+      cursor: pointer;
+      position: relative;
     }
-    
-    .crash-card:nth-child(1) { animation-delay: 0.1s; }
-    .crash-card:nth-child(2) { animation-delay: 0.2s; }
-    .crash-card:nth-child(3) { animation-delay: 0.3s; }
-    .crash-card:nth-child(4) { animation-delay: 0.4s; }
-    .crash-card:nth-child(5) { animation-delay: 0.5s; }
     
     .crash-card:hover {
       transform: translateX(8px);
@@ -285,7 +271,6 @@
     
     .crash-card.ongoing {
       border: 2px solid var(--red);
-      background: linear-gradient(135deg, rgba(239,68,68,0.1) 0%, var(--bg-card) 100%);
       animation: pulse 2s ease-in-out infinite;
     }
     
@@ -299,45 +284,27 @@
     }
     
     .crash-title {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
-      color: var(--text-primary);
-      margin-bottom: 8px;
     }
     
     .crash-dates {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--text-muted);
+      margin-top: 4px;
     }
     
     .crash-drawdown {
-      font-size: 36px;
+      font-size: 32px;
       font-weight: 900;
       color: var(--red);
     }
     
-    .crash-trigger {
-      padding: 16px;
-      background: rgba(251,146,60,0.1);
-      border-left: 3px solid var(--orange);
-      border-radius: 8px;
-      margin-bottom: 16px;
-      font-size: 15px;
-      color: var(--text-secondary);
-    }
-    
-    .crash-narrative {
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.8;
-      margin-bottom: 16px;
-    }
-    
     .crash-metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 16px;
-      margin-top: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
     }
     
     .metric {
@@ -348,74 +315,87 @@
     }
     
     .metric-value {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--orange);
       margin-bottom: 4px;
     }
     
     .metric-label {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
     }
     
-    .crash-events {
-      margin-top: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    
-    .event-tag {
-      padding: 6px 12px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-    
     /* Table */
-    .comparison-table {
-      width: 100%;
+    .table-container {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      overflow: hidden;
+      overflow-x: auto;
     }
     
-    .comparison-table table {
+    table {
       width: 100%;
       border-collapse: collapse;
     }
     
-    .comparison-table th,
-    .comparison-table td {
-      padding: 16px;
+    th, td {
+      padding: 14px;
       text-align: left;
       border-bottom: 1px solid var(--border);
+      font-size: 13px;
     }
     
-    .comparison-table th {
+    th {
       background: var(--bg-hover);
       font-weight: 700;
-      color: var(--text-primary);
-      font-size: 14px;
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
     
-    .comparison-table td {
-      color: var(--text-secondary);
-    }
-    
-    .comparison-table tr:hover {
+    tr:hover td {
       background: var(--bg-hover);
     }
     
     .table-ongoing {
       color: var(--red) !important;
       font-weight: 700;
+    }
+    
+    /* Tooltip */
+    .tooltip {
+      position: absolute;
+      background: rgba(20, 22, 28, 0.98);
+      border: 1px solid var(--orange);
+      border-radius: 12px;
+      padding: 16px;
+      pointer-events: none;
+      z-index: 1000;
+      display: none;
+      min-width: 280px;
+      box-shadow: var(--shadow);
+    }
+    
+    .tooltip.show {
+      display: block;
+    }
+    
+    .tooltip-title {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--orange);
+    }
+    
+    .tooltip-content {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    
+    .tooltip-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 4px 0;
     }
     
     /* Footer */
@@ -425,16 +405,12 @@
       border-top: 1px solid var(--border);
       text-align: center;
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 13px;
     }
     
     footer a {
       color: var(--orange);
       text-decoration: none;
-    }
-    
-    footer a:hover {
-      text-decoration: underline;
     }
     
     .disclaimer {
@@ -443,8 +419,7 @@
       background: rgba(239,68,68,0.1);
       border: 1px solid var(--red);
       border-radius: 12px;
-      font-size: 13px;
-      color: var(--text-secondary);
+      font-size: 12px;
     }
     
     /* Animations */
@@ -460,69 +435,21 @@
     }
     
     @keyframes pulse {
-      0%, 100% {
-        opacity: 1;
-      }
-      50% {
-        opacity: 0.8;
-      }
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.85; }
     }
+    
+    /* Language */
+    [data-lang="en"] .zh { display: none; }
+    [data-lang="zh"] .en { display: none; }
     
     /* Responsive */
     @media (max-width: 768px) {
-      .hero h1 {
-        font-size: 32px;
-      }
-      
-      .price-value {
-        font-size: 32px;
-      }
-      
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      
-      .crash-title {
-        font-size: 20px;
-      }
-      
-      .crash-drawdown {
-        font-size: 28px;
-      }
-      
-      .comparison-table {
-        overflow-x: auto;
-      }
-      
-      .chart-container {
-        padding: 16px;
-      }
+      .hero h1 { font-size: 28px; }
+      .price-value { font-size: 28px; }
+      .crash-title { font-size: 18px; }
+      .chart-container { padding: 16px; min-height: 350px; }
     }
-    
-    /* Loading */
-    .loading {
-      text-align: center;
-      padding: 60px 0;
-      color: var(--text-muted);
-    }
-    
-    .spinner {
-      display: inline-block;
-      width: 40px;
-      height: 40px;
-      border: 4px solid var(--border);
-      border-top-color: var(--orange);
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-    }
-    
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    
-    /* Language toggle */
-    [data-lang="en"] .zh { display: none; }
-    [data-lang="zh"] .en { display: none; }
   </style>
 </head>
 <body data-lang="zh">
@@ -530,7 +457,7 @@
     <div class="container">
       <div class="header-content">
         <a href="./" class="logo">
-          <span class="logo-icon">🍊</span>
+          <span class="logo-icon">💥</span>
           <div>
             <div class="zh">比特币崩盘史</div>
             <div class="en">Bitcoin Crash History</div>
@@ -538,11 +465,11 @@
         </a>
         <div class="header-links">
           <div class="lang-toggle">
-            <button class="lang-btn active" data-lang-btn="zh">中文</button>
+            <button class="lang-btn active" data-lang-btn="zh">中</button>
             <button class="lang-btn" data-lang-btn="en">EN</button>
           </div>
           <a href="https://x.com/0xVeryBigOrange" class="x-link" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
               <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L8.3 3.9H6.5L17.8 20z"/>
             </svg>
             <span>@0xVeryBigOrange</span>
@@ -556,53 +483,38 @@
     <div class="hero">
       <h1 class="zh">比特币崩盘完全史</h1>
       <h1 class="en">Complete Bitcoin Crash History</h1>
-      <p class="zh">从2011年-93%到2026年正在发生的-64%，记录每一次崩盘的真实数据与复盘分析</p>
-      <p class="en">From 2011's -93% to the ongoing -64% in 2026 — real data and deep analysis of every major crash</p>
+      <p class="zh">从2011年-93%到2026年正在发生的崩盘，记录每一次的真实数据</p>
+      <p class="en">From 2011's -93% to today's ongoing crash — real data, every drawdown</p>
       
       <div class="current-price">
-        <div class="price-label zh">当前BTC价格</div>
-        <div class="price-label en">Current BTC Price</div>
-        <div class="price-value" id="currentPrice">$44,396.75</div>
+        <div class="price-label zh">当前BTC价格 · 24h变化</div>
+        <div class="price-label en">Current BTC Price · 24h Change</div>
+        <div class="price-value" id="currentPrice">加载中...</div>
         <div class="price-change down" id="priceChange">
-          <span class="zh">距历史最高点 </span>
+          <span class="zh">距ATH </span>
           <span class="en">From ATH </span>
-          <span>-64.4%</span>
+          <span>...</span>
         </div>
       </div>
     </div>
 
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-value" id="totalCrashes">24</div>
-        <div class="stat-label zh">重大崩盘次数</div>
-        <div class="stat-label en">Major Crashes</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="worstCrash">-92.4%</div>
-        <div class="stat-label zh">最大跌幅</div>
-        <div class="stat-label en">Worst Drawdown</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="avgCrash">-33.8%</div>
-        <div class="stat-label zh">平均跌幅</div>
-        <div class="stat-label en">Average Drawdown</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="avgRecovery">347<span class="zh">天</span><span class="en">d</span></div>
-        <div class="stat-label zh">平均恢复时间</div>
-        <div class="stat-label en">Avg Recovery Time</div>
-      </div>
+    <div class="stats-grid" id="statsGrid">
+      <!-- JS populated -->
     </div>
 
     <section>
-      <h2 class="section-title zh">📉 历史价格走势</h2>
-      <h2 class="section-title en">📉 Historical Price Chart</h2>
-      <div class="chart-container" id="priceChart">
-        <div class="loading">
-          <div class="spinner"></div>
-          <p class="zh">加载图表中...</p>
-          <p class="en">Loading chart...</p>
-        </div>
+      <h2 class="section-title zh">📈 历史价格走势（对数坐标）</h2>
+      <h2 class="section-title en">📈 Historical Price (Log Scale)</h2>
+      <div class="chart-container">
+        <canvas id="priceChart"></canvas>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title zh">🌊 Underwater Chart（距ATH回撤%）</h2>
+      <h2 class="section-title en">🌊 Underwater Chart (Drawdown from ATH)</h2>
+      <div class="chart-container">
+        <canvas id="underwaterChart"></canvas>
       </div>
     </section>
 
@@ -610,34 +522,16 @@
       <h2 class="section-title zh">💥 重大崩盘事件</h2>
       <h2 class="section-title en">💥 Major Crash Events</h2>
       <div class="crashes-timeline" id="crashesTimeline">
-        <!-- Generated by JavaScript -->
+        <!-- JS populated -->
       </div>
     </section>
 
     <section>
       <h2 class="section-title zh">📊 崩盘对比表</h2>
       <h2 class="section-title en">📊 Crash Comparison Table</h2>
-      <div class="comparison-table">
+      <div class="table-container">
         <table id="comparisonTable">
-          <thead>
-            <tr>
-              <th class="zh">时间</th>
-              <th class="en">Date</th>
-              <th class="zh">跌幅</th>
-              <th class="en">Drawdown</th>
-              <th class="zh">高点→低点天数</th>
-              <th class="en">Days to Trough</th>
-              <th class="zh">完全恢复天数</th>
-              <th class="en">Recovery Days</th>
-              <th class="zh">高点价格</th>
-              <th class="en">Peak Price</th>
-              <th class="zh">低点价格</th>
-              <th class="en">Trough Price</th>
-            </tr>
-          </thead>
-          <tbody>
-            <!-- Generated by JavaScript -->
-          </tbody>
+          <!-- JS populated -->
         </table>
       </div>
     </section>
@@ -647,26 +541,26 @@
     <div class="container">
       <p>
         <span class="zh">数据来源：</span>
-        <span class="en">Data Sources:</span>
-        <a href="https://blockchain.info" target="_blank" rel="noopener">blockchain.info</a>,
-        <a href="https://www.kraken.com" target="_blank" rel="noopener">Kraken</a>,
-        <a href="https://www.coinbase.com" target="_blank" rel="noopener">Coinbase</a>
-      </p>
-      <p style="margin-top: 12px;">
+        <span class="en">Data:</span>
+        <a href="https://blockchain.info" target="_blank">blockchain.info</a>
+        &nbsp;·&nbsp;
         <span class="zh">制作：</span>
         <span class="en">By:</span>
-        <a href="https://x.com/0xVeryBigOrange" target="_blank" rel="noopener">@0xVeryBigOrange</a>
-        <span class="zh"> 大橙子 🍊</span>
-        <span class="en"> Big Orange 🍊</span>
+        <a href="https://x.com/0xVeryBigOrange" target="_blank">@0xVeryBigOrange 大橙子🍊</a>
       </p>
       <div class="disclaimer">
-        <strong class="zh">⚠️ 免责声明</strong>
-        <strong class="en">⚠️ Disclaimer</strong>
-        <p class="zh">本网站仅供教育和研究目的，展示历史数据分析，不构成任何投资建议。加密货币投资存在极高风险，过去表现不代表未来结果。请自行承担投资风险。</p>
-        <p class="en">This website is for educational and research purposes only. Historical data analysis does not constitute investment advice. Cryptocurrency investment carries extreme risk. Past performance does not indicate future results. Invest at your own risk.</p>
+        <strong class="zh">⚠️ 免责声明：</strong>
+        <strong class="en">⚠️ Disclaimer:</strong>
+        <span class="zh">仅供教育研究，不构成投资建议。加密货币极高风险，过往不代表未来。</span>
+        <span class="en">For education only. Not investment advice. Crypto is high risk. Past ≠ future.</span>
       </div>
     </div>
   </footer>
+
+  <div class="tooltip" id="tooltip">
+    <div class="tooltip-title" id="tooltipTitle"></div>
+    <div class="tooltip-content" id="tooltipContent"></div>
+  </div>
 
   <script src="https://0xverybigorange.github.io/nav.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>

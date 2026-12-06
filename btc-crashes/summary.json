@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T06:42:32Z",
+  "generated_at": "2026-12-06T00:40:40Z",
   "methodology": {
     "price_zh": "2010-07-18 \u81f3 2026-05-23 \u662f Coin Metrics PriceUSD\uff08\u7f8e\u5143\uff09\u30022026-05-24 \u8d77\u662f Binance BTCUSDT \u5df2\u5b8c\u6210\u65e5\u7ebf\u6536\u76d8\uff08USDT\uff09\u3002\u4e24\u6bb5\u76f4\u63a5\u62fc\u63a5\uff0c\u6ca1\u6709\u628a USDT \u6362\u7b97\u6210\u7f8e\u5143\u3002\u6eda\u52a8 24 \u5c0f\u65f6\u884c\u60c5\u4e0d\u5199\u5165\u8fd9\u6761\u65e5\u7ebf\u3002",
     "price_en": "2010-07-18 through 2026-05-23 is Coin Metrics PriceUSD (US dollars). From 2026-05-24 the series is the completed Binance BTCUSDT daily close (USDT). The two are joined with no USDT-to-USD conversion. The rolling 24h ticker is not written into this series.",
@@ -26,18 +26,18 @@
     "note_zh": "2010-07-18 \u81f3 2026-05-23 \u662f Coin Metrics PriceUSD\uff08\u7f8e\u5143\uff09\u30022026-05-24 \u8d77\u662f Binance BTCUSDT \u5df2\u5b8c\u6210\u65e5\u7ebf\u6536\u76d8\uff08USDT\uff09\u3002\u4e24\u6bb5\u76f4\u63a5\u62fc\u63a5\uff0c\u6ca1\u6709\u628a USDT \u6362\u7b97\u6210\u7f8e\u5143\u3002\u6eda\u52a8 24 \u5c0f\u65f6\u884c\u60c5\u4e0d\u5199\u5165\u8fd9\u6761\u65e5\u7ebf\u3002",
     "note_en": "2010-07-18 through 2026-05-23 is Coin Metrics PriceUSD (US dollars). From 2026-05-24 the series is the completed Binance BTCUSDT daily close (USDT). The two are joined with no USDT-to-USD conversion. The rolling 24h ticker is not written into this series."
   },
-  "total_days": 5984,
+  "total_days": 5985,
   "date_range": {
     "start": "2010-07-18",
-    "end": "2026-12-04"
+    "end": "2026-12-05"
   },
   "hero": {
-    "close_drawdown_pct": -63.548809016674625,
+    "close_drawdown_pct": -65.48856515329035,
     "peak_date": "2025-10-06",
     "peak_price": 124824.453666861,
-    "trough_date": "2026-12-04",
-    "trough_close": 45500.0,
-    "days_to_trough": 424,
+    "trough_date": "2026-12-05",
+    "trough_close": 43078.71,
+    "days_to_trough": 425,
     "finished_ath_count": 27,
     "deeper_finished_count": 5,
     "major_bear_count": 4,
@@ -51,7 +51,7 @@
     "definition": "ATH-cycle: peak close is an all-time high; trough is the lowest close before the next ATH. Durations are calendar days (date subtraction), not row counts. Recovery stats exclude crashes that have not yet retaken the prior peak, including the current one.",
     "total_drawdowns": 28,
     "recovered_drawdowns": 27,
-    "average_drawdown_pct": -36.740777706934786,
+    "average_drawdown_pct": -36.81005471181391,
     "median_drawdown_pct": -27.47865747652615,
     "worst_drawdown_pct": -92.74863345469116,
     "average_recovery_days": 113.92592592592592,
@@ -127,8 +127,8 @@
       "rebound_20_days": 1,
       "rebound_50_days": 12,
       "recovery_days": 771,
-      "ma_200w_at_trough": 192.49536128690121,
-      "distance_from_200wma_pct": -8.757468550476363,
+      "ma_200w_at_trough": 192.4953612869014,
+      "distance_from_200wma_pct": -8.757468550476458,
       "halving_at_peak": {
         "days_since_halving": 371,
         "days_to_halving": 948
@@ -183,8 +183,8 @@
       "rebound_20_days": 5,
       "rebound_50_days": 108,
       "recovery_days": 716,
-      "ma_200w_at_trough": 3170.596435300473,
-      "distance_from_200wma_pct": 0.45662098059398737,
+      "ma_200w_at_trough": 3170.5964353004765,
+      "distance_from_200wma_pct": 0.45662098059387213,
       "halving_at_peak": {
         "days_since_halving": 525,
         "days_to_halving": 877
@@ -241,8 +241,8 @@
       "rebound_20_days": 65,
       "rebound_50_days": 81,
       "recovery_days": 481,
-      "ma_200w_at_trough": 23896.07607966636,
-      "distance_from_200wma_pct": -34.05489993644672,
+      "ma_200w_at_trough": 23896.076079666364,
+      "distance_from_200wma_pct": -34.05489993644674,
       "halving_at_peak": {
         "days_since_halving": 546,
         "days_to_halving": 894
@@ -347,25 +347,25 @@
       "kind": "ath_cycle",
       "peak_date": "2025-10-06",
       "peak_price": 124824.453666861,
-      "trough_date": "2026-12-04",
-      "trough_price": 45500.0,
-      "drawdown_pct": -63.548809016674625,
+      "trough_date": "2026-12-05",
+      "trough_price": 43078.71,
+      "drawdown_pct": -65.48856515329035,
       "ongoing": true,
-      "days_to_trough": 424,
+      "days_to_trough": 425,
       "rebound_20_days": null,
       "rebound_50_days": null,
       "recovery_days": null,
-      "ma_200w_at_trough": 68451.19419076476,
-      "distance_from_200wma_pct": -33.52928237716745,
+      "ma_200w_at_trough": 68465.28218048888,
+      "distance_from_200wma_pct": -37.079482289380685,
       "halving_at_peak": {
         "days_since_halving": 534,
         "days_to_halving": null
       },
       "halving_at_trough": {
-        "days_since_halving": 958,
+        "days_since_halving": 959,
         "days_to_halving": null
       },
-      "fng_at_trough": 6,
+      "fng_at_trough": 9,
       "fng_classification": "Extreme Fear",
       "event_id": "2025-2026-ongoing",
       "price_basis": "completed_daily_close",
@@ -376,15 +376,15 @@
         "m12": null
       },
       "intraday_status": "verified",
-      "intraday_low": 41666.0,
-      "intraday_low_date": "2026-12-04",
-      "intraday_exchange": "Bitstamp",
-      "intraday_pair": "BTC/USD",
-      "intraday_quote": "USD",
-      "intraday_drawdown_pct": -66.62032256019263,
+      "intraday_low": 40832.87,
+      "intraday_low_date": "2026-12-05",
+      "intraday_exchange": "Binance",
+      "intraday_pair": "BTCUSDT",
+      "intraday_quote": "USDT",
+      "intraday_drawdown_pct": -67.28776389522424,
       "intraday_basis": "from_same_peak_close",
-      "intraday_note_zh": "\u76d8\u4e2d\u6700\u4f4e\u662f 2026-12-04 \u7684 Bitstamp BTC/USD \u65e5\u7ebf\u6700\u4f4e\u4ef7 $41,666.00\u3002\u7a97\u53e3\u662f 2025-10-06 \u5230 2026-12-04\uff1a\u4ece\u6536\u76d8\u9ad8\u70b9\u5230\u6536\u76d8\u91cd\u65b0\u7ad9\u4e0a\u8be5\u9ad8\u70b9\uff1b\u8fd8\u6ca1\u7ad9\u4e0a\u7684\uff0c\u7b97\u5230\u6700\u540e\u4e00\u6839\u5df2\u5b8c\u6210\u65e5\u7ebf\u3002\u8dcc\u5e45\u7684\u5206\u6bcd\u662f\u8fd9\u6b21\u4e8b\u4ef6\u7684\u6536\u76d8\u9ad8\u70b9\uff0c\u4e0d\u662f\u76d8\u4e2d\u9ad8\u70b9\u3002",
-      "intraday_note_en": "Intraday low is the Bitstamp BTC/USD daily low on 2026-12-04, $41,666.00. The window is 2025-10-06 through 2026-12-04: from the closing high until the close retakes that high, or through the last completed day if it has not. The percent uses that same closing high, not an intraday high."
+      "intraday_note_zh": "\u5df2\u6838\u5b9e\u6587\u4ef6\u91cc\u7684\u65e5\u671f\u4e4b\u540e\uff0cBinance BTCUSDT \u51fa\u73b0\u4e86\u66f4\u4f4e\u7684\u65e5\u7ebf\u6700\u4f4e\u4ef7\uff0c\u76d8\u4e2d\u6700\u4f4e\u6539\u7528\u8fd9\u4e00\u6839\u3002\u62a5\u4ef7\u662f USDT\uff0c\u6ca1\u6709\u6362\u7b97\u6210\u7f8e\u5143\u3002",
+      "intraday_note_en": "After the verified file, a Binance BTCUSDT daily low printed lower, so the intraday low uses that candle. The quote is USDT and is not converted."
     },
     {
       "kind": "ath_cycle",
@@ -397,8 +397,8 @@
       "rebound_20_days": 6,
       "rebound_50_days": 20,
       "recovery_days": 91,
-      "ma_200w_at_trough": 13844.088507431807,
-      "distance_from_200wma_pct": 115.01348898711544,
+      "ma_200w_at_trough": 13844.088507431818,
+      "distance_from_200wma_pct": 115.01348898711528,
       "halving_at_peak": {
         "days_since_halving": 337,
         "days_to_halving": 1103
@@ -456,8 +456,8 @@
       "rebound_20_days": 7,
       "rebound_50_days": 42,
       "recovery_days": 137,
-      "ma_200w_at_trough": 5486.357079250866,
-      "distance_from_200wma_pct": -9.606441164148064,
+      "ma_200w_at_trough": 5486.3570792508635,
+      "distance_from_200wma_pct": -9.60644116414802,
       "halving_at_peak": {
         "days_since_halving": 1315,
         "days_to_halving": 87
@@ -679,8 +679,8 @@
       "rebound_20_days": 2,
       "rebound_50_days": 20,
       "recovery_days": 20,
-      "ma_200w_at_trough": 608.4940040314707,
-      "distance_from_200wma_pct": 214.01287916622888,
+      "ma_200w_at_trough": 608.4940040314705,
+      "distance_from_200wma_pct": 214.01287916622903,
       "halving_at_peak": {
         "days_since_halving": 337,
         "days_to_halving": 1065
@@ -735,8 +735,8 @@
       "rebound_20_days": 4,
       "rebound_50_days": 28,
       "recovery_days": 28,
-      "ma_200w_at_trough": 758.0945109036268,
-      "distance_from_200wma_pct": 328.37254357251726,
+      "ma_200w_at_trough": 758.0945109036269,
+      "distance_from_200wma_pct": 328.3725435725172,
       "halving_at_peak": {
         "days_since_halving": 419,
         "days_to_halving": 983
@@ -846,8 +846,8 @@
       "rebound_20_days": 14,
       "rebound_50_days": 93,
       "recovery_days": 42,
-      "ma_200w_at_trough": 45585.48603404828,
-      "distance_from_200wma_pct": 67.49065584902158,
+      "ma_200w_at_trough": 45585.48603404825,
+      "distance_from_200wma_pct": 67.49065584902169,
       "halving_at_peak": {
         "days_since_halving": 241,
         "days_to_halving": null
@@ -904,8 +904,8 @@
       "rebound_20_days": 10,
       "rebound_50_days": 38,
       "recovery_days": 33,
-      "ma_200w_at_trough": 460.39832071658753,
-      "distance_from_200wma_pct": 103.09880686481898,
+      "ma_200w_at_trough": 460.3983207165874,
+      "distance_from_200wma_pct": 103.09880686481903,
       "halving_at_peak": {
         "days_since_halving": 237,
         "days_to_halving": 1165
@@ -960,8 +960,8 @@
       "rebound_20_days": 20,
       "rebound_50_days": 66,
       "recovery_days": 61,
-      "ma_200w_at_trough": 38740.062998328984,
-      "distance_from_200wma_pct": 38.97487328460228,
+      "ma_200w_at_trough": 38740.06299832901,
+      "distance_from_200wma_pct": 38.97487328460218,
       "halving_at_peak": {
         "days_since_halving": 1402,
         "days_to_halving": 38
@@ -1018,8 +1018,8 @@
       "rebound_20_days": 7,
       "rebound_50_days": 12,
       "recovery_days": 12,
-      "ma_200w_at_trough": 8436.76765325407,
-      "distance_from_200wma_pct": 259.84082970264126,
+      "ma_200w_at_trough": 8436.767653254063,
+      "distance_from_200wma_pct": 259.84082970264154,
       "halving_at_peak": {
         "days_since_halving": 242,
         "days_to_halving": 1198
@@ -1076,8 +1076,8 @@
       "rebound_20_days": 3,
       "rebound_50_days": 13,
       "recovery_days": 4,
-      "ma_200w_at_trough": 947.1328391743552,
-      "distance_from_200wma_pct": 515.4467025626113,
+      "ma_200w_at_trough": 947.1328391743549,
+      "distance_from_200wma_pct": 515.4467025626116,
       "halving_at_peak": {
         "days_since_halving": 487,
         "days_to_halving": 915
@@ -1132,8 +1132,8 @@
       "rebound_20_days": 9,
       "rebound_50_days": 1100,
       "recovery_days": 11,
-      "ma_200w_at_trough": 9431.991860440323,
-      "distance_from_200wma_pct": 380.9107645064681,
+      "ma_200w_at_trough": 9431.991860440321,
+      "distance_from_200wma_pct": 380.91076450646824,
       "halving_at_peak": {
         "days_since_halving": 286,
         "days_to_halving": 1154
@@ -1191,8 +1191,8 @@
       "rebound_20_days": 53,
       "rebound_50_days": 98,
       "recovery_days": 74,
-      "ma_200w_at_trough": 37669.5635501448,
-      "distance_from_200wma_pct": 44.26402261082929,
+      "ma_200w_at_trough": 37669.56355014483,
+      "distance_from_200wma_pct": 44.26402261082918,
       "halving_at_peak": {
         "days_since_halving": 99,
         "days_to_halving": null
@@ -1304,8 +1304,8 @@
       "rebound_20_days": 19,
       "rebound_50_days": 1326,
       "recovery_days": 19,
-      "ma_200w_at_trough": 10372.077642933831,
-      "distance_from_200wma_pct": 396.97974378836466,
+      "ma_200w_at_trough": 10372.07764293383,
+      "distance_from_200wma_pct": 396.9797437883647,
       "halving_at_peak": {
         "days_since_halving": 306,
         "days_to_halving": 1134
@@ -1362,8 +1362,8 @@
       "rebound_20_days": 6,
       "rebound_50_days": 70,
       "recovery_days": 6,
-      "ma_200w_at_trough": 522.5481127444722,
-      "distance_from_200wma_pct": 291.2176601476561,
+      "ma_200w_at_trough": 522.548112744472,
+      "distance_from_200wma_pct": 291.21766014765626,
       "halving_at_peak": {
         "days_since_halving": 319,
         "days_to_halving": 1083
@@ -1528,8 +1528,8 @@
       "rebound_20_days": null,
       "rebound_50_days": null,
       "recovery_days": 35,
-      "ma_200w_at_trough": 52028.8125379077,
-      "distance_from_200wma_pct": 108.18550647468967,
+      "ma_200w_at_trough": 52028.812537907696,
+      "distance_from_200wma_pct": 108.18550647468972,
       "halving_at_peak": {
         "days_since_halving": 480,
         "days_to_halving": null
@@ -1586,7 +1586,7 @@
       "rebound_20_days": 7,
       "rebound_50_days": 1104,
       "recovery_days": 3,
-      "ma_200w_at_trough": 1123.7839241562904,
+      "ma_200w_at_trough": 1123.7839241562906,
       "distance_from_200wma_pct": 1239.2273755312517,
       "halving_at_peak": {
         "days_since_halving": 516,
@@ -1697,8 +1697,8 @@
       "rebound_20_days": 866,
       "rebound_50_days": 1111,
       "recovery_days": 12,
-      "ma_200w_at_trough": 16626.178078634006,
-      "distance_from_200wma_pct": 252.23570752700684,
+      "ma_200w_at_trough": 16626.178078634013,
+      "distance_from_200wma_pct": 252.23570752700667,
       "halving_at_peak": {
         "days_since_halving": 527,
         "days_to_halving": 913
@@ -1750,7 +1750,7 @@
       "drawdown_level": 30,
       "hold_days": 365,
       "hold_years": 1.0,
-      "avg_return": 2617.988464305005,
+      "avg_return": 2617.988464305004,
       "median_return": -32.76151287569555,
       "min_return": -73.9272890819574,
       "max_return": 27666.627786449935,
@@ -1768,7 +1768,7 @@
       "drawdown_level": 30,
       "hold_days": 730,
       "hold_years": 2.0,
-      "avg_return": 3771.5106636510545,
+      "avg_return": 3771.5106636510563,
       "median_return": 52.896470316525836,
       "min_return": -52.916676396989374,
       "max_return": 19421.831405275414,
@@ -1786,7 +1786,7 @@
       "drawdown_level": 30,
       "hold_days": 1460,
       "hold_years": 4.0,
-      "avg_return": 158949.5639516186,
+      "avg_return": 158949.56395161853,
       "median_return": 1332.7142848600267,
       "min_return": 46.28621181610796,
       "max_return": 1192761.6332549667,
@@ -1804,7 +1804,7 @@
       "drawdown_level": 50,
       "hold_days": 365,
       "hold_years": 1.0,
-      "avg_return": 150.83578652343115,
+      "avg_return": 150.83578652343112,
       "median_return": -5.605134235109938,
       "min_return": -60.5974888703221,
       "max_return": 1404.3996407329753,
@@ -1822,7 +1822,7 @@
       "drawdown_level": 50,
       "hold_days": 730,
       "hold_years": 2.0,
-      "avg_return": 341.9103992258378,
+      "avg_return": 341.910399225838,
       "median_return": 112.46515517155258,
       "min_return": -37.46101933943203,
       "max_return": 6442.407299366275,
@@ -1840,7 +1840,7 @@
       "drawdown_level": 50,
       "hold_days": 1460,
       "hold_years": 4.0,
-      "avg_return": 5266.538487188746,
+      "avg_return": 5266.538487188747,
       "median_return": 1140.497923206266,
       "min_return": 160.283046594176,
       "max_return": 172011.19500693335,
@@ -1858,7 +1858,7 @@
       "drawdown_level": 70,
       "hold_days": 365,
       "hold_years": 1.0,
-      "avg_return": 245.7477149157289,
+      "avg_return": 245.74771491572898,
       "median_return": 57.11964242382943,
       "min_return": -25.358856283330162,
       "max_return": 989.0572884599878,
@@ -1876,7 +1876,7 @@
       "drawdown_level": 70,
       "hold_days": 730,
       "hold_years": 2.0,
-      "avg_return": 1061.3060570302468,
+      "avg_return": 1061.306057030247,
       "median_return": 217.7395331621869,
       "min_return": 46.41041640714594,
       "max_return": 7164.769294770993,
@@ -1987,8 +1987,8 @@
       "source": "CoinMetrics CapMrktCurUSD / CapMVRVCur / SplyCur. Series ends on this date; not extended."
     },
     "ma_200w": {
-      "date": "2026-12-04",
-      "price": 68451.19419076476,
+      "date": "2026-12-05",
+      "price": 68465.28218048888,
       "source": "Simple average of the last 1400 daily closes (200 weeks)"
     }
   }

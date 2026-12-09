@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T09:27:52Z",
+  "generated_at": "2026-12-09T09:06:28Z",
   "methodology": {
     "price_zh": "2010-07-18 \u81f3 2026-05-23 \u662f Coin Metrics PriceUSD\uff08\u7f8e\u5143\uff09\u30022026-05-24 \u8d77\u662f Binance BTCUSDT \u5df2\u5b8c\u6210\u65e5\u7ebf\u6536\u76d8\uff08USDT\uff09\u3002\u4e24\u6bb5\u76f4\u63a5\u62fc\u63a5\uff0c\u6ca1\u6709\u628a USDT \u6362\u7b97\u6210\u7f8e\u5143\u3002\u6eda\u52a8 24 \u5c0f\u65f6\u884c\u60c5\u4e0d\u5199\u5165\u8fd9\u6761\u65e5\u7ebf\u3002",
     "price_en": "2010-07-18 through 2026-05-23 is Coin Metrics PriceUSD (US dollars). From 2026-05-24 the series is the completed Binance BTCUSDT daily close (USDT). The two are joined with no USDT-to-USD conversion. The rolling 24h ticker is not written into this series.",
@@ -26,10 +26,10 @@
     "note_zh": "2010-07-18 \u81f3 2026-05-23 \u662f Coin Metrics PriceUSD\uff08\u7f8e\u5143\uff09\u30022026-05-24 \u8d77\u662f Binance BTCUSDT \u5df2\u5b8c\u6210\u65e5\u7ebf\u6536\u76d8\uff08USDT\uff09\u3002\u4e24\u6bb5\u76f4\u63a5\u62fc\u63a5\uff0c\u6ca1\u6709\u628a USDT \u6362\u7b97\u6210\u7f8e\u5143\u3002\u6eda\u52a8 24 \u5c0f\u65f6\u884c\u60c5\u4e0d\u5199\u5165\u8fd9\u6761\u65e5\u7ebf\u3002",
     "note_en": "2010-07-18 through 2026-05-23 is Coin Metrics PriceUSD (US dollars). From 2026-05-24 the series is the completed Binance BTCUSDT daily close (USDT). The two are joined with no USDT-to-USD conversion. The rolling 24h ticker is not written into this series."
   },
-  "total_days": 5987,
+  "total_days": 5988,
   "date_range": {
     "start": "2010-07-18",
-    "end": "2026-12-07"
+    "end": "2026-12-08"
   },
   "hero": {
     "close_drawdown_pct": -65.48856515329035,
@@ -1987,8 +1987,8 @@
       "source": "CoinMetrics CapMrktCurUSD / CapMVRVCur / SplyCur. Series ends on this date; not extended."
     },
     "ma_200w": {
-      "date": "2026-12-07",
-      "price": 68499.67818746914,
+      "date": "2026-12-08",
+      "price": 68516.8651951808,
       "source": "Simple average of the last 1400 daily closes (200 weeks)"
     }
   }

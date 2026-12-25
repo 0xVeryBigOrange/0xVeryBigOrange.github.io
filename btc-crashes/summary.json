@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T04:36:05Z",
+  "generated_at": "2026-12-25T04:15:50Z",
   "methodology": {
     "price_zh": "2010-07-18 \u81f3 2026-05-23 \u662f Coin Metrics PriceUSD\uff08\u7f8e\u5143\uff09\u30022026-05-24 \u8d77\u662f Binance BTCUSDT \u5df2\u5b8c\u6210\u65e5\u7ebf\u6536\u76d8\uff08USDT\uff09\u3002\u4e24\u6bb5\u76f4\u63a5\u62fc\u63a5\uff0c\u6ca1\u6709\u628a USDT \u6362\u7b97\u6210\u7f8e\u5143\u3002\u6eda\u52a8 24 \u5c0f\u65f6\u884c\u60c5\u4e0d\u5199\u5165\u8fd9\u6761\u65e5\u7ebf\u3002",
     "price_en": "2010-07-18 through 2026-05-23 is Coin Metrics PriceUSD (US dollars). From 2026-05-24 the series is the completed Binance BTCUSDT daily close (USDT). The two are joined with no USDT-to-USD conversion. The rolling 24h ticker is not written into this series.",
@@ -26,10 +26,10 @@
     "note_zh": "2010-07-18 \u81f3 2026-05-23 \u662f Coin Metrics PriceUSD\uff08\u7f8e\u5143\uff09\u30022026-05-24 \u8d77\u662f Binance BTCUSDT \u5df2\u5b8c\u6210\u65e5\u7ebf\u6536\u76d8\uff08USDT\uff09\u3002\u4e24\u6bb5\u76f4\u63a5\u62fc\u63a5\uff0c\u6ca1\u6709\u628a USDT \u6362\u7b97\u6210\u7f8e\u5143\u3002\u6eda\u52a8 24 \u5c0f\u65f6\u884c\u60c5\u4e0d\u5199\u5165\u8fd9\u6761\u65e5\u7ebf\u3002",
     "note_en": "2010-07-18 through 2026-05-23 is Coin Metrics PriceUSD (US dollars). From 2026-05-24 the series is the completed Binance BTCUSDT daily close (USDT). The two are joined with no USDT-to-USD conversion. The rolling 24h ticker is not written into this series."
   },
-  "total_days": 6003,
+  "total_days": 6004,
   "date_range": {
     "start": "2010-07-18",
-    "end": "2026-12-23"
+    "end": "2026-12-24"
   },
   "hero": {
     "close_drawdown_pct": -65.48856515329035,
@@ -1750,14 +1750,14 @@
       "drawdown_level": 30,
       "hold_days": 365,
       "hold_years": 1.0,
-      "avg_return": 2496.8009111765323,
-      "median_return": -35.61007104673344,
+      "avg_return": 2440.3422841953443,
+      "median_return": -37.415939900440364,
       "min_return": -73.9272890819574,
       "max_return": 27666.627786449935,
-      "win_rate": 40.909090909090914,
-      "sample_size": 44,
+      "win_rate": 40.0,
+      "sample_size": 45,
       "trade_count": 49,
-      "immature_count": 5,
+      "immature_count": 4,
       "cycle_count": 13,
       "fee_pct": 0,
       "fill": "next_completed_daily_close",
@@ -1987,8 +1987,8 @@
       "source": "CoinMetrics CapMrktCurUSD / CapMVRVCur / SplyCur. Series ends on this date; not extended."
     },
     "ma_200w": {
-      "date": "2026-12-23",
-      "price": 68766.02707903336,
+      "date": "2026-12-24",
+      "price": 68784.1005831688,
       "source": "Simple average of the last 1400 daily closes (200 weeks)"
     }
   }

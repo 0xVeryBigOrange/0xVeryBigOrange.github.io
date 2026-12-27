@@ -56,7 +56,10 @@
       en: ['Orange Daily', 'Small daily habits for better health'] },
     { id: 'konglv', g: 'life', icon: '🧘', url: HUB + 'konglv/',
       zh: ['控律', '盆底肌节律自我训练（PWA）'],
-      en: ['Konglv', 'Pelvic-floor rhythm training (PWA)'] }
+      en: ['Konglv', 'Pelvic-floor rhythm training (PWA)'] },
+    { id: 'whoop-daily', g: 'life', icon: '💚', url: HUB + 'whoop-daily/',
+      zh: ['Whoop 身体数据实验室', '恢复、睡眠与运动分析，支持导入数据 PK'],
+      en: ['Whoop Body Data Lab', 'Recovery, sleep & workout analysis; import your Whoop data to compete'] },
   ];
 
   var me = document.currentScript || document.querySelector('script[src*="0xverybigorange.github.io/nav.js"],script[src$="/nav.js"]');
